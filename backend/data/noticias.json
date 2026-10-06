@@ -1,0 +1,334 @@
+{
+  "generado": "2026-09-12T00:00:00.000Z",
+  "nota": "Generado manualmente a partir de dataNoticias.xlsx (validado y con 2 links corregidos: La Rioja y Santa Cruz apuntaban a lugares homonimos en otros paises). Volver a correr npm run build:noticias para refrescar con metadata OG real (incluye imagen).",
+  "por_provincia": {
+    "Chaco": [
+      {
+        "url": "https://www.greenpeace.org/argentina/story/problemas/bosques/en-seis-meses-se-deforestaron-ilegalmente-31-000-hectareas-en-santiago-del-estero-y-chaco/",
+        "titulo": "En seis meses se deforestaron ilegalmente 31.000 hectáreas en Santiago del Estero y Chaco",
+        "descripcion": "Greenpeace detectó 8.685 ha deforestadas ilegalmente en Chaco entre enero y junio de 2025 (23/07/2025).",
+        "imagen": null,
+        "sitio": "greenpeace.org"
+      },
+      {
+        "url": "https://elpais.com/america-futura/2022-12-24/gran-chaco-la-deforestacion-avanza-sobre-un-bastion-clave-de-la-biodiversidad-argentina.html",
+        "titulo": "Gran Chaco: la deforestación avanza sobre un bastión clave de la biodiversidad argentina",
+        "descripcion": null,
+        "imagen": null,
+        "sitio": "elpais.com"
+      }
+    ],
+    "Santiago del Estero": [
+      {
+        "url": "https://www.greenpeace.org/argentina/story/problemas/bosques/en-seis-meses-se-deforestaron-ilegalmente-31-000-hectareas-en-santiago-del-estero-y-chaco/",
+        "titulo": "En seis meses se deforestaron ilegalmente 31.000 hectáreas en Santiago del Estero y Chaco",
+        "descripcion": "Greenpeace detectó 22.315 ha deforestadas ilegalmente en Santiago del Estero entre enero y junio de 2025 (23/07/2025).",
+        "imagen": null,
+        "sitio": "greenpeace.org"
+      }
+    ],
+    "Córdoba": [
+      {
+        "url": "https://unciencia.unc.edu.ar/medioambiente/cordoba-perdio-150-mil-hectareas-de-arboles-en-12-anos/",
+        "titulo": "Córdoba perdió 150 mil hectáreas de árboles en 12 años",
+        "descripcion": "Entre 2000 y 2012 la provincia redujo su bosque nativo de 12 millones a solo 594 mil hectáreas, principalmente por el avance agroindustrial.",
+        "imagen": null,
+        "sitio": "unciencia.unc.edu.ar"
+      },
+      {
+        "url": "https://www.greenpeace.org/argentina/blog/problemas/bosques/urgente-continuan-los-incendios-en-cordoba/",
+        "titulo": "Urgente: continúan los incendios en Córdoba",
+        "descripcion": "Greenpeace reportó unas 69.000 hectáreas arrasadas por grandes incendios en Córdoba durante 2024.",
+        "imagen": null,
+        "sitio": "greenpeace.org"
+      }
+    ],
+    "Santa Fe": [
+      {
+        "url": "https://www.argentina.gob.ar/noticias/gracias-al-sistema-de-alerta-temprana-de-deforestacion-se-evito-un-desmonte-de-bosque-en",
+        "titulo": "Gracias al Sistema de Alerta Temprana de Deforestación se evitó un desmonte de bosque nativo",
+        "descripcion": "El SAT detectó y frenó un desmonte de 42,6 hectáreas de bosque nativo en la región chaqueña santafesina.",
+        "imagen": null,
+        "sitio": "argentina.gob.ar"
+      }
+    ],
+    "Salta": [
+      {
+        "url": "https://www.lagacetasalta.com.ar/nota/76255/actualidad/tasa-deforestacion-salta-fue-mas-alta-mundo-ultimos-anos.html",
+        "titulo": "La tasa de deforestación en Salta fue la más alta del mundo en los últimos años",
+        "descripcion": "2008 fue el año de mayor pérdida forestal en Salta (234.456 ha), coincidiendo con la promulgación de la Ley de Bosques 26.331.",
+        "imagen": null,
+        "sitio": "lagacetasalta.com.ar"
+      },
+      {
+        "url": "https://www.biodiversidadla.org/Articulos/Argentina_Salta_capital_del_desmonte",
+        "titulo": "Argentina: Salta, capital del desmonte",
+        "descripcion": "Documenta la corrida de permisos de desmonte previa a la Ley de Bosques: de 77.612 ha (audiencias 2006) a 435.399 ha (2007).",
+        "imagen": null,
+        "sitio": "biodiversidadla.org"
+      }
+    ],
+    "Formosa": [
+      {
+        "url": "https://www.greenpeace.org/argentina/story/problemas/bosques/mas-desmontes-en-formosa-greenpeace-denuncia-complicidad-del-gobierno-provincial/",
+        "titulo": "Más desmontes en Formosa: Greenpeace denuncia complicidad del gobierno provincial",
+        "descripcion": "Greenpeace documentó 618 ha desmontadas y denuncia que la deforestación se cuadruplicó desde la Ley de Bosques.",
+        "imagen": null,
+        "sitio": "greenpeace.org"
+      },
+      {
+        "url": "https://www.formosa.gob.ar/noticia/31174/12/el_gobierno_respondio_a_greenpeace_aseguro_que_formosa_es_la_provincia_con_mejor_estado_de_conservacion_de_sus_bosques",
+        "titulo": "El Gobierno respondió a Greenpeace: aseguró que Formosa es la provincia con mejor estado de conservación de sus bosques",
+        "descripcion": "El Gobierno provincial rechaza las denuncias de desmontes ilegales, citando 4 millones de hectáreas de bosque nativo conservado.",
+        "imagen": null,
+        "sitio": "formosa.gob.ar"
+      }
+    ],
+    "Corrientes": [
+      {
+        "url": "https://www.diarioellibertador.com.ar/revelan-impacto-de-la-deforestacion-en-los-monos-aulladores/",
+        "titulo": "Revelan impacto de la deforestación en los monos aulladores",
+        "descripcion": "Un estudio comunitario en Corrientes documentó cómo la deforestación y fragmentación del hábitat desplaza a los monos aulladores.",
+        "imagen": null,
+        "sitio": "diarioellibertador.com.ar"
+      },
+      {
+        "url": "https://es.mongabay.com/2022/02/argentina-incendios-forestales-exterminan-la-fauna-nativa-en-la-provincia-de-corrientes-fotos/",
+        "titulo": "Argentina: incendios forestales exterminan la fauna nativa en la provincia de Corrientes",
+        "descripcion": "Más de 519.000 hectáreas arrasadas en dos meses, con impacto severo en los Esteros del Iberá y su fauna.",
+        "imagen": null,
+        "sitio": "es.mongabay.com"
+      }
+    ],
+    "Misiones": [
+      {
+        "url": "https://agenciatierraviva.com.ar/en-misiones-el-control-de-la-deforestacion-se-da-por-las-denuncias-de-las-comunidades-indigenas/",
+        "titulo": "En Misiones, el control de la deforestación se da por las denuncias de las comunidades indígenas",
+        "descripcion": "Comunidades Mbya Guaraní denuncian la ausencia de controles estatales y monitorean por su cuenta la deforestación ilegal.",
+        "imagen": null,
+        "sitio": "agenciatierraviva.com.ar"
+      },
+      {
+        "url": "https://www.argentinaforestal.com/2025/12/19/misiones-redujo-un-18-la-deforestacion-ilegal-en-2025/",
+        "titulo": "Misiones redujo un 18% la deforestación ilegal en 2025",
+        "descripcion": "Tercer año consecutivo de descenso (4.118 ha en 2025); se anunciaron nuevas medidas de control para 2026 (19/12/2025).",
+        "imagen": null,
+        "sitio": "argentinaforestal.com"
+      }
+    ],
+    "Jujuy": [
+      {
+        "url": "https://prensa.jujuy.gob.ar/forestal/menos-deforestacion-mejor-aprovechamiento-los-bosques-n100704",
+        "titulo": "Menos deforestación, mejor aprovechamiento de los bosques",
+        "descripcion": "Jujuy registra una disminución histórica en su tasa de deforestación, la menor de la región NOA.",
+        "imagen": null,
+        "sitio": "prensa.jujuy.gob.ar"
+      },
+      {
+        "url": "https://www.transamericaradio.com.ar/jujuy-fortalece-la-agenda-forestal-y-climatica-del-programa-redd",
+        "titulo": "Jujuy fortalece la agenda forestal y climática del programa REDD+",
+        "descripcion": "El Ministerio de Ambiente evaluó avances del Programa Pago por Resultados (REDD+) para la conservación de bosques nativos.",
+        "imagen": null,
+        "sitio": "transamericaradio.com.ar"
+      }
+    ],
+    "Tucumán": [
+      {
+        "url": "https://aapepyg.com/2025/08/13/deforestacion-y-usos-suelo-implicancias-territoriales-en-el-este-tucumano/",
+        "titulo": "Deforestación y usos de suelo: implicancias territoriales en el este tucumano",
+        "descripcion": null,
+        "imagen": null,
+        "sitio": "aapepyg.com"
+      }
+    ],
+    "Catamarca": [
+      {
+        "url": "https://redaf.org.ar/vecinos-autoconvocados-logran-que-catamarca-suspenda-deforestacion-y-revise-controles/",
+        "titulo": "Vecinos autoconvocados logran que Catamarca suspenda deforestación y revise controles",
+        "descripcion": "Un desmonte fue detenido en Santa Rosa; el gobierno suspendió actividades y anunció controles más rigurosos.",
+        "imagen": null,
+        "sitio": "redaf.org.ar"
+      },
+      {
+        "url": "https://www.elancasti.com.ar/edicion-impresa/impacto-dificil-calcular-n614491",
+        "titulo": "Impacto difícil de calcular",
+        "descripcion": "Catamarca perdió más de 1.400 hectáreas de bosque nativo en 2023; se cuestiona la fiscalización de la Ley de Bosques.",
+        "imagen": null,
+        "sitio": "elancasti.com.ar"
+      }
+    ],
+    "Entre Ríos": [
+      {
+        "url": "https://www.bomberosra.org.ar/2023/01/24/incendios-forestales-en-entre-rios-2.html",
+        "titulo": "Incendios forestales en Entre Ríos",
+        "descripcion": "Bomberos voluntarios combatieron incendios forestales en Concepción del Uruguay durante enero de 2023.",
+        "imagen": null,
+        "sitio": "bomberosra.org.ar"
+      },
+      {
+        "url": "https://eraverde.com.ar/dias-infernales-con-9-grandes-incendios-forestales-en-entre-rios/",
+        "titulo": "Días infernales: 9 grandes incendios forestales en Entre Ríos",
+        "descripcion": null,
+        "imagen": null,
+        "sitio": "eraverde.com.ar"
+      }
+    ],
+    "La Rioja": [
+      {
+        "url": "https://www.chilecito103fm.com.ar/la-rioja-perdio-70-000-hectareas-de-bosques-nativos-desde-el-ano-2014/",
+        "titulo": "La Rioja perdió 70.000 hectáreas de bosques nativos desde el año 2014",
+        "descripcion": "Entre 2014 y 2023 la provincia perdió bosque nativo, sobre todo en la región del Chaco: \"persistente aunque no masiva\".",
+        "imagen": null,
+        "sitio": "chilecito103fm.com.ar"
+      },
+      {
+        "url": "https://economiasustentable.com/noticias/la-capital-de-que-provincia-sera-reforestada-para-remediar-un-pasivo-ambiental",
+        "titulo": "La capital de La Rioja será reforestada para remediar un pasivo ambiental",
+        "descripcion": "El proyecto prevé la plantación de unos 30.000 almendros de la variedad Guara en la ciudad de La Rioja.",
+        "imagen": null,
+        "sitio": "economiasustentable.com"
+      }
+    ],
+    "San Juan": [
+      {
+        "url": "https://www.diariodecuyo.com.ar/columnasdeopinion/San-Juan-requiere-mas-forestacion-en-funcion-de-que-el-verde-vende-20210501-0055.html",
+        "titulo": "San Juan requiere más forestación, en función de que \"el verde vende\"",
+        "descripcion": null,
+        "imagen": null,
+        "sitio": "diariodecuyo.com.ar"
+      }
+    ],
+    "Mendoza": [
+      {
+        "url": "https://www.mendoza.gov.ar/prensa/la-lucha-contra-la-desertificacion/",
+        "titulo": "La lucha contra la desertificación",
+        "descripcion": null,
+        "imagen": null,
+        "sitio": "mendoza.gov.ar"
+      },
+      {
+        "url": "https://www.losandes.com.ar/fincas/la-provincia-perdio-un-40-de-hectareas-forestales",
+        "titulo": "La provincia perdió un 40% de hectáreas forestales",
+        "descripcion": null,
+        "imagen": null,
+        "sitio": "losandes.com.ar"
+      }
+    ],
+    "San Luis": [
+      {
+        "url": "https://lapoliticambiental.com.ar/contenido/5022/san-luis-deforestaron-154-mil-hectareas-en-los-ultimos-anos-y-varias-especies-es",
+        "titulo": "San Luis: deforestaron 154 mil hectáreas en los últimos años y hay varias especies amenazadas",
+        "descripcion": null,
+        "imagen": null,
+        "sitio": "lapoliticambiental.com.ar"
+      },
+      {
+        "url": "https://ambiente.sanluis.gov.ar/san-luis-tiene-seis-especies-amenazadas-por-la-deforestacion-y-los-incendios/",
+        "titulo": "San Luis tiene seis especies amenazadas por la deforestación y los incendios",
+        "descripcion": null,
+        "imagen": null,
+        "sitio": "ambiente.sanluis.gov.ar"
+      }
+    ],
+    "Ciudad Autónoma de Buenos Aires": [
+      {
+        "url": "https://buenosaires.gob.ar/gcaba_historico/biblioteca/riesgos-climaticos-y-adaptacion",
+        "titulo": "Riesgos climáticos y adaptación",
+        "descripcion": "Biblioteca del GCBA sobre riesgos climáticos y adaptación en la Ciudad de Buenos Aires.",
+        "imagen": null,
+        "sitio": "buenosaires.gob.ar"
+      }
+    ],
+    "Buenos Aires": [
+      {
+        "url": "https://www.gba.gob.ar/desarrollo_agrario/direccion_forestal",
+        "titulo": "Dirección Forestal — Ministerio de Desarrollo Agrario",
+        "descripcion": "Página institucional de la Dirección Forestal de la provincia de Buenos Aires.",
+        "imagen": null,
+        "sitio": "gba.gob.ar"
+      }
+    ],
+    "La Pampa": [
+      {
+        "url": "https://www.radiokermes.com/noticias/16788-bosques-nativos-aseguran-que-en-la-pampa-no-hay-deforestacion",
+        "titulo": "Bosques nativos: aseguran que en La Pampa no hay deforestación",
+        "descripcion": null,
+        "imagen": null,
+        "sitio": "radiokermes.com"
+      },
+      {
+        "url": "https://www.laarena.com.ar/nota/2020-2-29-5-11-0-la-pampa-tiene-la-cuarta-tasa-de-deforestacion-mas-baja-del-pais",
+        "titulo": "La Pampa tiene la cuarta tasa de deforestación más baja del país",
+        "descripcion": null,
+        "imagen": null,
+        "sitio": "laarena.com.ar"
+      }
+    ],
+    "Neuquén": [
+      {
+        "url": "https://www.noticiasnqn.com.ar/noticias/2026/05/28/337048-neuquen-refuerza-controles-y-avanza-con-15-mil-arboles-para-forestacion-urbana",
+        "titulo": "Neuquén refuerza controles y avanza con 15 mil árboles para forestación urbana",
+        "descripcion": null,
+        "imagen": null,
+        "sitio": "noticiasnqn.com.ar"
+      }
+    ],
+    "Río Negro": [
+      {
+        "url": "https://www.rionegro.com.ar/anuncian-en-viedma-un-programa-de-reforestacion-del-monte-nativo-1678491/",
+        "titulo": "Anuncian en Viedma un programa de reforestación del monte nativo",
+        "descripcion": null,
+        "imagen": null,
+        "sitio": "rionegro.com.ar"
+      },
+      {
+        "url": "https://www.argentina.gob.ar/noticias/los-incendios-en-rio-negro-vistos-desde-el-espacio",
+        "titulo": "Los incendios en Río Negro vistos desde el espacio",
+        "descripcion": null,
+        "imagen": null,
+        "sitio": "argentina.gob.ar"
+      }
+    ],
+    "Chubut": [
+      {
+        "url": "https://www.greenpeace.org/argentina/story/problemas/bosques/ecocidio-anunciado-en-chubut-21-000-hectareas-arrasadas-por-el-fuego/",
+        "titulo": "Ecocidio anunciado en Chubut: 21.000 hectáreas arrasadas por el fuego",
+        "descripcion": null,
+        "imagen": null,
+        "sitio": "greenpeace.org"
+      },
+      {
+        "url": "https://www.clarin.com/fotogalerias/incendios-chubut-impactantes-imagenes-avance-fuego-patagonia-argentina-cholila_5_3IEPnTW1jc.html",
+        "titulo": "Incendios en Chubut: impactantes imágenes del avance del fuego en la Patagonia (Cholila)",
+        "descripcion": null,
+        "imagen": null,
+        "sitio": "clarin.com"
+      }
+    ],
+    "Santa Cruz": [
+      {
+        "url": "https://www.greenpeace.org/argentina/blog/problemas/bosques/los-peores-incendios-en-60-anos-se-multiplicaron-por-10-los-bosques-patagonicos-arrasados-por-el-fuego/",
+        "titulo": "Los peores incendios en 60 años: se multiplicaron por 10 los bosques patagónicos arrasados por el fuego",
+        "descripcion": "El fuego avanzó sobre el Parque Nacional Los Glaciares, en Santa Cruz (290 ha consumidas en la provincia).",
+        "imagen": null,
+        "sitio": "greenpeace.org"
+      }
+    ],
+    "Tierra del Fuego, Antártida e Islas del Atlántico Sur": [
+      {
+        "url": "https://www.airedesantafe.com.ar/actualidad/avanza-la-deforestacion-bosques-nativos-tierra-del-fuego-el-corredor-del-beagle-n122246",
+        "titulo": "Avanza la deforestación de bosques nativos en Tierra del Fuego: el corredor del Beagle",
+        "descripcion": null,
+        "imagen": null,
+        "sitio": "airedesantafe.com.ar"
+      },
+      {
+        "url": "https://www.greenpeace.org/argentina/story/greenpeace/sobre-los-incendios-en-tierra-del-fuego/",
+        "titulo": "Sobre los incendios en Tierra del Fuego",
+        "descripcion": null,
+        "imagen": null,
+        "sitio": "greenpeace.org"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2828 @@
+{
+  "generado": "2026-10-03T19:15:14.824Z",
+  "nacional": [
+    {
+      "anio": "2001",
+      "hectareas": 252326.64
+    },
+    {
+      "anio": "2002",
+      "hectareas": 248762.27
+    },
+    {
+      "anio": "2003",
+      "hectareas": 385553.93
+    },
+    {
+      "anio": "2004",
+      "hectareas": 563502.18
+    },
+    {
+      "anio": "2005",
+      "hectareas": 418872.4
+    },
+    {
+      "anio": "2006",
+      "hectareas": 379947.63
+    },
+    {
+      "anio": "2007",
+      "hectareas": 437906.5
+    },
+    {
+      "anio": "2008",
+      "hectareas": 680608.2
+    },
+    {
+      "anio": "2009",
+      "hectareas": 362648.02
+    },
+    {
+      "anio": "2010",
+      "hectareas": 446831.77
+    },
+    {
+      "anio": "2011",
+      "hectareas": 422602.14
+    },
+    {
+      "anio": "2012",
+      "hectareas": 380406.03
+    },
+    {
+      "anio": "2013",
+      "hectareas": 394367.55
+    },
+    {
+      "anio": "2014",
+      "hectareas": 258739.6
+    },
+    {
+      "anio": "2015",
+      "hectareas": 208904.8
+    },
+    {
+      "anio": "2016",
+      "hectareas": 246206.12
+    },
+    {
+      "anio": "2017",
+      "hectareas": 224743.77
+    },
+    {
+      "anio": "2018",
+      "hectareas": 195156.53
+    },
+    {
+      "anio": "2019",
+      "hectareas": 153048.79
+    },
+    {
+      "anio": "2020",
+      "hectareas": 203966.92
+    },
+    {
+      "anio": "2021",
+      "hectareas": 209746.62
+    },
+    {
+      "anio": "2022",
+      "hectareas": 198266.05
+    },
+    {
+      "anio": "2023",
+      "hectareas": 221923.82
+    },
+    {
+      "anio": "2024",
+      "hectareas": 185087.07
+    }
+  ],
+  "por_provincia": [
+    {
+      "anio": "2001",
+      "provincia": "Buenos Aires",
+      "hectareas": 5650.92
+    },
+    {
+      "anio": "2001",
+      "provincia": "Catamarca",
+      "hectareas": 4644.99
+    },
+    {
+      "anio": "2001",
+      "provincia": "Chaco",
+      "hectareas": 64149.13
+    },
+    {
+      "anio": "2001",
+      "provincia": "Chubut",
+      "hectareas": 1232.91
+    },
+    {
+      "anio": "2001",
+      "provincia": "Córdoba",
+      "hectareas": 8201.64
+    },
+    {
+      "anio": "2001",
+      "provincia": "Corrientes",
+      "hectareas": 6319.98
+    },
+    {
+      "anio": "2001",
+      "provincia": "Entre Ríos",
+      "hectareas": 6895.17
+    },
+    {
+      "anio": "2001",
+      "provincia": "Formosa",
+      "hectareas": 1709.32
+    },
+    {
+      "anio": "2001",
+      "provincia": "Jujuy",
+      "hectareas": 3231.09
+    },
+    {
+      "anio": "2001",
+      "provincia": "La Pampa",
+      "hectareas": 74.52
+    },
+    {
+      "anio": "2001",
+      "provincia": "La Rioja",
+      "hectareas": 921.81
+    },
+    {
+      "anio": "2001",
+      "provincia": "Mendoza",
+      "hectareas": 13.86
+    },
+    {
+      "anio": "2001",
+      "provincia": "Misiones",
+      "hectareas": 23852.25
+    },
+    {
+      "anio": "2001",
+      "provincia": "Neuquén",
+      "hectareas": 7.38
+    },
+    {
+      "anio": "2001",
+      "provincia": "Río Negro",
+      "hectareas": 526.95
+    },
+    {
+      "anio": "2001",
+      "provincia": "Salta",
+      "hectareas": 27281.34
+    },
+    {
+      "anio": "2001",
+      "provincia": "San Juan",
+      "hectareas": 6.3
+    },
+    {
+      "anio": "2001",
+      "provincia": "San Luis",
+      "hectareas": 37.25
+    },
+    {
+      "anio": "2001",
+      "provincia": "Santa Cruz",
+      "hectareas": 161.64
+    },
+    {
+      "anio": "2001",
+      "provincia": "Santa Fe",
+      "hectareas": 6752.34
+    },
+    {
+      "anio": "2001",
+      "provincia": "Santiago del Estero",
+      "hectareas": 81638.84
+    },
+    {
+      "anio": "2001",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 1401.75
+    },
+    {
+      "anio": "2001",
+      "provincia": "Tucumán",
+      "hectareas": 7615.26
+    },
+    {
+      "anio": "2002",
+      "provincia": "Buenos Aires",
+      "hectareas": 1809.63
+    },
+    {
+      "anio": "2002",
+      "provincia": "Catamarca",
+      "hectareas": 3856.95
+    },
+    {
+      "anio": "2002",
+      "provincia": "Chaco",
+      "hectareas": 45100.97
+    },
+    {
+      "anio": "2002",
+      "provincia": "Chubut",
+      "hectareas": 1801.44
+    },
+    {
+      "anio": "2002",
+      "provincia": "Córdoba",
+      "hectareas": 3360.37
+    },
+    {
+      "anio": "2002",
+      "provincia": "Corrientes",
+      "hectareas": 5599.44
+    },
+    {
+      "anio": "2002",
+      "provincia": "Entre Ríos",
+      "hectareas": 8088.66
+    },
+    {
+      "anio": "2002",
+      "provincia": "Formosa",
+      "hectareas": 280.96
+    },
+    {
+      "anio": "2002",
+      "provincia": "Jujuy",
+      "hectareas": 2571.57
+    },
+    {
+      "anio": "2002",
+      "provincia": "La Pampa",
+      "hectareas": 30.6
+    },
+    {
+      "anio": "2002",
+      "provincia": "La Rioja",
+      "hectareas": 1540.01
+    },
+    {
+      "anio": "2002",
+      "provincia": "Mendoza",
+      "hectareas": 49.86
+    },
+    {
+      "anio": "2002",
+      "provincia": "Misiones",
+      "hectareas": 23016.6
+    },
+    {
+      "anio": "2002",
+      "provincia": "Neuquén",
+      "hectareas": 67.23
+    },
+    {
+      "anio": "2002",
+      "provincia": "Río Negro",
+      "hectareas": 1646.19
+    },
+    {
+      "anio": "2002",
+      "provincia": "Salta",
+      "hectareas": 36665.1
+    },
+    {
+      "anio": "2002",
+      "provincia": "San Juan",
+      "hectareas": 19.17
+    },
+    {
+      "anio": "2002",
+      "provincia": "San Luis",
+      "hectareas": 24.03
+    },
+    {
+      "anio": "2002",
+      "provincia": "Santa Cruz",
+      "hectareas": 127.62
+    },
+    {
+      "anio": "2002",
+      "provincia": "Santa Fe",
+      "hectareas": 3221.84
+    },
+    {
+      "anio": "2002",
+      "provincia": "Santiago del Estero",
+      "hectareas": 103540.47
+    },
+    {
+      "anio": "2002",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 198.72
+    },
+    {
+      "anio": "2002",
+      "provincia": "Tucumán",
+      "hectareas": 6144.84
+    },
+    {
+      "anio": "2003",
+      "provincia": "Buenos Aires",
+      "hectareas": 2489.76
+    },
+    {
+      "anio": "2003",
+      "provincia": "Catamarca",
+      "hectareas": 13292.19
+    },
+    {
+      "anio": "2003",
+      "provincia": "Chaco",
+      "hectareas": 46403.46
+    },
+    {
+      "anio": "2003",
+      "provincia": "Chubut",
+      "hectareas": 1056.06
+    },
+    {
+      "anio": "2003",
+      "provincia": "Córdoba",
+      "hectareas": 12039.92
+    },
+    {
+      "anio": "2003",
+      "provincia": "Corrientes",
+      "hectareas": 6916.5
+    },
+    {
+      "anio": "2003",
+      "provincia": "Entre Ríos",
+      "hectareas": 11820.69
+    },
+    {
+      "anio": "2003",
+      "provincia": "Formosa",
+      "hectareas": 1230.99
+    },
+    {
+      "anio": "2003",
+      "provincia": "Jujuy",
+      "hectareas": 1968.39
+    },
+    {
+      "anio": "2003",
+      "provincia": "La Pampa",
+      "hectareas": 68.85
+    },
+    {
+      "anio": "2003",
+      "provincia": "La Rioja",
+      "hectareas": 458.05
+    },
+    {
+      "anio": "2003",
+      "provincia": "Mendoza",
+      "hectareas": 47.97
+    },
+    {
+      "anio": "2003",
+      "provincia": "Misiones",
+      "hectareas": 29646
+    },
+    {
+      "anio": "2003",
+      "provincia": "Neuquén",
+      "hectareas": 37.08
+    },
+    {
+      "anio": "2003",
+      "provincia": "Río Negro",
+      "hectareas": 266.4
+    },
+    {
+      "anio": "2003",
+      "provincia": "Salta",
+      "hectareas": 43252.56
+    },
+    {
+      "anio": "2003",
+      "provincia": "San Juan",
+      "hectareas": 10.8
+    },
+    {
+      "anio": "2003",
+      "provincia": "San Luis",
+      "hectareas": 324.09
+    },
+    {
+      "anio": "2003",
+      "provincia": "Santa Cruz",
+      "hectareas": 291.24
+    },
+    {
+      "anio": "2003",
+      "provincia": "Santa Fe",
+      "hectareas": 3531.4
+    },
+    {
+      "anio": "2003",
+      "provincia": "Santiago del Estero",
+      "hectareas": 197794.43
+    },
+    {
+      "anio": "2003",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 702.72
+    },
+    {
+      "anio": "2003",
+      "provincia": "Tucumán",
+      "hectareas": 11904.39
+    },
+    {
+      "anio": "2004",
+      "provincia": "Buenos Aires",
+      "hectareas": 3632.4
+    },
+    {
+      "anio": "2004",
+      "provincia": "Catamarca",
+      "hectareas": 8579.43
+    },
+    {
+      "anio": "2004",
+      "provincia": "Chaco",
+      "hectareas": 63394.27
+    },
+    {
+      "anio": "2004",
+      "provincia": "Chubut",
+      "hectareas": 736.29
+    },
+    {
+      "anio": "2004",
+      "provincia": "Córdoba",
+      "hectareas": 14626.61
+    },
+    {
+      "anio": "2004",
+      "provincia": "Corrientes",
+      "hectareas": 10504.35
+    },
+    {
+      "anio": "2004",
+      "provincia": "Entre Ríos",
+      "hectareas": 15922.08
+    },
+    {
+      "anio": "2004",
+      "provincia": "Formosa",
+      "hectareas": 2005.03
+    },
+    {
+      "anio": "2004",
+      "provincia": "Jujuy",
+      "hectareas": 5462.01
+    },
+    {
+      "anio": "2004",
+      "provincia": "La Pampa",
+      "hectareas": 95.85
+    },
+    {
+      "anio": "2004",
+      "provincia": "La Rioja",
+      "hectareas": 2375.3
+    },
+    {
+      "anio": "2004",
+      "provincia": "Mendoza",
+      "hectareas": 36
+    },
+    {
+      "anio": "2004",
+      "provincia": "Misiones",
+      "hectareas": 37732.95
+    },
+    {
+      "anio": "2004",
+      "provincia": "Neuquén",
+      "hectareas": 54.81
+    },
+    {
+      "anio": "2004",
+      "provincia": "Río Negro",
+      "hectareas": 821.79
+    },
+    {
+      "anio": "2004",
+      "provincia": "Salta",
+      "hectareas": 145934.82
+    },
+    {
+      "anio": "2004",
+      "provincia": "San Juan",
+      "hectareas": 32.4
+    },
+    {
+      "anio": "2004",
+      "provincia": "San Luis",
+      "hectareas": 944.64
+    },
+    {
+      "anio": "2004",
+      "provincia": "Santa Cruz",
+      "hectareas": 252.27
+    },
+    {
+      "anio": "2004",
+      "provincia": "Santa Fe",
+      "hectareas": 9419.35
+    },
+    {
+      "anio": "2004",
+      "provincia": "Santiago del Estero",
+      "hectareas": 219631.59
+    },
+    {
+      "anio": "2004",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 2493.72
+    },
+    {
+      "anio": "2004",
+      "provincia": "Tucumán",
+      "hectareas": 18814.23
+    },
+    {
+      "anio": "2005",
+      "provincia": "Buenos Aires",
+      "hectareas": 3063.6
+    },
+    {
+      "anio": "2005",
+      "provincia": "Catamarca",
+      "hectareas": 6546.6
+    },
+    {
+      "anio": "2005",
+      "provincia": "Chaco",
+      "hectareas": 47246.6
+    },
+    {
+      "anio": "2005",
+      "provincia": "Chubut",
+      "hectareas": 788.85
+    },
+    {
+      "anio": "2005",
+      "provincia": "Córdoba",
+      "hectareas": 9733.83
+    },
+    {
+      "anio": "2005",
+      "provincia": "Corrientes",
+      "hectareas": 9729.9
+    },
+    {
+      "anio": "2005",
+      "provincia": "Entre Ríos",
+      "hectareas": 15197.49
+    },
+    {
+      "anio": "2005",
+      "provincia": "Formosa",
+      "hectareas": 9396.52
+    },
+    {
+      "anio": "2005",
+      "provincia": "Jujuy",
+      "hectareas": 3852.36
+    },
+    {
+      "anio": "2005",
+      "provincia": "La Pampa",
+      "hectareas": 56.43
+    },
+    {
+      "anio": "2005",
+      "provincia": "La Rioja",
+      "hectareas": 1797.37
+    },
+    {
+      "anio": "2005",
+      "provincia": "Mendoza",
+      "hectareas": 51.66
+    },
+    {
+      "anio": "2005",
+      "provincia": "Misiones",
+      "hectareas": 41366.16
+    },
+    {
+      "anio": "2005",
+      "provincia": "Neuquén",
+      "hectareas": 257.4
+    },
+    {
+      "anio": "2005",
+      "provincia": "Río Negro",
+      "hectareas": 980.28
+    },
+    {
+      "anio": "2005",
+      "provincia": "Salta",
+      "hectareas": 113673.69
+    },
+    {
+      "anio": "2005",
+      "provincia": "San Juan",
+      "hectareas": 37.72
+    },
+    {
+      "anio": "2005",
+      "provincia": "San Luis",
+      "hectareas": 744.3
+    },
+    {
+      "anio": "2005",
+      "provincia": "Santa Cruz",
+      "hectareas": 188.91
+    },
+    {
+      "anio": "2005",
+      "provincia": "Santa Fe",
+      "hectareas": 5064.44
+    },
+    {
+      "anio": "2005",
+      "provincia": "Santiago del Estero",
+      "hectareas": 135965.05
+    },
+    {
+      "anio": "2005",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 806.76
+    },
+    {
+      "anio": "2005",
+      "provincia": "Tucumán",
+      "hectareas": 12326.49
+    },
+    {
+      "anio": "2006",
+      "provincia": "Buenos Aires",
+      "hectareas": 3912.03
+    },
+    {
+      "anio": "2006",
+      "provincia": "Catamarca",
+      "hectareas": 5974.56
+    },
+    {
+      "anio": "2006",
+      "provincia": "Chaco",
+      "hectareas": 34357.95
+    },
+    {
+      "anio": "2006",
+      "provincia": "Chubut",
+      "hectareas": 1622.07
+    },
+    {
+      "anio": "2006",
+      "provincia": "Córdoba",
+      "hectareas": 13196.32
+    },
+    {
+      "anio": "2006",
+      "provincia": "Corrientes",
+      "hectareas": 11551.41
+    },
+    {
+      "anio": "2006",
+      "provincia": "Entre Ríos",
+      "hectareas": 20570.4
+    },
+    {
+      "anio": "2006",
+      "provincia": "Formosa",
+      "hectareas": 7257.59
+    },
+    {
+      "anio": "2006",
+      "provincia": "Jujuy",
+      "hectareas": 2001.33
+    },
+    {
+      "anio": "2006",
+      "provincia": "La Pampa",
+      "hectareas": 107.19
+    },
+    {
+      "anio": "2006",
+      "provincia": "La Rioja",
+      "hectareas": 1312.6
+    },
+    {
+      "anio": "2006",
+      "provincia": "Mendoza",
+      "hectareas": 31.95
+    },
+    {
+      "anio": "2006",
+      "provincia": "Misiones",
+      "hectareas": 44910.9
+    },
+    {
+      "anio": "2006",
+      "provincia": "Neuquén",
+      "hectareas": 62.1
+    },
+    {
+      "anio": "2006",
+      "provincia": "Río Negro",
+      "hectareas": 1003.86
+    },
+    {
+      "anio": "2006",
+      "provincia": "Salta",
+      "hectareas": 81384.66
+    },
+    {
+      "anio": "2006",
+      "provincia": "San Juan",
+      "hectareas": 16.38
+    },
+    {
+      "anio": "2006",
+      "provincia": "San Luis",
+      "hectareas": 531.36
+    },
+    {
+      "anio": "2006",
+      "provincia": "Santa Cruz",
+      "hectareas": 127.08
+    },
+    {
+      "anio": "2006",
+      "provincia": "Santa Fe",
+      "hectareas": 8486.42
+    },
+    {
+      "anio": "2006",
+      "provincia": "Santiago del Estero",
+      "hectareas": 131916.76
+    },
+    {
+      "anio": "2006",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 786.78
+    },
+    {
+      "anio": "2006",
+      "provincia": "Tucumán",
+      "hectareas": 8825.94
+    },
+    {
+      "anio": "2007",
+      "provincia": "Buenos Aires",
+      "hectareas": 2762.64
+    },
+    {
+      "anio": "2007",
+      "provincia": "Catamarca",
+      "hectareas": 5376.15
+    },
+    {
+      "anio": "2007",
+      "provincia": "Chaco",
+      "hectareas": 40406.65
+    },
+    {
+      "anio": "2007",
+      "provincia": "Chubut",
+      "hectareas": 638.19
+    },
+    {
+      "anio": "2007",
+      "provincia": "Córdoba",
+      "hectareas": 13185.07
+    },
+    {
+      "anio": "2007",
+      "provincia": "Corrientes",
+      "hectareas": 11832.48
+    },
+    {
+      "anio": "2007",
+      "provincia": "Entre Ríos",
+      "hectareas": 14902.65
+    },
+    {
+      "anio": "2007",
+      "provincia": "Formosa",
+      "hectareas": 16136.7
+    },
+    {
+      "anio": "2007",
+      "provincia": "Jujuy",
+      "hectareas": 1869.93
+    },
+    {
+      "anio": "2007",
+      "provincia": "La Pampa",
+      "hectareas": 36.72
+    },
+    {
+      "anio": "2007",
+      "provincia": "La Rioja",
+      "hectareas": 1009.27
+    },
+    {
+      "anio": "2007",
+      "provincia": "Mendoza",
+      "hectareas": 29.16
+    },
+    {
+      "anio": "2007",
+      "provincia": "Misiones",
+      "hectareas": 38311.29
+    },
+    {
+      "anio": "2007",
+      "provincia": "Neuquén",
+      "hectareas": 25.38
+    },
+    {
+      "anio": "2007",
+      "provincia": "Río Negro",
+      "hectareas": 319.77
+    },
+    {
+      "anio": "2007",
+      "provincia": "Salta",
+      "hectareas": 92505.15
+    },
+    {
+      "anio": "2007",
+      "provincia": "San Juan",
+      "hectareas": 9
+    },
+    {
+      "anio": "2007",
+      "provincia": "San Luis",
+      "hectareas": 1083.15
+    },
+    {
+      "anio": "2007",
+      "provincia": "Santa Cruz",
+      "hectareas": 583.92
+    },
+    {
+      "anio": "2007",
+      "provincia": "Santa Fe",
+      "hectareas": 8736.62
+    },
+    {
+      "anio": "2007",
+      "provincia": "Santiago del Estero",
+      "hectareas": 177679.07
+    },
+    {
+      "anio": "2007",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 472.05
+    },
+    {
+      "anio": "2007",
+      "provincia": "Tucumán",
+      "hectareas": 9995.49
+    },
+    {
+      "anio": "2008",
+      "provincia": "Buenos Aires",
+      "hectareas": 2879.37
+    },
+    {
+      "anio": "2008",
+      "provincia": "Catamarca",
+      "hectareas": 7684.47
+    },
+    {
+      "anio": "2008",
+      "provincia": "Chaco",
+      "hectareas": 34817.36
+    },
+    {
+      "anio": "2008",
+      "provincia": "Chubut",
+      "hectareas": 2146.32
+    },
+    {
+      "anio": "2008",
+      "provincia": "Córdoba",
+      "hectareas": 12113.78
+    },
+    {
+      "anio": "2008",
+      "provincia": "Corrientes",
+      "hectareas": 13800.78
+    },
+    {
+      "anio": "2008",
+      "provincia": "Entre Ríos",
+      "hectareas": 19559.61
+    },
+    {
+      "anio": "2008",
+      "provincia": "Formosa",
+      "hectareas": 19681.36
+    },
+    {
+      "anio": "2008",
+      "provincia": "Jujuy",
+      "hectareas": 7779.51
+    },
+    {
+      "anio": "2008",
+      "provincia": "La Pampa",
+      "hectareas": 110.97
+    },
+    {
+      "anio": "2008",
+      "provincia": "La Rioja",
+      "hectareas": 2584.27
+    },
+    {
+      "anio": "2008",
+      "provincia": "Mendoza",
+      "hectareas": 98.19
+    },
+    {
+      "anio": "2008",
+      "provincia": "Misiones",
+      "hectareas": 45809.82
+    },
+    {
+      "anio": "2008",
+      "provincia": "Neuquén",
+      "hectareas": 66.24
+    },
+    {
+      "anio": "2008",
+      "provincia": "Río Negro",
+      "hectareas": 364.5
+    },
+    {
+      "anio": "2008",
+      "provincia": "Salta",
+      "hectareas": 300521.52
+    },
+    {
+      "anio": "2008",
+      "provincia": "San Juan",
+      "hectareas": 21.7
+    },
+    {
+      "anio": "2008",
+      "provincia": "San Luis",
+      "hectareas": 2702.52
+    },
+    {
+      "anio": "2008",
+      "provincia": "Santa Cruz",
+      "hectareas": 99.27
+    },
+    {
+      "anio": "2008",
+      "provincia": "Santa Fe",
+      "hectareas": 7042.33
+    },
+    {
+      "anio": "2008",
+      "provincia": "Santiago del Estero",
+      "hectareas": 182902.96
+    },
+    {
+      "anio": "2008",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 1905.93
+    },
+    {
+      "anio": "2008",
+      "provincia": "Tucumán",
+      "hectareas": 15915.42
+    },
+    {
+      "anio": "2009",
+      "provincia": "Buenos Aires",
+      "hectareas": 4011.75
+    },
+    {
+      "anio": "2009",
+      "provincia": "Catamarca",
+      "hectareas": 2402.55
+    },
+    {
+      "anio": "2009",
+      "provincia": "Chaco",
+      "hectareas": 41456.86
+    },
+    {
+      "anio": "2009",
+      "provincia": "Chubut",
+      "hectareas": 596.34
+    },
+    {
+      "anio": "2009",
+      "provincia": "Córdoba",
+      "hectareas": 11093.21
+    },
+    {
+      "anio": "2009",
+      "provincia": "Corrientes",
+      "hectareas": 11723.31
+    },
+    {
+      "anio": "2009",
+      "provincia": "Entre Ríos",
+      "hectareas": 14041.53
+    },
+    {
+      "anio": "2009",
+      "provincia": "Formosa",
+      "hectareas": 24928.44
+    },
+    {
+      "anio": "2009",
+      "provincia": "Jujuy",
+      "hectareas": 4715.01
+    },
+    {
+      "anio": "2009",
+      "provincia": "La Pampa",
+      "hectareas": 53.28
+    },
+    {
+      "anio": "2009",
+      "provincia": "La Rioja",
+      "hectareas": 1329.01
+    },
+    {
+      "anio": "2009",
+      "provincia": "Mendoza",
+      "hectareas": 18.36
+    },
+    {
+      "anio": "2009",
+      "provincia": "Misiones",
+      "hectareas": 25972.29
+    },
+    {
+      "anio": "2009",
+      "provincia": "Neuquén",
+      "hectareas": 12.87
+    },
+    {
+      "anio": "2009",
+      "provincia": "Río Negro",
+      "hectareas": 1171.71
+    },
+    {
+      "anio": "2009",
+      "provincia": "Salta",
+      "hectareas": 89794.98
+    },
+    {
+      "anio": "2009",
+      "provincia": "San Juan",
+      "hectareas": 6.3
+    },
+    {
+      "anio": "2009",
+      "provincia": "San Luis",
+      "hectareas": 764.8
+    },
+    {
+      "anio": "2009",
+      "provincia": "Santa Cruz",
+      "hectareas": 766.26
+    },
+    {
+      "anio": "2009",
+      "provincia": "Santa Fe",
+      "hectareas": 2153.32
+    },
+    {
+      "anio": "2009",
+      "provincia": "Santiago del Estero",
+      "hectareas": 114665.21
+    },
+    {
+      "anio": "2009",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 2377.53
+    },
+    {
+      "anio": "2009",
+      "provincia": "Tucumán",
+      "hectareas": 8593.11
+    },
+    {
+      "anio": "2010",
+      "provincia": "Buenos Aires",
+      "hectareas": 2109.33
+    },
+    {
+      "anio": "2010",
+      "provincia": "Catamarca",
+      "hectareas": 4373.01
+    },
+    {
+      "anio": "2010",
+      "provincia": "Chaco",
+      "hectareas": 27746.16
+    },
+    {
+      "anio": "2010",
+      "provincia": "Chubut",
+      "hectareas": 267.66
+    },
+    {
+      "anio": "2010",
+      "provincia": "Córdoba",
+      "hectareas": 7921.12
+    },
+    {
+      "anio": "2010",
+      "provincia": "Corrientes",
+      "hectareas": 10932.03
+    },
+    {
+      "anio": "2010",
+      "provincia": "Entre Ríos",
+      "hectareas": 11105.01
+    },
+    {
+      "anio": "2010",
+      "provincia": "Formosa",
+      "hectareas": 34384.83
+    },
+    {
+      "anio": "2010",
+      "provincia": "Jujuy",
+      "hectareas": 15866.55
+    },
+    {
+      "anio": "2010",
+      "provincia": "La Pampa",
+      "hectareas": 43.2
+    },
+    {
+      "anio": "2010",
+      "provincia": "La Rioja",
+      "hectareas": 4056.89
+    },
+    {
+      "anio": "2010",
+      "provincia": "Mendoza",
+      "hectareas": 11.52
+    },
+    {
+      "anio": "2010",
+      "provincia": "Misiones",
+      "hectareas": 31352.49
+    },
+    {
+      "anio": "2010",
+      "provincia": "Neuquén",
+      "hectareas": 23.22
+    },
+    {
+      "anio": "2010",
+      "provincia": "Río Negro",
+      "hectareas": 428.22
+    },
+    {
+      "anio": "2010",
+      "provincia": "Salta",
+      "hectareas": 154244.25
+    },
+    {
+      "anio": "2010",
+      "provincia": "San Juan",
+      "hectareas": 10.71
+    },
+    {
+      "anio": "2010",
+      "provincia": "San Luis",
+      "hectareas": 2084.76
+    },
+    {
+      "anio": "2010",
+      "provincia": "Santa Cruz",
+      "hectareas": 585.72
+    },
+    {
+      "anio": "2010",
+      "provincia": "Santa Fe",
+      "hectareas": 5075.22
+    },
+    {
+      "anio": "2010",
+      "provincia": "Santiago del Estero",
+      "hectareas": 120599.44
+    },
+    {
+      "anio": "2010",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 2090.7
+    },
+    {
+      "anio": "2010",
+      "provincia": "Tucumán",
+      "hectareas": 11519.73
+    },
+    {
+      "anio": "2011",
+      "provincia": "Buenos Aires",
+      "hectareas": 3992.49
+    },
+    {
+      "anio": "2011",
+      "provincia": "Catamarca",
+      "hectareas": 6619.41
+    },
+    {
+      "anio": "2011",
+      "provincia": "Chaco",
+      "hectareas": 51707.11
+    },
+    {
+      "anio": "2011",
+      "provincia": "Chubut",
+      "hectareas": 719.37
+    },
+    {
+      "anio": "2011",
+      "provincia": "Córdoba",
+      "hectareas": 5359.24
+    },
+    {
+      "anio": "2011",
+      "provincia": "Corrientes",
+      "hectareas": 13955.22
+    },
+    {
+      "anio": "2011",
+      "provincia": "Entre Ríos",
+      "hectareas": 14691.06
+    },
+    {
+      "anio": "2011",
+      "provincia": "Formosa",
+      "hectareas": 31938.43
+    },
+    {
+      "anio": "2011",
+      "provincia": "Jujuy",
+      "hectareas": 8378.82
+    },
+    {
+      "anio": "2011",
+      "provincia": "La Pampa",
+      "hectareas": 19.53
+    },
+    {
+      "anio": "2011",
+      "provincia": "La Rioja",
+      "hectareas": 2834.91
+    },
+    {
+      "anio": "2011",
+      "provincia": "Mendoza",
+      "hectareas": 25.29
+    },
+    {
+      "anio": "2011",
+      "provincia": "Misiones",
+      "hectareas": 29406.33
+    },
+    {
+      "anio": "2011",
+      "provincia": "Neuquén",
+      "hectareas": 9.27
+    },
+    {
+      "anio": "2011",
+      "provincia": "Río Negro",
+      "hectareas": 173.88
+    },
+    {
+      "anio": "2011",
+      "provincia": "Salta",
+      "hectareas": 120654.45
+    },
+    {
+      "anio": "2011",
+      "provincia": "San Juan",
+      "hectareas": 33.05
+    },
+    {
+      "anio": "2011",
+      "provincia": "San Luis",
+      "hectareas": 522.99
+    },
+    {
+      "anio": "2011",
+      "provincia": "Santa Cruz",
+      "hectareas": 76.41
+    },
+    {
+      "anio": "2011",
+      "provincia": "Santa Fe",
+      "hectareas": 6791.54
+    },
+    {
+      "anio": "2011",
+      "provincia": "Santiago del Estero",
+      "hectareas": 108669.47
+    },
+    {
+      "anio": "2011",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 2829.69
+    },
+    {
+      "anio": "2011",
+      "provincia": "Tucumán",
+      "hectareas": 13194.18
+    },
+    {
+      "anio": "2012",
+      "provincia": "Buenos Aires",
+      "hectareas": 4672.98
+    },
+    {
+      "anio": "2012",
+      "provincia": "Catamarca",
+      "hectareas": 2678.13
+    },
+    {
+      "anio": "2012",
+      "provincia": "Chaco",
+      "hectareas": 20525.41
+    },
+    {
+      "anio": "2012",
+      "provincia": "Chubut",
+      "hectareas": 4006.35
+    },
+    {
+      "anio": "2012",
+      "provincia": "Córdoba",
+      "hectareas": 4832.05
+    },
+    {
+      "anio": "2012",
+      "provincia": "Corrientes",
+      "hectareas": 22286.43
+    },
+    {
+      "anio": "2012",
+      "provincia": "Entre Ríos",
+      "hectareas": 12556.53
+    },
+    {
+      "anio": "2012",
+      "provincia": "Formosa",
+      "hectareas": 28010.13
+    },
+    {
+      "anio": "2012",
+      "provincia": "Jujuy",
+      "hectareas": 4818.69
+    },
+    {
+      "anio": "2012",
+      "provincia": "La Pampa",
+      "hectareas": 90.72
+    },
+    {
+      "anio": "2012",
+      "provincia": "La Rioja",
+      "hectareas": 2574.75
+    },
+    {
+      "anio": "2012",
+      "provincia": "Mendoza",
+      "hectareas": 17.73
+    },
+    {
+      "anio": "2012",
+      "provincia": "Misiones",
+      "hectareas": 36968.94
+    },
+    {
+      "anio": "2012",
+      "provincia": "Neuquén",
+      "hectareas": 43.38
+    },
+    {
+      "anio": "2012",
+      "provincia": "Río Negro",
+      "hectareas": 1502.1
+    },
+    {
+      "anio": "2012",
+      "provincia": "Salta",
+      "hectareas": 127472.94
+    },
+    {
+      "anio": "2012",
+      "provincia": "San Juan",
+      "hectareas": 4.68
+    },
+    {
+      "anio": "2012",
+      "provincia": "San Luis",
+      "hectareas": 235.26
+    },
+    {
+      "anio": "2012",
+      "provincia": "Santa Cruz",
+      "hectareas": 5107.68
+    },
+    {
+      "anio": "2012",
+      "provincia": "Santa Fe",
+      "hectareas": 5386.31
+    },
+    {
+      "anio": "2012",
+      "provincia": "Santiago del Estero",
+      "hectareas": 81704.73
+    },
+    {
+      "anio": "2012",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 3245.94
+    },
+    {
+      "anio": "2012",
+      "provincia": "Tucumán",
+      "hectareas": 11664.18
+    },
+    {
+      "anio": "2013",
+      "provincia": "Buenos Aires",
+      "hectareas": 1746.99
+    },
+    {
+      "anio": "2013",
+      "provincia": "Catamarca",
+      "hectareas": 2068.81
+    },
+    {
+      "anio": "2013",
+      "provincia": "Chaco",
+      "hectareas": 32421.23
+    },
+    {
+      "anio": "2013",
+      "provincia": "Chubut",
+      "hectareas": 2677.14
+    },
+    {
+      "anio": "2013",
+      "provincia": "Córdoba",
+      "hectareas": 4451.69
+    },
+    {
+      "anio": "2013",
+      "provincia": "Corrientes",
+      "hectareas": 15821.28
+    },
+    {
+      "anio": "2013",
+      "provincia": "Entre Ríos",
+      "hectareas": 12250.8
+    },
+    {
+      "anio": "2013",
+      "provincia": "Formosa",
+      "hectareas": 24658.79
+    },
+    {
+      "anio": "2013",
+      "provincia": "Jujuy",
+      "hectareas": 16363.08
+    },
+    {
+      "anio": "2013",
+      "provincia": "La Pampa",
+      "hectareas": 34.56
+    },
+    {
+      "anio": "2013",
+      "provincia": "La Rioja",
+      "hectareas": 7096.07
+    },
+    {
+      "anio": "2013",
+      "provincia": "Mendoza",
+      "hectareas": 50.85
+    },
+    {
+      "anio": "2013",
+      "provincia": "Misiones",
+      "hectareas": 28093.41
+    },
+    {
+      "anio": "2013",
+      "provincia": "Neuquén",
+      "hectareas": 81.54
+    },
+    {
+      "anio": "2013",
+      "provincia": "Río Negro",
+      "hectareas": 829.17
+    },
+    {
+      "anio": "2013",
+      "provincia": "Salta",
+      "hectareas": 122240.79
+    },
+    {
+      "anio": "2013",
+      "provincia": "San Juan",
+      "hectareas": 4.23
+    },
+    {
+      "anio": "2013",
+      "provincia": "San Luis",
+      "hectareas": 606.12
+    },
+    {
+      "anio": "2013",
+      "provincia": "Santa Cruz",
+      "hectareas": 106.92
+    },
+    {
+      "anio": "2013",
+      "provincia": "Santa Fe",
+      "hectareas": 8037.37
+    },
+    {
+      "anio": "2013",
+      "provincia": "Santiago del Estero",
+      "hectareas": 100353.44
+    },
+    {
+      "anio": "2013",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 599.13
+    },
+    {
+      "anio": "2013",
+      "provincia": "Tucumán",
+      "hectareas": 13774.14
+    },
+    {
+      "anio": "2014",
+      "provincia": "Buenos Aires",
+      "hectareas": 2732.49
+    },
+    {
+      "anio": "2014",
+      "provincia": "Catamarca",
+      "hectareas": 777.35
+    },
+    {
+      "anio": "2014",
+      "provincia": "Chaco",
+      "hectareas": 19629.57
+    },
+    {
+      "anio": "2014",
+      "provincia": "Chubut",
+      "hectareas": 881.1
+    },
+    {
+      "anio": "2014",
+      "provincia": "Córdoba",
+      "hectareas": 8358.82
+    },
+    {
+      "anio": "2014",
+      "provincia": "Corrientes",
+      "hectareas": 11916.72
+    },
+    {
+      "anio": "2014",
+      "provincia": "Entre Ríos",
+      "hectareas": 11031.57
+    },
+    {
+      "anio": "2014",
+      "provincia": "Formosa",
+      "hectareas": 8730.32
+    },
+    {
+      "anio": "2014",
+      "provincia": "Jujuy",
+      "hectareas": 5621.22
+    },
+    {
+      "anio": "2014",
+      "provincia": "La Pampa",
+      "hectareas": 77.4
+    },
+    {
+      "anio": "2014",
+      "provincia": "La Rioja",
+      "hectareas": 4200.74
+    },
+    {
+      "anio": "2014",
+      "provincia": "Mendoza",
+      "hectareas": 29.61
+    },
+    {
+      "anio": "2014",
+      "provincia": "Misiones",
+      "hectareas": 26699.94
+    },
+    {
+      "anio": "2014",
+      "provincia": "Neuquén",
+      "hectareas": 35.1
+    },
+    {
+      "anio": "2014",
+      "provincia": "Río Negro",
+      "hectareas": 379.62
+    },
+    {
+      "anio": "2014",
+      "provincia": "Salta",
+      "hectareas": 73047.06
+    },
+    {
+      "anio": "2014",
+      "provincia": "San Juan",
+      "hectareas": 186.09
+    },
+    {
+      "anio": "2014",
+      "provincia": "San Luis",
+      "hectareas": 1306.58
+    },
+    {
+      "anio": "2014",
+      "provincia": "Santa Cruz",
+      "hectareas": 39.15
+    },
+    {
+      "anio": "2014",
+      "provincia": "Santa Fe",
+      "hectareas": 3399.31
+    },
+    {
+      "anio": "2014",
+      "provincia": "Santiago del Estero",
+      "hectareas": 73587.81
+    },
+    {
+      "anio": "2014",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 176.85
+    },
+    {
+      "anio": "2014",
+      "provincia": "Tucumán",
+      "hectareas": 5895.18
+    },
+    {
+      "anio": "2015",
+      "provincia": "Buenos Aires",
+      "hectareas": 709.92
+    },
+    {
+      "anio": "2015",
+      "provincia": "Catamarca",
+      "hectareas": 1832.94
+    },
+    {
+      "anio": "2015",
+      "provincia": "Chaco",
+      "hectareas": 21779.27
+    },
+    {
+      "anio": "2015",
+      "provincia": "Chubut",
+      "hectareas": 34391.34
+    },
+    {
+      "anio": "2015",
+      "provincia": "Córdoba",
+      "hectareas": 1690.47
+    },
+    {
+      "anio": "2015",
+      "provincia": "Corrientes",
+      "hectareas": 8587.44
+    },
+    {
+      "anio": "2015",
+      "provincia": "Entre Ríos",
+      "hectareas": 4944.69
+    },
+    {
+      "anio": "2015",
+      "provincia": "Formosa",
+      "hectareas": 10543.71
+    },
+    {
+      "anio": "2015",
+      "provincia": "Jujuy",
+      "hectareas": 4186.8
+    },
+    {
+      "anio": "2015",
+      "provincia": "La Pampa",
+      "hectareas": 3.6
+    },
+    {
+      "anio": "2015",
+      "provincia": "La Rioja",
+      "hectareas": 15419.93
+    },
+    {
+      "anio": "2015",
+      "provincia": "Mendoza",
+      "hectareas": 19.44
+    },
+    {
+      "anio": "2015",
+      "provincia": "Misiones",
+      "hectareas": 17952.66
+    },
+    {
+      "anio": "2015",
+      "provincia": "Neuquén",
+      "hectareas": 49.14
+    },
+    {
+      "anio": "2015",
+      "provincia": "Río Negro",
+      "hectareas": 417.69
+    },
+    {
+      "anio": "2015",
+      "provincia": "Salta",
+      "hectareas": 45398.34
+    },
+    {
+      "anio": "2015",
+      "provincia": "San Juan",
+      "hectareas": 0.18
+    },
+    {
+      "anio": "2015",
+      "provincia": "San Luis",
+      "hectareas": 157.14
+    },
+    {
+      "anio": "2015",
+      "provincia": "Santa Fe",
+      "hectareas": 2700.4
+    },
+    {
+      "anio": "2015",
+      "provincia": "Santiago del Estero",
+      "hectareas": 33948.46
+    },
+    {
+      "anio": "2015",
+      "provincia": "Tucumán",
+      "hectareas": 4171.23
+    },
+    {
+      "anio": "2016",
+      "provincia": "Buenos Aires",
+      "hectareas": 1569.24
+    },
+    {
+      "anio": "2016",
+      "provincia": "Catamarca",
+      "hectareas": 2346.29
+    },
+    {
+      "anio": "2016",
+      "provincia": "Chaco",
+      "hectareas": 25567.96
+    },
+    {
+      "anio": "2016",
+      "provincia": "Chubut",
+      "hectareas": 10800.99
+    },
+    {
+      "anio": "2016",
+      "provincia": "Córdoba",
+      "hectareas": 2234.51
+    },
+    {
+      "anio": "2016",
+      "provincia": "Corrientes",
+      "hectareas": 10419.48
+    },
+    {
+      "anio": "2016",
+      "provincia": "Entre Ríos",
+      "hectareas": 9154.8
+    },
+    {
+      "anio": "2016",
+      "provincia": "Formosa",
+      "hectareas": 16710.82
+    },
+    {
+      "anio": "2016",
+      "provincia": "Jujuy",
+      "hectareas": 2546.55
+    },
+    {
+      "anio": "2016",
+      "provincia": "La Pampa",
+      "hectareas": 0.09
+    },
+    {
+      "anio": "2016",
+      "provincia": "La Rioja",
+      "hectareas": 12587.98
+    },
+    {
+      "anio": "2016",
+      "provincia": "Mendoza",
+      "hectareas": 21.24
+    },
+    {
+      "anio": "2016",
+      "provincia": "Misiones",
+      "hectareas": 34923.42
+    },
+    {
+      "anio": "2016",
+      "provincia": "Neuquén",
+      "hectareas": 52.74
+    },
+    {
+      "anio": "2016",
+      "provincia": "Río Negro",
+      "hectareas": 327.24
+    },
+    {
+      "anio": "2016",
+      "provincia": "Salta",
+      "hectareas": 49270.32
+    },
+    {
+      "anio": "2016",
+      "provincia": "San Juan",
+      "hectareas": 221.28
+    },
+    {
+      "anio": "2016",
+      "provincia": "San Luis",
+      "hectareas": 68.67
+    },
+    {
+      "anio": "2016",
+      "provincia": "Santa Fe",
+      "hectareas": 12495.59
+    },
+    {
+      "anio": "2016",
+      "provincia": "Santiago del Estero",
+      "hectareas": 50374.49
+    },
+    {
+      "anio": "2016",
+      "provincia": "Tucumán",
+      "hectareas": 4512.42
+    },
+    {
+      "anio": "2017",
+      "provincia": "Buenos Aires",
+      "hectareas": 2598.66
+    },
+    {
+      "anio": "2017",
+      "provincia": "Catamarca",
+      "hectareas": 3718.54
+    },
+    {
+      "anio": "2017",
+      "provincia": "Chaco",
+      "hectareas": 36006.29
+    },
+    {
+      "anio": "2017",
+      "provincia": "Chubut",
+      "hectareas": 1316.97
+    },
+    {
+      "anio": "2017",
+      "provincia": "Córdoba",
+      "hectareas": 1056.24
+    },
+    {
+      "anio": "2017",
+      "provincia": "Corrientes",
+      "hectareas": 8437.41
+    },
+    {
+      "anio": "2017",
+      "provincia": "Entre Ríos",
+      "hectareas": 6579.99
+    },
+    {
+      "anio": "2017",
+      "provincia": "Formosa",
+      "hectareas": 15757.83
+    },
+    {
+      "anio": "2017",
+      "provincia": "Jujuy",
+      "hectareas": 4652.64
+    },
+    {
+      "anio": "2017",
+      "provincia": "La Rioja",
+      "hectareas": 6273.11
+    },
+    {
+      "anio": "2017",
+      "provincia": "Misiones",
+      "hectareas": 50192.73
+    },
+    {
+      "anio": "2017",
+      "provincia": "Neuquén",
+      "hectareas": 5.31
+    },
+    {
+      "anio": "2017",
+      "provincia": "Río Negro",
+      "hectareas": 133.74
+    },
+    {
+      "anio": "2017",
+      "provincia": "Salta",
+      "hectareas": 36623.52
+    },
+    {
+      "anio": "2017",
+      "provincia": "San Juan",
+      "hectareas": 0.9
+    },
+    {
+      "anio": "2017",
+      "provincia": "San Luis",
+      "hectareas": 177.59
+    },
+    {
+      "anio": "2017",
+      "provincia": "Santa Fe",
+      "hectareas": 2864.68
+    },
+    {
+      "anio": "2017",
+      "provincia": "Santiago del Estero",
+      "hectareas": 42358.21
+    },
+    {
+      "anio": "2017",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 291.33
+    },
+    {
+      "anio": "2017",
+      "provincia": "Tucumán",
+      "hectareas": 5698.08
+    },
+    {
+      "anio": "2018",
+      "provincia": "Buenos Aires",
+      "hectareas": 1413.27
+    },
+    {
+      "anio": "2018",
+      "provincia": "Catamarca",
+      "hectareas": 1238.94
+    },
+    {
+      "anio": "2018",
+      "provincia": "Chaco",
+      "hectareas": 39439.91
+    },
+    {
+      "anio": "2018",
+      "provincia": "Chubut",
+      "hectareas": 513.63
+    },
+    {
+      "anio": "2018",
+      "provincia": "Córdoba",
+      "hectareas": 1663.9
+    },
+    {
+      "anio": "2018",
+      "provincia": "Corrientes",
+      "hectareas": 5999.85
+    },
+    {
+      "anio": "2018",
+      "provincia": "Entre Ríos",
+      "hectareas": 4807.08
+    },
+    {
+      "anio": "2018",
+      "provincia": "Formosa",
+      "hectareas": 22512.27
+    },
+    {
+      "anio": "2018",
+      "provincia": "Jujuy",
+      "hectareas": 1544.22
+    },
+    {
+      "anio": "2018",
+      "provincia": "La Pampa",
+      "hectareas": 4.41
+    },
+    {
+      "anio": "2018",
+      "provincia": "La Rioja",
+      "hectareas": 2113.42
+    },
+    {
+      "anio": "2018",
+      "provincia": "Mendoza",
+      "hectareas": 2.34
+    },
+    {
+      "anio": "2018",
+      "provincia": "Misiones",
+      "hectareas": 29137.59
+    },
+    {
+      "anio": "2018",
+      "provincia": "Neuquén",
+      "hectareas": 18.9
+    },
+    {
+      "anio": "2018",
+      "provincia": "Río Negro",
+      "hectareas": 365.04
+    },
+    {
+      "anio": "2018",
+      "provincia": "Salta",
+      "hectareas": 26705.97
+    },
+    {
+      "anio": "2018",
+      "provincia": "San Juan",
+      "hectareas": 2.25
+    },
+    {
+      "anio": "2018",
+      "provincia": "San Luis",
+      "hectareas": 89.91
+    },
+    {
+      "anio": "2018",
+      "provincia": "Santa Cruz",
+      "hectareas": 11.7
+    },
+    {
+      "anio": "2018",
+      "provincia": "Santa Fe",
+      "hectareas": 2464.21
+    },
+    {
+      "anio": "2018",
+      "provincia": "Santiago del Estero",
+      "hectareas": 52722.8
+    },
+    {
+      "anio": "2018",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 9.9
+    },
+    {
+      "anio": "2018",
+      "provincia": "Tucumán",
+      "hectareas": 2375.01
+    },
+    {
+      "anio": "2019",
+      "provincia": "Buenos Aires",
+      "hectareas": 906.48
+    },
+    {
+      "anio": "2019",
+      "provincia": "Catamarca",
+      "hectareas": 1213.56
+    },
+    {
+      "anio": "2019",
+      "provincia": "Chaco",
+      "hectareas": 9709.23
+    },
+    {
+      "anio": "2019",
+      "provincia": "Chubut",
+      "hectareas": 650.79
+    },
+    {
+      "anio": "2019",
+      "provincia": "Córdoba",
+      "hectareas": 580.14
+    },
+    {
+      "anio": "2019",
+      "provincia": "Corrientes",
+      "hectareas": 5671.35
+    },
+    {
+      "anio": "2019",
+      "provincia": "Entre Ríos",
+      "hectareas": 4139.19
+    },
+    {
+      "anio": "2019",
+      "provincia": "Formosa",
+      "hectareas": 17680.66
+    },
+    {
+      "anio": "2019",
+      "provincia": "Jujuy",
+      "hectareas": 3272.22
+    },
+    {
+      "anio": "2019",
+      "provincia": "La Pampa",
+      "hectareas": 6.48
+    },
+    {
+      "anio": "2019",
+      "provincia": "La Rioja",
+      "hectareas": 1955.81
+    },
+    {
+      "anio": "2019",
+      "provincia": "Mendoza",
+      "hectareas": 1.17
+    },
+    {
+      "anio": "2019",
+      "provincia": "Misiones",
+      "hectareas": 30540.69
+    },
+    {
+      "anio": "2019",
+      "provincia": "Neuquén",
+      "hectareas": 0.72
+    },
+    {
+      "anio": "2019",
+      "provincia": "Río Negro",
+      "hectareas": 398.97
+    },
+    {
+      "anio": "2019",
+      "provincia": "Salta",
+      "hectareas": 27370.71
+    },
+    {
+      "anio": "2019",
+      "provincia": "San Juan",
+      "hectareas": 0.99
+    },
+    {
+      "anio": "2019",
+      "provincia": "San Luis",
+      "hectareas": 2151.66
+    },
+    {
+      "anio": "2019",
+      "provincia": "Santa Cruz",
+      "hectareas": 22.59
+    },
+    {
+      "anio": "2019",
+      "provincia": "Santa Fe",
+      "hectareas": 881.55
+    },
+    {
+      "anio": "2019",
+      "provincia": "Santiago del Estero",
+      "hectareas": 42570.94
+    },
+    {
+      "anio": "2019",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 744.03
+    },
+    {
+      "anio": "2019",
+      "provincia": "Tucumán",
+      "hectareas": 2578.86
+    },
+    {
+      "anio": "2020",
+      "provincia": "Buenos Aires",
+      "hectareas": 916.11
+    },
+    {
+      "anio": "2020",
+      "provincia": "Catamarca",
+      "hectareas": 2132.01
+    },
+    {
+      "anio": "2020",
+      "provincia": "Chaco",
+      "hectareas": 14203.07
+    },
+    {
+      "anio": "2020",
+      "provincia": "Chubut",
+      "hectareas": 384.39
+    },
+    {
+      "anio": "2020",
+      "provincia": "Córdoba",
+      "hectareas": 1006.29
+    },
+    {
+      "anio": "2020",
+      "provincia": "Corrientes",
+      "hectareas": 5403.6
+    },
+    {
+      "anio": "2020",
+      "provincia": "Entre Ríos",
+      "hectareas": 3672.72
+    },
+    {
+      "anio": "2020",
+      "provincia": "Formosa",
+      "hectareas": 13519.69
+    },
+    {
+      "anio": "2020",
+      "provincia": "Jujuy",
+      "hectareas": 6702.93
+    },
+    {
+      "anio": "2020",
+      "provincia": "La Pampa",
+      "hectareas": 8.28
+    },
+    {
+      "anio": "2020",
+      "provincia": "La Rioja",
+      "hectareas": 6542.01
+    },
+    {
+      "anio": "2020",
+      "provincia": "Mendoza",
+      "hectareas": 0.09
+    },
+    {
+      "anio": "2020",
+      "provincia": "Misiones",
+      "hectareas": 34994.16
+    },
+    {
+      "anio": "2020",
+      "provincia": "Neuquén",
+      "hectareas": 6.39
+    },
+    {
+      "anio": "2020",
+      "provincia": "Río Negro",
+      "hectareas": 167.49
+    },
+    {
+      "anio": "2020",
+      "provincia": "Salta",
+      "hectareas": 42624.81
+    },
+    {
+      "anio": "2020",
+      "provincia": "San Juan",
+      "hectareas": 2.07
+    },
+    {
+      "anio": "2020",
+      "provincia": "San Luis",
+      "hectareas": 2955.04
+    },
+    {
+      "anio": "2020",
+      "provincia": "Santa Cruz",
+      "hectareas": 15.48
+    },
+    {
+      "anio": "2020",
+      "provincia": "Santa Fe",
+      "hectareas": 1617.74
+    },
+    {
+      "anio": "2020",
+      "provincia": "Santiago del Estero",
+      "hectareas": 60385.11
+    },
+    {
+      "anio": "2020",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 743.67
+    },
+    {
+      "anio": "2020",
+      "provincia": "Tucumán",
+      "hectareas": 5963.76
+    },
+    {
+      "anio": "2021",
+      "provincia": "Buenos Aires",
+      "hectareas": 1442.25
+    },
+    {
+      "anio": "2021",
+      "provincia": "Catamarca",
+      "hectareas": 1693.26
+    },
+    {
+      "anio": "2021",
+      "provincia": "Chaco",
+      "hectareas": 10090.63
+    },
+    {
+      "anio": "2021",
+      "provincia": "Chubut",
+      "hectareas": 11701.44
+    },
+    {
+      "anio": "2021",
+      "provincia": "Córdoba",
+      "hectareas": 3836.89
+    },
+    {
+      "anio": "2021",
+      "provincia": "Corrientes",
+      "hectareas": 8325.09
+    },
+    {
+      "anio": "2021",
+      "provincia": "Entre Ríos",
+      "hectareas": 6115.14
+    },
+    {
+      "anio": "2021",
+      "provincia": "Formosa",
+      "hectareas": 6016.76
+    },
+    {
+      "anio": "2021",
+      "provincia": "Jujuy",
+      "hectareas": 2479.68
+    },
+    {
+      "anio": "2021",
+      "provincia": "La Pampa",
+      "hectareas": 62.19
+    },
+    {
+      "anio": "2021",
+      "provincia": "La Rioja",
+      "hectareas": 4099.42
+    },
+    {
+      "anio": "2021",
+      "provincia": "Mendoza",
+      "hectareas": 1.98
+    },
+    {
+      "anio": "2021",
+      "provincia": "Misiones",
+      "hectareas": 35462.34
+    },
+    {
+      "anio": "2021",
+      "provincia": "Neuquén",
+      "hectareas": 14.67
+    },
+    {
+      "anio": "2021",
+      "provincia": "Río Negro",
+      "hectareas": 6118.11
+    },
+    {
+      "anio": "2021",
+      "provincia": "Salta",
+      "hectareas": 25916.58
+    },
+    {
+      "anio": "2021",
+      "provincia": "San Juan",
+      "hectareas": 27.8
+    },
+    {
+      "anio": "2021",
+      "provincia": "San Luis",
+      "hectareas": 258.88
+    },
+    {
+      "anio": "2021",
+      "provincia": "Santa Cruz",
+      "hectareas": 35.01
+    },
+    {
+      "anio": "2021",
+      "provincia": "Santa Fe",
+      "hectareas": 1714.67
+    },
+    {
+      "anio": "2021",
+      "provincia": "Santiago del Estero",
+      "hectareas": 80156.19
+    },
+    {
+      "anio": "2021",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 490.95
+    },
+    {
+      "anio": "2021",
+      "provincia": "Tucumán",
+      "hectareas": 3686.67
+    },
+    {
+      "anio": "2022",
+      "provincia": "Buenos Aires",
+      "hectareas": 1549.62
+    },
+    {
+      "anio": "2022",
+      "provincia": "Catamarca",
+      "hectareas": 2028.96
+    },
+    {
+      "anio": "2022",
+      "provincia": "Chaco",
+      "hectareas": 11811.69
+    },
+    {
+      "anio": "2022",
+      "provincia": "Chubut",
+      "hectareas": 641.34
+    },
+    {
+      "anio": "2022",
+      "provincia": "Córdoba",
+      "hectareas": 1306
+    },
+    {
+      "anio": "2022",
+      "provincia": "Corrientes",
+      "hectareas": 10379.97
+    },
+    {
+      "anio": "2022",
+      "provincia": "Entre Ríos",
+      "hectareas": 5542.92
+    },
+    {
+      "anio": "2022",
+      "provincia": "Formosa",
+      "hectareas": 14850.89
+    },
+    {
+      "anio": "2022",
+      "provincia": "Jujuy",
+      "hectareas": 2922.66
+    },
+    {
+      "anio": "2022",
+      "provincia": "La Pampa",
+      "hectareas": 24.12
+    },
+    {
+      "anio": "2022",
+      "provincia": "La Rioja",
+      "hectareas": 3967.36
+    },
+    {
+      "anio": "2022",
+      "provincia": "Mendoza",
+      "hectareas": 0.81
+    },
+    {
+      "anio": "2022",
+      "provincia": "Misiones",
+      "hectareas": 37646.37
+    },
+    {
+      "anio": "2022",
+      "provincia": "Neuquén",
+      "hectareas": 4.86
+    },
+    {
+      "anio": "2022",
+      "provincia": "Río Negro",
+      "hectareas": 11671.92
+    },
+    {
+      "anio": "2022",
+      "provincia": "Salta",
+      "hectareas": 31420.08
+    },
+    {
+      "anio": "2022",
+      "provincia": "San Juan",
+      "hectareas": 0
+    },
+    {
+      "anio": "2022",
+      "provincia": "San Luis",
+      "hectareas": 141.4
+    },
+    {
+      "anio": "2022",
+      "provincia": "Santa Cruz",
+      "hectareas": 3.87
+    },
+    {
+      "anio": "2022",
+      "provincia": "Santa Fe",
+      "hectareas": 1472.94
+    },
+    {
+      "anio": "2022",
+      "provincia": "Santiago del Estero",
+      "hectareas": 54750.62
+    },
+    {
+      "anio": "2022",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 485.91
+    },
+    {
+      "anio": "2022",
+      "provincia": "Tucumán",
+      "hectareas": 5641.74
+    },
+    {
+      "anio": "2023",
+      "provincia": "Buenos Aires",
+      "hectareas": 2048.58
+    },
+    {
+      "anio": "2023",
+      "provincia": "Catamarca",
+      "hectareas": 1116.18
+    },
+    {
+      "anio": "2023",
+      "provincia": "Chaco",
+      "hectareas": 29779.88
+    },
+    {
+      "anio": "2023",
+      "provincia": "Chubut",
+      "hectareas": 2281.95
+    },
+    {
+      "anio": "2023",
+      "provincia": "Córdoba",
+      "hectareas": 1992.77
+    },
+    {
+      "anio": "2023",
+      "provincia": "Corrientes",
+      "hectareas": 12022.92
+    },
+    {
+      "anio": "2023",
+      "provincia": "Entre Ríos",
+      "hectareas": 8009.73
+    },
+    {
+      "anio": "2023",
+      "provincia": "Formosa",
+      "hectareas": 47947.45
+    },
+    {
+      "anio": "2023",
+      "provincia": "Jujuy",
+      "hectareas": 3638.61
+    },
+    {
+      "anio": "2023",
+      "provincia": "La Pampa",
+      "hectareas": 67.14
+    },
+    {
+      "anio": "2023",
+      "provincia": "La Rioja",
+      "hectareas": 18739.02
+    },
+    {
+      "anio": "2023",
+      "provincia": "Mendoza",
+      "hectareas": 2.97
+    },
+    {
+      "anio": "2023",
+      "provincia": "Misiones",
+      "hectareas": 21874.59
+    },
+    {
+      "anio": "2023",
+      "provincia": "Neuquén",
+      "hectareas": 4.05
+    },
+    {
+      "anio": "2023",
+      "provincia": "Río Negro",
+      "hectareas": 2690.91
+    },
+    {
+      "anio": "2023",
+      "provincia": "Salta",
+      "hectareas": 19632.51
+    },
+    {
+      "anio": "2023",
+      "provincia": "San Juan",
+      "hectareas": 450.1
+    },
+    {
+      "anio": "2023",
+      "provincia": "San Luis",
+      "hectareas": 1291.35
+    },
+    {
+      "anio": "2023",
+      "provincia": "Santa Cruz",
+      "hectareas": 16.02
+    },
+    {
+      "anio": "2023",
+      "provincia": "Santa Fe",
+      "hectareas": 9679.06
+    },
+    {
+      "anio": "2023",
+      "provincia": "Santiago del Estero",
+      "hectareas": 29309.79
+    },
+    {
+      "anio": "2023",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 5055.12
+    },
+    {
+      "anio": "2023",
+      "provincia": "Tucumán",
+      "hectareas": 4273.11
+    },
+    {
+      "anio": "2024",
+      "provincia": "Buenos Aires",
+      "hectareas": 2613.33
+    },
+    {
+      "anio": "2024",
+      "provincia": "Catamarca",
+      "hectareas": 1736.28
+    },
+    {
+      "anio": "2024",
+      "provincia": "Chaco",
+      "hectareas": 20303.72
+    },
+    {
+      "anio": "2024",
+      "provincia": "Chubut",
+      "hectareas": 7634.88
+    },
+    {
+      "anio": "2024",
+      "provincia": "Córdoba",
+      "hectareas": 1912.89
+    },
+    {
+      "anio": "2024",
+      "provincia": "Corrientes",
+      "hectareas": 9545.67
+    },
+    {
+      "anio": "2024",
+      "provincia": "Entre Ríos",
+      "hectareas": 6849.45
+    },
+    {
+      "anio": "2024",
+      "provincia": "Formosa",
+      "hectareas": 13660.53
+    },
+    {
+      "anio": "2024",
+      "provincia": "Jujuy",
+      "hectareas": 4725.54
+    },
+    {
+      "anio": "2024",
+      "provincia": "La Pampa",
+      "hectareas": 71.1
+    },
+    {
+      "anio": "2024",
+      "provincia": "La Rioja",
+      "hectareas": 5876.37
+    },
+    {
+      "anio": "2024",
+      "provincia": "Mendoza",
+      "hectareas": 2.16
+    },
+    {
+      "anio": "2024",
+      "provincia": "Misiones",
+      "hectareas": 24266.43
+    },
+    {
+      "anio": "2024",
+      "provincia": "Neuquén",
+      "hectareas": 3.33
+    },
+    {
+      "anio": "2024",
+      "provincia": "Río Negro",
+      "hectareas": 1007.73
+    },
+    {
+      "anio": "2024",
+      "provincia": "Salta",
+      "hectareas": 18381.15
+    },
+    {
+      "anio": "2024",
+      "provincia": "San Juan",
+      "hectareas": 0.45
+    },
+    {
+      "anio": "2024",
+      "provincia": "San Luis",
+      "hectareas": 902.74
+    },
+    {
+      "anio": "2024",
+      "provincia": "Santa Cruz",
+      "hectareas": 5.76
+    },
+    {
+      "anio": "2024",
+      "provincia": "Santa Fe",
+      "hectareas": 7161.2
+    },
+    {
+      "anio": "2024",
+      "provincia": "Santiago del Estero",
+      "hectareas": 50801.02
+    },
+    {
+      "anio": "2024",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 2275.92
+    },
+    {
+      "anio": "2024",
+      "provincia": "Tucumán",
+      "hectareas": 5349.42
+    }
+  ]
+}

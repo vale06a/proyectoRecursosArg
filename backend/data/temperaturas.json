@@ -1,0 +1,4759 @@
+{
+  "generado": "2026-09-27T19:05:11.213Z",
+  "nacional": [
+    {
+      "anio": "2001",
+      "media": 15.44,
+      "maxima": 44.6,
+      "minima": -23
+    },
+    {
+      "anio": "2002",
+      "media": 15.25,
+      "maxima": 46,
+      "minima": -17.7
+    },
+    {
+      "anio": "2003",
+      "media": 15.68,
+      "maxima": 45.9,
+      "minima": -13
+    },
+    {
+      "anio": "2004",
+      "media": 15.73,
+      "maxima": 43.5,
+      "minima": -14.2
+    },
+    {
+      "anio": "2005",
+      "media": 15.31,
+      "maxima": 44.5,
+      "minima": -17
+    },
+    {
+      "anio": "2006",
+      "media": 16.01,
+      "maxima": 44.4,
+      "minima": -17.1
+    },
+    {
+      "anio": "2007",
+      "media": 14.73,
+      "maxima": 42.4,
+      "minima": -19
+    },
+    {
+      "anio": "2008",
+      "media": 15.74,
+      "maxima": 43,
+      "minima": -19.7
+    },
+    {
+      "anio": "2009",
+      "media": 15.87,
+      "maxima": 46.5,
+      "minima": -14.3
+    },
+    {
+      "anio": "2010",
+      "media": 14.94,
+      "maxima": 44.3,
+      "minima": -16
+    },
+    {
+      "anio": "2011",
+      "media": 15.33,
+      "maxima": 46,
+      "minima": -16
+    },
+    {
+      "anio": "2012",
+      "media": 15.84,
+      "maxima": 45,
+      "minima": -12.4
+    },
+    {
+      "anio": "2013",
+      "media": 15.7,
+      "maxima": 45.5,
+      "minima": -15.4
+    },
+    {
+      "anio": "2014",
+      "media": 15.49,
+      "maxima": 46.1,
+      "minima": -17.4
+    },
+    {
+      "anio": "2015",
+      "media": 15.66,
+      "maxima": 42.8,
+      "minima": -13.9
+    },
+    {
+      "anio": "2016",
+      "media": 15.12,
+      "maxima": 44.2,
+      "minima": -17
+    },
+    {
+      "anio": "2017",
+      "media": 15.79,
+      "maxima": 45.5,
+      "minima": -25.4
+    },
+    {
+      "anio": "2018",
+      "media": 15.74,
+      "maxima": 43.5,
+      "minima": -17.5
+    },
+    {
+      "anio": "2019",
+      "media": 15.56,
+      "maxima": 44.5,
+      "minima": -14
+    },
+    {
+      "anio": "2020",
+      "media": 15.94,
+      "maxima": 44,
+      "minima": -16.8
+    },
+    {
+      "anio": "2021",
+      "media": 15.88,
+      "maxima": 44,
+      "minima": -15.3
+    },
+    {
+      "anio": "2022",
+      "media": 15.5,
+      "maxima": 45.6,
+      "minima": -19.9
+    },
+    {
+      "anio": "2023",
+      "media": 16.68,
+      "maxima": 46.5,
+      "minima": -22.5
+    },
+    {
+      "anio": "2024",
+      "media": 16.16,
+      "maxima": 45.7,
+      "minima": -17.5
+    }
+  ],
+  "por_provincia": [
+    {
+      "anio": "2001",
+      "provincia": "Buenos Aires",
+      "media": 15.31,
+      "maxima": 41,
+      "minima": -7.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2001",
+      "provincia": "Catamarca",
+      "media": 10.37,
+      "maxima": 40.7,
+      "minima": -4.4,
+      "puntos": 9
+    },
+    {
+      "anio": "2001",
+      "provincia": "Chaco",
+      "media": 23.55,
+      "maxima": 37.9,
+      "minima": -2.4,
+      "puntos": 7
+    },
+    {
+      "anio": "2001",
+      "provincia": "Chubut",
+      "media": 8.85,
+      "maxima": 37.5,
+      "minima": -18.2,
+      "puntos": 10
+    },
+    {
+      "anio": "2001",
+      "provincia": "Ciudad Autónoma de Buenos Aires",
+      "media": 17.01,
+      "maxima": 35.5,
+      "minima": 3,
+      "puntos": 1
+    },
+    {
+      "anio": "2001",
+      "provincia": "Córdoba",
+      "media": 18.01,
+      "maxima": 38.9,
+      "minima": -8.7,
+      "puntos": 10
+    },
+    {
+      "anio": "2001",
+      "provincia": "Corrientes",
+      "media": 21.17,
+      "maxima": 37.5,
+      "minima": -0.8,
+      "puntos": 8
+    },
+    {
+      "anio": "2001",
+      "provincia": "Entre Ríos",
+      "media": 18.64,
+      "maxima": 36.9,
+      "minima": -2.4,
+      "puntos": 6
+    },
+    {
+      "anio": "2001",
+      "provincia": "Formosa",
+      "media": 24.11,
+      "maxima": 42.6,
+      "minima": -2.8,
+      "puntos": 5
+    },
+    {
+      "anio": "2001",
+      "provincia": "Jujuy",
+      "media": 14.32,
+      "maxima": 38.3,
+      "minima": -2.6,
+      "puntos": 3
+    },
+    {
+      "anio": "2001",
+      "provincia": "La Pampa",
+      "media": 15.66,
+      "maxima": 40.2,
+      "minima": -5.8,
+      "puntos": 10
+    },
+    {
+      "anio": "2001",
+      "provincia": "La Rioja",
+      "media": 14.29,
+      "maxima": 42.6,
+      "minima": -4.2,
+      "puntos": 8
+    },
+    {
+      "anio": "2001",
+      "provincia": "Mendoza",
+      "media": 13.55,
+      "maxima": 39.6,
+      "minima": -10.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2001",
+      "provincia": "Misiones",
+      "media": 20.23,
+      "maxima": 38.6,
+      "minima": -1.7,
+      "puntos": 3
+    },
+    {
+      "anio": "2001",
+      "provincia": "Neuquén",
+      "media": 9.1,
+      "maxima": 38.3,
+      "minima": -6.1,
+      "puntos": 9
+    },
+    {
+      "anio": "2001",
+      "provincia": "Río Negro",
+      "media": 13.16,
+      "maxima": 40,
+      "minima": -23,
+      "puntos": 10
+    },
+    {
+      "anio": "2001",
+      "provincia": "Salta",
+      "media": 19.27,
+      "maxima": 41.5,
+      "minima": -4,
+      "puntos": 10
+    },
+    {
+      "anio": "2001",
+      "provincia": "San Juan",
+      "media": 11.84,
+      "maxima": 44.6,
+      "minima": -5.6,
+      "puntos": 8
+    },
+    {
+      "anio": "2001",
+      "provincia": "San Luis",
+      "media": 16.64,
+      "maxima": 40,
+      "minima": -10,
+      "puntos": 7
+    },
+    {
+      "anio": "2001",
+      "provincia": "Santa Cruz",
+      "media": 6.1,
+      "maxima": 29.6,
+      "minima": -17.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2001",
+      "provincia": "Santa Fe",
+      "media": 19.3,
+      "maxima": 38.6,
+      "minima": -5.3,
+      "puntos": 10
+    },
+    {
+      "anio": "2001",
+      "provincia": "Santiago del Estero",
+      "media": 22.05,
+      "maxima": 40.8,
+      "minima": -5.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2001",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "media": 5.82,
+      "maxima": 22.3,
+      "minima": -15,
+      "puntos": 2
+    },
+    {
+      "anio": "2001",
+      "provincia": "Tucumán",
+      "media": 21.41,
+      "maxima": 37.2,
+      "minima": -0.4,
+      "puntos": 1
+    },
+    {
+      "anio": "2002",
+      "provincia": "Buenos Aires",
+      "media": 14.85,
+      "maxima": 36.3,
+      "minima": -9.8,
+      "puntos": 10
+    },
+    {
+      "anio": "2002",
+      "provincia": "Catamarca",
+      "media": 10.52,
+      "maxima": 42,
+      "minima": -3.4,
+      "puntos": 9
+    },
+    {
+      "anio": "2002",
+      "provincia": "Chaco",
+      "media": 22.94,
+      "maxima": 38,
+      "minima": -0.8,
+      "puntos": 7
+    },
+    {
+      "anio": "2002",
+      "provincia": "Chubut",
+      "media": 8.46,
+      "maxima": 39.3,
+      "minima": -14.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2002",
+      "provincia": "Ciudad Autónoma de Buenos Aires",
+      "media": 16.58,
+      "maxima": 34.5,
+      "minima": 1.6,
+      "puntos": 1
+    },
+    {
+      "anio": "2002",
+      "provincia": "Córdoba",
+      "media": 18.03,
+      "maxima": 41,
+      "minima": -5.9,
+      "puntos": 10
+    },
+    {
+      "anio": "2002",
+      "provincia": "Corrientes",
+      "media": 20.78,
+      "maxima": 38.5,
+      "minima": -0.5,
+      "puntos": 8
+    },
+    {
+      "anio": "2002",
+      "provincia": "Entre Ríos",
+      "media": 18.14,
+      "maxima": 37,
+      "minima": -5.1,
+      "puntos": 6
+    },
+    {
+      "anio": "2002",
+      "provincia": "Formosa",
+      "media": 24.27,
+      "maxima": 46,
+      "minima": 1.1,
+      "puntos": 5
+    },
+    {
+      "anio": "2002",
+      "provincia": "Jujuy",
+      "media": 14.67,
+      "maxima": 39.9,
+      "minima": -1.9,
+      "puntos": 3
+    },
+    {
+      "anio": "2002",
+      "provincia": "La Pampa",
+      "media": 15.46,
+      "maxima": 36.5,
+      "minima": -8.9,
+      "puntos": 10
+    },
+    {
+      "anio": "2002",
+      "provincia": "La Rioja",
+      "media": 14.25,
+      "maxima": 42,
+      "minima": -1.6,
+      "puntos": 8
+    },
+    {
+      "anio": "2002",
+      "provincia": "Mendoza",
+      "media": 13.56,
+      "maxima": 39.1,
+      "minima": -9.7,
+      "puntos": 10
+    },
+    {
+      "anio": "2002",
+      "provincia": "Misiones",
+      "media": 20.77,
+      "maxima": 38.5,
+      "minima": 1.8,
+      "puntos": 3
+    },
+    {
+      "anio": "2002",
+      "provincia": "Neuquén",
+      "media": 8.46,
+      "maxima": 38.2,
+      "minima": -8,
+      "puntos": 9
+    },
+    {
+      "anio": "2002",
+      "provincia": "Río Negro",
+      "media": 12.74,
+      "maxima": 39.1,
+      "minima": -17,
+      "puntos": 10
+    },
+    {
+      "anio": "2002",
+      "provincia": "Salta",
+      "media": 19.59,
+      "maxima": 43,
+      "minima": -2.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2002",
+      "provincia": "San Juan",
+      "media": 11.71,
+      "maxima": 43,
+      "minima": -5.5,
+      "puntos": 8
+    },
+    {
+      "anio": "2002",
+      "provincia": "San Luis",
+      "media": 16.56,
+      "maxima": 38,
+      "minima": -9,
+      "puntos": 7
+    },
+    {
+      "anio": "2002",
+      "provincia": "Santa Cruz",
+      "media": 5.66,
+      "maxima": 35.2,
+      "minima": -17.7,
+      "puntos": 10
+    },
+    {
+      "anio": "2002",
+      "provincia": "Santa Fe",
+      "media": 19.04,
+      "maxima": 40,
+      "minima": -3.2,
+      "puntos": 10
+    },
+    {
+      "anio": "2002",
+      "provincia": "Santiago del Estero",
+      "media": 21.79,
+      "maxima": 43,
+      "minima": -4,
+      "puntos": 10
+    },
+    {
+      "anio": "2002",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "media": 5.47,
+      "maxima": 24,
+      "minima": -15,
+      "puntos": 2
+    },
+    {
+      "anio": "2002",
+      "provincia": "Tucumán",
+      "media": 21.77,
+      "maxima": 41,
+      "minima": 0.7,
+      "puntos": 1
+    },
+    {
+      "anio": "2003",
+      "provincia": "Buenos Aires",
+      "media": 15.15,
+      "maxima": 39.7,
+      "minima": -9,
+      "puntos": 10
+    },
+    {
+      "anio": "2003",
+      "provincia": "Catamarca",
+      "media": 11.13,
+      "maxima": 43.5,
+      "minima": -2.1,
+      "puntos": 9
+    },
+    {
+      "anio": "2003",
+      "provincia": "Chaco",
+      "media": 23.52,
+      "maxima": 41,
+      "minima": -3.4,
+      "puntos": 7
+    },
+    {
+      "anio": "2003",
+      "provincia": "Chubut",
+      "media": 8.99,
+      "maxima": 39.4,
+      "minima": -8.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2003",
+      "provincia": "Ciudad Autónoma de Buenos Aires",
+      "media": 16.35,
+      "maxima": 36,
+      "minima": 2.7,
+      "puntos": 1
+    },
+    {
+      "anio": "2003",
+      "provincia": "Córdoba",
+      "media": 18.25,
+      "maxima": 45.9,
+      "minima": -6.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2003",
+      "provincia": "Corrientes",
+      "media": 20.4,
+      "maxima": 40,
+      "minima": -0.3,
+      "puntos": 8
+    },
+    {
+      "anio": "2003",
+      "provincia": "Entre Ríos",
+      "media": 17.97,
+      "maxima": 38.9,
+      "minima": -2.4,
+      "puntos": 6
+    },
+    {
+      "anio": "2003",
+      "provincia": "Formosa",
+      "media": 24.09,
+      "maxima": 44,
+      "minima": -0.4,
+      "puntos": 5
+    },
+    {
+      "anio": "2003",
+      "provincia": "Jujuy",
+      "media": 14.47,
+      "maxima": 40.1,
+      "minima": -1.6,
+      "puntos": 3
+    },
+    {
+      "anio": "2003",
+      "provincia": "La Pampa",
+      "media": 16.46,
+      "maxima": 39.7,
+      "minima": -7.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2003",
+      "provincia": "La Rioja",
+      "media": 14.84,
+      "maxima": 44.6,
+      "minima": -2.5,
+      "puntos": 8
+    },
+    {
+      "anio": "2003",
+      "provincia": "Mendoza",
+      "media": 14.5,
+      "maxima": 44.4,
+      "minima": -9.7,
+      "puntos": 10
+    },
+    {
+      "anio": "2003",
+      "provincia": "Misiones",
+      "media": 19.73,
+      "maxima": 38.3,
+      "minima": -0.1,
+      "puntos": 3
+    },
+    {
+      "anio": "2003",
+      "provincia": "Neuquén",
+      "media": 9.37,
+      "maxima": 40.5,
+      "minima": -11,
+      "puntos": 9
+    },
+    {
+      "anio": "2003",
+      "provincia": "Río Negro",
+      "media": 13.34,
+      "maxima": 40,
+      "minima": -13,
+      "puntos": 10
+    },
+    {
+      "anio": "2003",
+      "provincia": "Salta",
+      "media": 19.32,
+      "maxima": 42.7,
+      "minima": -3.9,
+      "puntos": 10
+    },
+    {
+      "anio": "2003",
+      "provincia": "San Juan",
+      "media": 12.49,
+      "maxima": 45.4,
+      "minima": -4.5,
+      "puntos": 8
+    },
+    {
+      "anio": "2003",
+      "provincia": "San Luis",
+      "media": 17.2,
+      "maxima": 42,
+      "minima": -8.6,
+      "puntos": 7
+    },
+    {
+      "anio": "2003",
+      "provincia": "Santa Cruz",
+      "media": 6.72,
+      "maxima": 33.5,
+      "minima": -10.8,
+      "puntos": 10
+    },
+    {
+      "anio": "2003",
+      "provincia": "Santa Fe",
+      "media": 18.94,
+      "maxima": 40.1,
+      "minima": -3.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2003",
+      "provincia": "Santiago del Estero",
+      "media": 22.47,
+      "maxima": 44.3,
+      "minima": -4.3,
+      "puntos": 10
+    },
+    {
+      "anio": "2003",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "media": 6.22,
+      "maxima": 23.3,
+      "minima": -8,
+      "puntos": 2
+    },
+    {
+      "anio": "2003",
+      "provincia": "Tucumán",
+      "media": 22.7,
+      "maxima": 41,
+      "minima": -1.2,
+      "puntos": 1
+    },
+    {
+      "anio": "2004",
+      "provincia": "Buenos Aires",
+      "media": 15.5,
+      "maxima": 38,
+      "minima": -9,
+      "puntos": 10
+    },
+    {
+      "anio": "2004",
+      "provincia": "Catamarca",
+      "media": 10.72,
+      "maxima": 43.5,
+      "minima": -2.5,
+      "puntos": 9
+    },
+    {
+      "anio": "2004",
+      "provincia": "Chaco",
+      "media": 23,
+      "maxima": 41.6,
+      "minima": -4,
+      "puntos": 7
+    },
+    {
+      "anio": "2004",
+      "provincia": "Chubut",
+      "media": 9.77,
+      "maxima": 40,
+      "minima": -9.8,
+      "puntos": 10
+    },
+    {
+      "anio": "2004",
+      "provincia": "Ciudad Autónoma de Buenos Aires",
+      "media": 17.25,
+      "maxima": 35.3,
+      "minima": 0,
+      "puntos": 1
+    },
+    {
+      "anio": "2004",
+      "provincia": "Córdoba",
+      "media": 18.38,
+      "maxima": 39.8,
+      "minima": -7.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2004",
+      "provincia": "Corrientes",
+      "media": 20.91,
+      "maxima": 40.5,
+      "minima": -1.2,
+      "puntos": 8
+    },
+    {
+      "anio": "2004",
+      "provincia": "Entre Ríos",
+      "media": 18.9,
+      "maxima": 39,
+      "minima": -3.6,
+      "puntos": 6
+    },
+    {
+      "anio": "2004",
+      "provincia": "Formosa",
+      "media": 23.59,
+      "maxima": 43.5,
+      "minima": -3.2,
+      "puntos": 5
+    },
+    {
+      "anio": "2004",
+      "provincia": "Jujuy",
+      "media": 14.15,
+      "maxima": 41.5,
+      "minima": -2.8,
+      "puntos": 3
+    },
+    {
+      "anio": "2004",
+      "provincia": "La Pampa",
+      "media": 16.03,
+      "maxima": 37.2,
+      "minima": -4,
+      "puntos": 10
+    },
+    {
+      "anio": "2004",
+      "provincia": "La Rioja",
+      "media": 14.58,
+      "maxima": 42.6,
+      "minima": -3.6,
+      "puntos": 8
+    },
+    {
+      "anio": "2004",
+      "provincia": "Mendoza",
+      "media": 13.76,
+      "maxima": 38.3,
+      "minima": -8,
+      "puntos": 10
+    },
+    {
+      "anio": "2004",
+      "provincia": "Misiones",
+      "media": 20.16,
+      "maxima": 39,
+      "minima": 1,
+      "puntos": 3
+    },
+    {
+      "anio": "2004",
+      "provincia": "Neuquén",
+      "media": 9.47,
+      "maxima": 39.6,
+      "minima": -7,
+      "puntos": 9
+    },
+    {
+      "anio": "2004",
+      "provincia": "Río Negro",
+      "media": 13.32,
+      "maxima": 39,
+      "minima": -13,
+      "puntos": 10
+    },
+    {
+      "anio": "2004",
+      "provincia": "Salta",
+      "media": 18.98,
+      "maxima": 41,
+      "minima": -4.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2004",
+      "provincia": "San Juan",
+      "media": 11.92,
+      "maxima": 41.7,
+      "minima": -4.2,
+      "puntos": 8
+    },
+    {
+      "anio": "2004",
+      "provincia": "San Luis",
+      "media": 16.77,
+      "maxima": 40.8,
+      "minima": -5.9,
+      "puntos": 7
+    },
+    {
+      "anio": "2004",
+      "provincia": "Santa Cruz",
+      "media": 7.9,
+      "maxima": 35.8,
+      "minima": -14.2,
+      "puntos": 10
+    },
+    {
+      "anio": "2004",
+      "provincia": "Santa Fe",
+      "media": 19.6,
+      "maxima": 40,
+      "minima": -7,
+      "puntos": 10
+    },
+    {
+      "anio": "2004",
+      "provincia": "Santiago del Estero",
+      "media": 22.52,
+      "maxima": 42.1,
+      "minima": -3.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2004",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "media": 6.72,
+      "maxima": 27.5,
+      "minima": -10,
+      "puntos": 2
+    },
+    {
+      "anio": "2004",
+      "provincia": "Tucumán",
+      "media": 22.07,
+      "maxima": 40,
+      "minima": 2,
+      "puntos": 1
+    },
+    {
+      "anio": "2005",
+      "provincia": "Buenos Aires",
+      "media": 15.26,
+      "maxima": 39,
+      "minima": -10.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2005",
+      "provincia": "Catamarca",
+      "media": 10.21,
+      "maxima": 41.5,
+      "minima": -3.8,
+      "puntos": 9
+    },
+    {
+      "anio": "2005",
+      "provincia": "Chaco",
+      "media": 23.18,
+      "maxima": 40,
+      "minima": -3,
+      "puntos": 7
+    },
+    {
+      "anio": "2005",
+      "provincia": "Chubut",
+      "media": 8.93,
+      "maxima": 38,
+      "minima": -11.8,
+      "puntos": 10
+    },
+    {
+      "anio": "2005",
+      "provincia": "Ciudad Autónoma de Buenos Aires",
+      "media": 17.1,
+      "maxima": 35,
+      "minima": 2.8,
+      "puntos": 1
+    },
+    {
+      "anio": "2005",
+      "provincia": "Córdoba",
+      "media": 17.63,
+      "maxima": 40,
+      "minima": -5,
+      "puntos": 10
+    },
+    {
+      "anio": "2005",
+      "provincia": "Corrientes",
+      "media": 21.24,
+      "maxima": 39.5,
+      "minima": 0.3,
+      "puntos": 8
+    },
+    {
+      "anio": "2005",
+      "provincia": "Entre Ríos",
+      "media": 18.18,
+      "maxima": 39.8,
+      "minima": -0.4,
+      "puntos": 6
+    },
+    {
+      "anio": "2005",
+      "provincia": "Formosa",
+      "media": 23.69,
+      "maxima": 40.5,
+      "minima": 1.4,
+      "puntos": 5
+    },
+    {
+      "anio": "2005",
+      "provincia": "Jujuy",
+      "media": 14.38,
+      "maxima": 39.4,
+      "minima": -12,
+      "puntos": 3
+    },
+    {
+      "anio": "2005",
+      "provincia": "La Pampa",
+      "media": 15.69,
+      "maxima": 37.5,
+      "minima": -5.1,
+      "puntos": 10
+    },
+    {
+      "anio": "2005",
+      "provincia": "La Rioja",
+      "media": 13.97,
+      "maxima": 43.4,
+      "minima": -2,
+      "puntos": 8
+    },
+    {
+      "anio": "2005",
+      "provincia": "Mendoza",
+      "media": 13.25,
+      "maxima": 39,
+      "minima": -8.9,
+      "puntos": 10
+    },
+    {
+      "anio": "2005",
+      "provincia": "Misiones",
+      "media": 20.75,
+      "maxima": 39.5,
+      "minima": 1,
+      "puntos": 3
+    },
+    {
+      "anio": "2005",
+      "provincia": "Neuquén",
+      "media": 8.9,
+      "maxima": 37.2,
+      "minima": -10,
+      "puntos": 9
+    },
+    {
+      "anio": "2005",
+      "provincia": "Río Negro",
+      "media": 12.86,
+      "maxima": 40,
+      "minima": -14,
+      "puntos": 10
+    },
+    {
+      "anio": "2005",
+      "provincia": "Salta",
+      "media": 19.13,
+      "maxima": 41.5,
+      "minima": -4.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2005",
+      "provincia": "San Juan",
+      "media": 11.42,
+      "maxima": 40.9,
+      "minima": -3.2,
+      "puntos": 8
+    },
+    {
+      "anio": "2005",
+      "provincia": "San Luis",
+      "media": 16.44,
+      "maxima": 39.8,
+      "minima": -8,
+      "puntos": 7
+    },
+    {
+      "anio": "2005",
+      "provincia": "Santa Cruz",
+      "media": 6.8,
+      "maxima": 34.6,
+      "minima": -17,
+      "puntos": 10
+    },
+    {
+      "anio": "2005",
+      "provincia": "Santa Fe",
+      "media": 19.03,
+      "maxima": 40.7,
+      "minima": -3,
+      "puntos": 10
+    },
+    {
+      "anio": "2005",
+      "provincia": "Santiago del Estero",
+      "media": 21.76,
+      "maxima": 44.5,
+      "minima": -3.2,
+      "puntos": 10
+    },
+    {
+      "anio": "2005",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "media": 6.12,
+      "maxima": 25,
+      "minima": -13,
+      "puntos": 2
+    },
+    {
+      "anio": "2005",
+      "provincia": "Tucumán",
+      "media": 21.55,
+      "maxima": 39,
+      "minima": 0.1,
+      "puntos": 1
+    },
+    {
+      "anio": "2006",
+      "provincia": "Buenos Aires",
+      "media": 15.51,
+      "maxima": 41.4,
+      "minima": -7.2,
+      "puntos": 10
+    },
+    {
+      "anio": "2006",
+      "provincia": "Catamarca",
+      "media": 11.26,
+      "maxima": 44,
+      "minima": -1.4,
+      "puntos": 9
+    },
+    {
+      "anio": "2006",
+      "provincia": "Chaco",
+      "media": 23.84,
+      "maxima": 42,
+      "minima": -4.2,
+      "puntos": 7
+    },
+    {
+      "anio": "2006",
+      "provincia": "Chubut",
+      "media": 9.28,
+      "maxima": 39.5,
+      "minima": -17.1,
+      "puntos": 10
+    },
+    {
+      "anio": "2006",
+      "provincia": "Ciudad Autónoma de Buenos Aires",
+      "media": 17.16,
+      "maxima": 35.1,
+      "minima": 2.5,
+      "puntos": 1
+    },
+    {
+      "anio": "2006",
+      "provincia": "Córdoba",
+      "media": 18.72,
+      "maxima": 41.1,
+      "minima": -6.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2006",
+      "provincia": "Corrientes",
+      "media": 21.57,
+      "maxima": 40.3,
+      "minima": -0.4,
+      "puntos": 8
+    },
+    {
+      "anio": "2006",
+      "provincia": "Entre Ríos",
+      "media": 19.05,
+      "maxima": 41,
+      "minima": -3.4,
+      "puntos": 6
+    },
+    {
+      "anio": "2006",
+      "provincia": "Formosa",
+      "media": 24.34,
+      "maxima": 41,
+      "minima": 2.6,
+      "puntos": 5
+    },
+    {
+      "anio": "2006",
+      "provincia": "Jujuy",
+      "media": 14.84,
+      "maxima": 38.6,
+      "minima": -10.4,
+      "puntos": 3
+    },
+    {
+      "anio": "2006",
+      "provincia": "La Pampa",
+      "media": 16.29,
+      "maxima": 40.8,
+      "minima": -7.9,
+      "puntos": 10
+    },
+    {
+      "anio": "2006",
+      "provincia": "La Rioja",
+      "media": 15.2,
+      "maxima": 44.4,
+      "minima": -1.5,
+      "puntos": 8
+    },
+    {
+      "anio": "2006",
+      "provincia": "Mendoza",
+      "media": 14.42,
+      "maxima": 41.8,
+      "minima": -10.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2006",
+      "provincia": "Misiones",
+      "media": 21.11,
+      "maxima": 40,
+      "minima": 1,
+      "puntos": 3
+    },
+    {
+      "anio": "2006",
+      "provincia": "Neuquén",
+      "media": 9.3,
+      "maxima": 38.6,
+      "minima": -6.5,
+      "puntos": 9
+    },
+    {
+      "anio": "2006",
+      "provincia": "Río Negro",
+      "media": 13.24,
+      "maxima": 41.4,
+      "minima": -17,
+      "puntos": 10
+    },
+    {
+      "anio": "2006",
+      "provincia": "Salta",
+      "media": 19.5,
+      "maxima": 40.2,
+      "minima": -3.1,
+      "puntos": 10
+    },
+    {
+      "anio": "2006",
+      "provincia": "San Juan",
+      "media": 12.72,
+      "maxima": 44,
+      "minima": -2.4,
+      "puntos": 8
+    },
+    {
+      "anio": "2006",
+      "provincia": "San Luis",
+      "media": 17.26,
+      "maxima": 41.2,
+      "minima": -9.7,
+      "puntos": 7
+    },
+    {
+      "anio": "2006",
+      "provincia": "Santa Cruz",
+      "media": 6.94,
+      "maxima": 36.7,
+      "minima": -15.8,
+      "puntos": 10
+    },
+    {
+      "anio": "2006",
+      "provincia": "Santa Fe",
+      "media": 19.98,
+      "maxima": 41.7,
+      "minima": -4.9,
+      "puntos": 10
+    },
+    {
+      "anio": "2006",
+      "provincia": "Santiago del Estero",
+      "media": 23.04,
+      "maxima": 42,
+      "minima": -2.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2006",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "media": 6.3,
+      "maxima": 21.5,
+      "minima": -10,
+      "puntos": 2
+    },
+    {
+      "anio": "2006",
+      "provincia": "Tucumán",
+      "media": 22.48,
+      "maxima": 40,
+      "minima": -0.8,
+      "puntos": 1
+    },
+    {
+      "anio": "2007",
+      "provincia": "Buenos Aires",
+      "media": 14.51,
+      "maxima": 40,
+      "minima": -11.7,
+      "puntos": 10
+    },
+    {
+      "anio": "2007",
+      "provincia": "Catamarca",
+      "media": 9.82,
+      "maxima": 41.5,
+      "minima": -4.4,
+      "puntos": 9
+    },
+    {
+      "anio": "2007",
+      "provincia": "Chaco",
+      "media": 22.52,
+      "maxima": 41,
+      "minima": -6.2,
+      "puntos": 7
+    },
+    {
+      "anio": "2007",
+      "provincia": "Chubut",
+      "media": 8.66,
+      "maxima": 37.2,
+      "minima": -15.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2007",
+      "provincia": "Ciudad Autónoma de Buenos Aires",
+      "media": 16,
+      "maxima": 34,
+      "minima": 0.4,
+      "puntos": 1
+    },
+    {
+      "anio": "2007",
+      "provincia": "Córdoba",
+      "media": 17.08,
+      "maxima": 40.2,
+      "minima": -10.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2007",
+      "provincia": "Corrientes",
+      "media": 20.13,
+      "maxima": 39.6,
+      "minima": -4,
+      "puntos": 8
+    },
+    {
+      "anio": "2007",
+      "provincia": "Entre Ríos",
+      "media": 17.29,
+      "maxima": 39.5,
+      "minima": -4.4,
+      "puntos": 6
+    },
+    {
+      "anio": "2007",
+      "provincia": "Formosa",
+      "media": 23.29,
+      "maxima": 40.4,
+      "minima": -0.8,
+      "puntos": 5
+    },
+    {
+      "anio": "2007",
+      "provincia": "Jujuy",
+      "media": 13.86,
+      "maxima": 37.5,
+      "minima": -11.8,
+      "puntos": 3
+    },
+    {
+      "anio": "2007",
+      "provincia": "La Pampa",
+      "media": 15.02,
+      "maxima": 39.7,
+      "minima": -10.9,
+      "puntos": 10
+    },
+    {
+      "anio": "2007",
+      "provincia": "La Rioja",
+      "media": 13.59,
+      "maxima": 42.4,
+      "minima": -5.8,
+      "puntos": 8
+    },
+    {
+      "anio": "2007",
+      "provincia": "Mendoza",
+      "media": 12.62,
+      "maxima": 39.7,
+      "minima": -7.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2007",
+      "provincia": "Misiones",
+      "media": 20.4,
+      "maxima": 38,
+      "minima": 0,
+      "puntos": 3
+    },
+    {
+      "anio": "2007",
+      "provincia": "Neuquén",
+      "media": 8.4,
+      "maxima": 40.8,
+      "minima": -11.8,
+      "puntos": 9
+    },
+    {
+      "anio": "2007",
+      "provincia": "Río Negro",
+      "media": 12.59,
+      "maxima": 40.5,
+      "minima": -19,
+      "puntos": 10
+    },
+    {
+      "anio": "2007",
+      "provincia": "Salta",
+      "media": 18.34,
+      "maxima": 41.5,
+      "minima": -6.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2007",
+      "provincia": "San Juan",
+      "media": 10.98,
+      "maxima": 42,
+      "minima": -8,
+      "puntos": 8
+    },
+    {
+      "anio": "2007",
+      "provincia": "San Luis",
+      "media": 15.36,
+      "maxima": 37.6,
+      "minima": -8,
+      "puntos": 7
+    },
+    {
+      "anio": "2007",
+      "provincia": "Santa Cruz",
+      "media": 6.92,
+      "maxima": 32,
+      "minima": -13,
+      "puntos": 10
+    },
+    {
+      "anio": "2007",
+      "provincia": "Santa Fe",
+      "media": 18.11,
+      "maxima": 39.5,
+      "minima": -6,
+      "puntos": 10
+    },
+    {
+      "anio": "2007",
+      "provincia": "Santiago del Estero",
+      "media": 21.08,
+      "maxima": 41.8,
+      "minima": -8.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2007",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "media": 5.71,
+      "maxima": 24.7,
+      "minima": -12,
+      "puntos": 2
+    },
+    {
+      "anio": "2007",
+      "provincia": "Tucumán",
+      "media": 20.63,
+      "maxima": 39.4,
+      "minima": -2.5,
+      "puntos": 1
+    },
+    {
+      "anio": "2008",
+      "provincia": "Buenos Aires",
+      "media": 15.9,
+      "maxima": 38.2,
+      "minima": -7.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2008",
+      "provincia": "Catamarca",
+      "media": 9.59,
+      "maxima": 41.5,
+      "minima": -1.6,
+      "puntos": 9
+    },
+    {
+      "anio": "2008",
+      "provincia": "Chaco",
+      "media": 23.18,
+      "maxima": 41.5,
+      "minima": -6,
+      "puntos": 7
+    },
+    {
+      "anio": "2008",
+      "provincia": "Chubut",
+      "media": 10.05,
+      "maxima": 39,
+      "minima": -10.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2008",
+      "provincia": "Ciudad Autónoma de Buenos Aires",
+      "media": 17.61,
+      "maxima": 34.9,
+      "minima": 1.6,
+      "puntos": 1
+    },
+    {
+      "anio": "2008",
+      "provincia": "Córdoba",
+      "media": 18.48,
+      "maxima": 40.3,
+      "minima": -7.2,
+      "puntos": 10
+    },
+    {
+      "anio": "2008",
+      "provincia": "Corrientes",
+      "media": 21,
+      "maxima": 40.2,
+      "minima": -1.2,
+      "puntos": 8
+    },
+    {
+      "anio": "2008",
+      "provincia": "Entre Ríos",
+      "media": 19.32,
+      "maxima": 39.8,
+      "minima": -4,
+      "puntos": 6
+    },
+    {
+      "anio": "2008",
+      "provincia": "Formosa",
+      "media": 23.57,
+      "maxima": 42.2,
+      "minima": -0.6,
+      "puntos": 5
+    },
+    {
+      "anio": "2008",
+      "provincia": "Jujuy",
+      "media": 13.67,
+      "maxima": 38,
+      "minima": -1.8,
+      "puntos": 3
+    },
+    {
+      "anio": "2008",
+      "provincia": "La Pampa",
+      "media": 16.56,
+      "maxima": 37.7,
+      "minima": -5.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2008",
+      "provincia": "La Rioja",
+      "media": 13.64,
+      "maxima": 42.8,
+      "minima": -4,
+      "puntos": 8
+    },
+    {
+      "anio": "2008",
+      "provincia": "Mendoza",
+      "media": 13.86,
+      "maxima": 40.1,
+      "minima": -6.7,
+      "puntos": 10
+    },
+    {
+      "anio": "2008",
+      "provincia": "Misiones",
+      "media": 20.23,
+      "maxima": 40.2,
+      "minima": 0,
+      "puntos": 3
+    },
+    {
+      "anio": "2008",
+      "provincia": "Neuquén",
+      "media": 10.28,
+      "maxima": 38.2,
+      "minima": -5.3,
+      "puntos": 9
+    },
+    {
+      "anio": "2008",
+      "provincia": "Río Negro",
+      "media": 13.9,
+      "maxima": 41,
+      "minima": -9.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2008",
+      "provincia": "Salta",
+      "media": 18.59,
+      "maxima": 42.5,
+      "minima": -3.3,
+      "puntos": 10
+    },
+    {
+      "anio": "2008",
+      "provincia": "San Juan",
+      "media": 11.24,
+      "maxima": 42.6,
+      "minima": -5.2,
+      "puntos": 8
+    },
+    {
+      "anio": "2008",
+      "provincia": "San Luis",
+      "media": 16.45,
+      "maxima": 38,
+      "minima": -3.1,
+      "puntos": 7
+    },
+    {
+      "anio": "2008",
+      "provincia": "Santa Cruz",
+      "media": 7.7,
+      "maxima": 37,
+      "minima": -19.7,
+      "puntos": 10
+    },
+    {
+      "anio": "2008",
+      "provincia": "Santa Fe",
+      "media": 20.28,
+      "maxima": 42,
+      "minima": -5.8,
+      "puntos": 10
+    },
+    {
+      "anio": "2008",
+      "provincia": "Santiago del Estero",
+      "media": 22.2,
+      "maxima": 43,
+      "minima": -6.8,
+      "puntos": 10
+    },
+    {
+      "anio": "2008",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "media": 6.24,
+      "maxima": 27,
+      "minima": -10,
+      "puntos": 2
+    },
+    {
+      "anio": "2008",
+      "provincia": "Tucumán",
+      "media": 21.27,
+      "maxima": 41.3,
+      "minima": 0.4,
+      "puntos": 1
+    },
+    {
+      "anio": "2009",
+      "provincia": "Buenos Aires",
+      "media": 15.73,
+      "maxima": 40.3,
+      "minima": -8,
+      "puntos": 10
+    },
+    {
+      "anio": "2009",
+      "provincia": "Catamarca",
+      "media": 10.58,
+      "maxima": 45.1,
+      "minima": -4.2,
+      "puntos": 9
+    },
+    {
+      "anio": "2009",
+      "provincia": "Chaco",
+      "media": 23.75,
+      "maxima": 44,
+      "minima": -6.6,
+      "puntos": 7
+    },
+    {
+      "anio": "2009",
+      "provincia": "Chubut",
+      "media": 9.17,
+      "maxima": 39.9,
+      "minima": -11.1,
+      "puntos": 10
+    },
+    {
+      "anio": "2009",
+      "provincia": "Ciudad Autónoma de Buenos Aires",
+      "media": 17.11,
+      "maxima": 36.9,
+      "minima": 1.5,
+      "puntos": 1
+    },
+    {
+      "anio": "2009",
+      "provincia": "Córdoba",
+      "media": 18.83,
+      "maxima": 42,
+      "minima": -7.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2009",
+      "provincia": "Corrientes",
+      "media": 21.08,
+      "maxima": 40.7,
+      "minima": -2.6,
+      "puntos": 8
+    },
+    {
+      "anio": "2009",
+      "provincia": "Entre Ríos",
+      "media": 18.49,
+      "maxima": 38.8,
+      "minima": -4.6,
+      "puntos": 6
+    },
+    {
+      "anio": "2009",
+      "provincia": "Formosa",
+      "media": 24.25,
+      "maxima": 41,
+      "minima": -1,
+      "puntos": 5
+    },
+    {
+      "anio": "2009",
+      "provincia": "Jujuy",
+      "media": 14.39,
+      "maxima": 41,
+      "minima": -4.8,
+      "puntos": 3
+    },
+    {
+      "anio": "2009",
+      "provincia": "La Pampa",
+      "media": 16.48,
+      "maxima": 40.5,
+      "minima": -5.1,
+      "puntos": 10
+    },
+    {
+      "anio": "2009",
+      "provincia": "La Rioja",
+      "media": 14.65,
+      "maxima": 45.2,
+      "minima": -5.5,
+      "puntos": 8
+    },
+    {
+      "anio": "2009",
+      "provincia": "Mendoza",
+      "media": 14.33,
+      "maxima": 40.4,
+      "minima": -14.3,
+      "puntos": 10
+    },
+    {
+      "anio": "2009",
+      "provincia": "Misiones",
+      "media": 20.43,
+      "maxima": 39,
+      "minima": -2,
+      "puntos": 3
+    },
+    {
+      "anio": "2009",
+      "provincia": "Neuquén",
+      "media": 9.49,
+      "maxima": 40.1,
+      "minima": -5.7,
+      "puntos": 9
+    },
+    {
+      "anio": "2009",
+      "provincia": "Río Negro",
+      "media": 13.52,
+      "maxima": 42.6,
+      "minima": -11.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2009",
+      "provincia": "Salta",
+      "media": 19.66,
+      "maxima": 44,
+      "minima": -8,
+      "puntos": 10
+    },
+    {
+      "anio": "2009",
+      "provincia": "San Juan",
+      "media": 12.15,
+      "maxima": 44.5,
+      "minima": -6.2,
+      "puntos": 8
+    },
+    {
+      "anio": "2009",
+      "provincia": "San Luis",
+      "media": 17.11,
+      "maxima": 40,
+      "minima": -1,
+      "puntos": 7
+    },
+    {
+      "anio": "2009",
+      "provincia": "Santa Cruz",
+      "media": 6.94,
+      "maxima": 33,
+      "minima": -10,
+      "puntos": 10
+    },
+    {
+      "anio": "2009",
+      "provincia": "Santa Fe",
+      "media": 19.82,
+      "maxima": 41.8,
+      "minima": -5.9,
+      "puntos": 10
+    },
+    {
+      "anio": "2009",
+      "provincia": "Santiago del Estero",
+      "media": 22.68,
+      "maxima": 46.5,
+      "minima": -3.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2009",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "media": 5.73,
+      "maxima": 23,
+      "minima": -11,
+      "puntos": 2
+    },
+    {
+      "anio": "2009",
+      "provincia": "Tucumán",
+      "media": 22.43,
+      "maxima": 45,
+      "minima": -1.5,
+      "puntos": 1
+    },
+    {
+      "anio": "2010",
+      "provincia": "Buenos Aires",
+      "media": 15.02,
+      "maxima": 39.5,
+      "minima": -8.7,
+      "puntos": 10
+    },
+    {
+      "anio": "2010",
+      "provincia": "Catamarca",
+      "media": 9.7,
+      "maxima": 42,
+      "minima": -2.8,
+      "puntos": 9
+    },
+    {
+      "anio": "2010",
+      "provincia": "Chaco",
+      "media": 21.92,
+      "maxima": 41.6,
+      "minima": -3.8,
+      "puntos": 7
+    },
+    {
+      "anio": "2010",
+      "provincia": "Chubut",
+      "media": 8.85,
+      "maxima": 36.5,
+      "minima": -11.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2010",
+      "provincia": "Ciudad Autónoma de Buenos Aires",
+      "media": 16.66,
+      "maxima": 36.5,
+      "minima": 2,
+      "puntos": 1
+    },
+    {
+      "anio": "2010",
+      "provincia": "Córdoba",
+      "media": 17.54,
+      "maxima": 40.2,
+      "minima": -7.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2010",
+      "provincia": "Corrientes",
+      "media": 19.99,
+      "maxima": 41,
+      "minima": 0.1,
+      "puntos": 8
+    },
+    {
+      "anio": "2010",
+      "provincia": "Entre Ríos",
+      "media": 17.77,
+      "maxima": 38.2,
+      "minima": -4.1,
+      "puntos": 6
+    },
+    {
+      "anio": "2010",
+      "provincia": "Formosa",
+      "media": 22.65,
+      "maxima": 42.5,
+      "minima": 0.3,
+      "puntos": 5
+    },
+    {
+      "anio": "2010",
+      "provincia": "Jujuy",
+      "media": 14.24,
+      "maxima": 41.2,
+      "minima": -11.5,
+      "puntos": 3
+    },
+    {
+      "anio": "2010",
+      "provincia": "La Pampa",
+      "media": 15.54,
+      "maxima": 41.7,
+      "minima": -9.2,
+      "puntos": 10
+    },
+    {
+      "anio": "2010",
+      "provincia": "La Rioja",
+      "media": 13.39,
+      "maxima": 42.5,
+      "minima": -4.2,
+      "puntos": 8
+    },
+    {
+      "anio": "2010",
+      "provincia": "Mendoza",
+      "media": 13.6,
+      "maxima": 42.7,
+      "minima": -11.3,
+      "puntos": 10
+    },
+    {
+      "anio": "2010",
+      "provincia": "Misiones",
+      "media": 19.49,
+      "maxima": 39,
+      "minima": 0,
+      "puntos": 3
+    },
+    {
+      "anio": "2010",
+      "provincia": "Neuquén",
+      "media": 8.89,
+      "maxima": 38.5,
+      "minima": -8.3,
+      "puntos": 9
+    },
+    {
+      "anio": "2010",
+      "provincia": "Río Negro",
+      "media": 12.81,
+      "maxima": 41.1,
+      "minima": -14,
+      "puntos": 10
+    },
+    {
+      "anio": "2010",
+      "provincia": "Salta",
+      "media": 18.76,
+      "maxima": 44.3,
+      "minima": -7.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2010",
+      "provincia": "San Juan",
+      "media": 11.05,
+      "maxima": 42.5,
+      "minima": -7.9,
+      "puntos": 8
+    },
+    {
+      "anio": "2010",
+      "provincia": "San Luis",
+      "media": 16.23,
+      "maxima": 40.8,
+      "minima": -13.5,
+      "puntos": 7
+    },
+    {
+      "anio": "2010",
+      "provincia": "Santa Cruz",
+      "media": 6.62,
+      "maxima": 35.4,
+      "minima": -16,
+      "puntos": 10
+    },
+    {
+      "anio": "2010",
+      "provincia": "Santa Fe",
+      "media": 18.48,
+      "maxima": 38.7,
+      "minima": -5.1,
+      "puntos": 10
+    },
+    {
+      "anio": "2010",
+      "provincia": "Santiago del Estero",
+      "media": 21.18,
+      "maxima": 42.5,
+      "minima": -6.2,
+      "puntos": 10
+    },
+    {
+      "anio": "2010",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "media": 5.79,
+      "maxima": 21,
+      "minima": -13,
+      "puntos": 2
+    },
+    {
+      "anio": "2010",
+      "provincia": "Tucumán",
+      "media": 20.97,
+      "maxima": 39,
+      "minima": -0.1,
+      "puntos": 1
+    },
+    {
+      "anio": "2011",
+      "provincia": "Buenos Aires",
+      "media": 15.18,
+      "maxima": 39,
+      "minima": -7.7,
+      "puntos": 10
+    },
+    {
+      "anio": "2011",
+      "provincia": "Catamarca",
+      "media": 9.81,
+      "maxima": 43,
+      "minima": -3.6,
+      "puntos": 9
+    },
+    {
+      "anio": "2011",
+      "provincia": "Chaco",
+      "media": 22.46,
+      "maxima": 42.9,
+      "minima": -4.6,
+      "puntos": 7
+    },
+    {
+      "anio": "2011",
+      "provincia": "Chubut",
+      "media": 9.81,
+      "maxima": 39.2,
+      "minima": -13,
+      "puntos": 10
+    },
+    {
+      "anio": "2011",
+      "provincia": "Ciudad Autónoma de Buenos Aires",
+      "media": 16.75,
+      "maxima": 34,
+      "minima": 1.4,
+      "puntos": 1
+    },
+    {
+      "anio": "2011",
+      "provincia": "Córdoba",
+      "media": 17.88,
+      "maxima": 42.4,
+      "minima": -8,
+      "puntos": 10
+    },
+    {
+      "anio": "2011",
+      "provincia": "Corrientes",
+      "media": 21.08,
+      "maxima": 40.7,
+      "minima": -4,
+      "puntos": 8
+    },
+    {
+      "anio": "2011",
+      "provincia": "Entre Ríos",
+      "media": 18.03,
+      "maxima": 39.6,
+      "minima": -4,
+      "puntos": 6
+    },
+    {
+      "anio": "2011",
+      "provincia": "Formosa",
+      "media": 23.07,
+      "maxima": 42,
+      "minima": -1.4,
+      "puntos": 5
+    },
+    {
+      "anio": "2011",
+      "provincia": "Jujuy",
+      "media": 14.24,
+      "maxima": 42.6,
+      "minima": -10.9,
+      "puntos": 3
+    },
+    {
+      "anio": "2011",
+      "provincia": "La Pampa",
+      "media": 15.85,
+      "maxima": 38.5,
+      "minima": -5.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2011",
+      "provincia": "La Rioja",
+      "media": 13.73,
+      "maxima": 46,
+      "minima": -5,
+      "puntos": 8
+    },
+    {
+      "anio": "2011",
+      "provincia": "Mendoza",
+      "media": 13.62,
+      "maxima": 38.1,
+      "minima": -16,
+      "puntos": 10
+    },
+    {
+      "anio": "2011",
+      "provincia": "Misiones",
+      "media": 20.06,
+      "maxima": 39.9,
+      "minima": -1,
+      "puntos": 3
+    },
+    {
+      "anio": "2011",
+      "provincia": "Neuquén",
+      "media": 9.44,
+      "maxima": 40.6,
+      "minima": -8,
+      "puntos": 9
+    },
+    {
+      "anio": "2011",
+      "provincia": "Río Negro",
+      "media": 13.45,
+      "maxima": 41.4,
+      "minima": -11.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2011",
+      "provincia": "Salta",
+      "media": 18.99,
+      "maxima": 42.6,
+      "minima": -5.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2011",
+      "provincia": "San Juan",
+      "media": 11.17,
+      "maxima": 40.5,
+      "minima": -9,
+      "puntos": 8
+    },
+    {
+      "anio": "2011",
+      "provincia": "San Luis",
+      "media": 16.5,
+      "maxima": 39.4,
+      "minima": -11.4,
+      "puntos": 7
+    },
+    {
+      "anio": "2011",
+      "provincia": "Santa Cruz",
+      "media": 7.33,
+      "maxima": 40.1,
+      "minima": -10.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2011",
+      "provincia": "Santa Fe",
+      "media": 18.92,
+      "maxima": 43.2,
+      "minima": -4.2,
+      "puntos": 10
+    },
+    {
+      "anio": "2011",
+      "provincia": "Santiago del Estero",
+      "media": 21.31,
+      "maxima": 44.2,
+      "minima": -5.8,
+      "puntos": 10
+    },
+    {
+      "anio": "2011",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "media": 6.08,
+      "maxima": 25.3,
+      "minima": -11,
+      "puntos": 2
+    },
+    {
+      "anio": "2011",
+      "provincia": "Tucumán",
+      "media": 20.95,
+      "maxima": 43.7,
+      "minima": -6,
+      "puntos": 1
+    },
+    {
+      "anio": "2012",
+      "provincia": "Buenos Aires",
+      "media": 15.2,
+      "maxima": 41.4,
+      "minima": -10.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2012",
+      "provincia": "Catamarca",
+      "media": 10.92,
+      "maxima": 45,
+      "minima": -4.6,
+      "puntos": 9
+    },
+    {
+      "anio": "2012",
+      "provincia": "Chaco",
+      "media": 23.84,
+      "maxima": 42.3,
+      "minima": -5.8,
+      "puntos": 7
+    },
+    {
+      "anio": "2012",
+      "provincia": "Chubut",
+      "media": 9.26,
+      "maxima": 40.2,
+      "minima": -12.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2012",
+      "provincia": "Ciudad Autónoma de Buenos Aires",
+      "media": 17.01,
+      "maxima": 38.8,
+      "minima": 0.1,
+      "puntos": 1
+    },
+    {
+      "anio": "2012",
+      "provincia": "Córdoba",
+      "media": 18.46,
+      "maxima": 42.8,
+      "minima": -8,
+      "puntos": 10
+    },
+    {
+      "anio": "2012",
+      "provincia": "Corrientes",
+      "media": 22.13,
+      "maxima": 40.4,
+      "minima": -3.2,
+      "puntos": 8
+    },
+    {
+      "anio": "2012",
+      "provincia": "Entre Ríos",
+      "media": 18.54,
+      "maxima": 40.1,
+      "minima": -4.8,
+      "puntos": 6
+    },
+    {
+      "anio": "2012",
+      "provincia": "Formosa",
+      "media": 24.13,
+      "maxima": 40.6,
+      "minima": 1,
+      "puntos": 5
+    },
+    {
+      "anio": "2012",
+      "provincia": "Jujuy",
+      "media": 14.81,
+      "maxima": 38.6,
+      "minima": -11.7,
+      "puntos": 3
+    },
+    {
+      "anio": "2012",
+      "provincia": "La Pampa",
+      "media": 15.57,
+      "maxima": 41.5,
+      "minima": -6.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2012",
+      "provincia": "La Rioja",
+      "media": 14.8,
+      "maxima": 44.5,
+      "minima": -2.5,
+      "puntos": 8
+    },
+    {
+      "anio": "2012",
+      "provincia": "Mendoza",
+      "media": 14.17,
+      "maxima": 43,
+      "minima": -9.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2012",
+      "provincia": "Misiones",
+      "media": 21.4,
+      "maxima": 39,
+      "minima": -1,
+      "puntos": 3
+    },
+    {
+      "anio": "2012",
+      "provincia": "Neuquén",
+      "media": 9.62,
+      "maxima": 41.7,
+      "minima": -8,
+      "puntos": 9
+    },
+    {
+      "anio": "2012",
+      "provincia": "Río Negro",
+      "media": 13.25,
+      "maxima": 42.5,
+      "minima": -11.7,
+      "puntos": 10
+    },
+    {
+      "anio": "2012",
+      "provincia": "Salta",
+      "media": 19.61,
+      "maxima": 42,
+      "minima": -4.8,
+      "puntos": 10
+    },
+    {
+      "anio": "2012",
+      "provincia": "San Juan",
+      "media": 12.22,
+      "maxima": 43.9,
+      "minima": -6.3,
+      "puntos": 8
+    },
+    {
+      "anio": "2012",
+      "provincia": "San Luis",
+      "media": 16.82,
+      "maxima": 41.8,
+      "minima": -10,
+      "puntos": 7
+    },
+    {
+      "anio": "2012",
+      "provincia": "Santa Cruz",
+      "media": 7.13,
+      "maxima": 35.3,
+      "minima": -11.8,
+      "puntos": 10
+    },
+    {
+      "anio": "2012",
+      "provincia": "Santa Fe",
+      "media": 19.63,
+      "maxima": 43,
+      "minima": -6.2,
+      "puntos": 10
+    },
+    {
+      "anio": "2012",
+      "provincia": "Santiago del Estero",
+      "media": 22.62,
+      "maxima": 43.5,
+      "minima": -4.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2012",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "media": 5.82,
+      "maxima": 24,
+      "minima": -11,
+      "puntos": 2
+    },
+    {
+      "anio": "2012",
+      "provincia": "Tucumán",
+      "media": 22.44,
+      "maxima": 40.7,
+      "minima": 0,
+      "puntos": 1
+    },
+    {
+      "anio": "2013",
+      "provincia": "Buenos Aires",
+      "media": 15.29,
+      "maxima": 40.8,
+      "minima": -8.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2013",
+      "provincia": "Catamarca",
+      "media": 10.42,
+      "maxima": 42.5,
+      "minima": -6.1,
+      "puntos": 9
+    },
+    {
+      "anio": "2013",
+      "provincia": "Chaco",
+      "media": 22.99,
+      "maxima": 42,
+      "minima": -6.2,
+      "puntos": 7
+    },
+    {
+      "anio": "2013",
+      "provincia": "Chubut",
+      "media": 9.57,
+      "maxima": 38,
+      "minima": -15.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2013",
+      "provincia": "Ciudad Autónoma de Buenos Aires",
+      "media": 16.77,
+      "maxima": 39,
+      "minima": 0.4,
+      "puntos": 1
+    },
+    {
+      "anio": "2013",
+      "provincia": "Córdoba",
+      "media": 18.34,
+      "maxima": 40.5,
+      "minima": -7.9,
+      "puntos": 10
+    },
+    {
+      "anio": "2013",
+      "provincia": "Corrientes",
+      "media": 20.55,
+      "maxima": 40,
+      "minima": -1.6,
+      "puntos": 8
+    },
+    {
+      "anio": "2013",
+      "provincia": "Entre Ríos",
+      "media": 18.41,
+      "maxima": 40.7,
+      "minima": -4.5,
+      "puntos": 6
+    },
+    {
+      "anio": "2013",
+      "provincia": "Formosa",
+      "media": 23.53,
+      "maxima": 42.88,
+      "minima": -0.02,
+      "puntos": 5
+    },
+    {
+      "anio": "2013",
+      "provincia": "Jujuy",
+      "media": 14.55,
+      "maxima": 39.5,
+      "minima": -11.5,
+      "puntos": 3
+    },
+    {
+      "anio": "2013",
+      "provincia": "La Pampa",
+      "media": 16.37,
+      "maxima": 40.5,
+      "minima": -6.7,
+      "puntos": 10
+    },
+    {
+      "anio": "2013",
+      "provincia": "La Rioja",
+      "media": 14.43,
+      "maxima": 45.5,
+      "minima": -7.5,
+      "puntos": 8
+    },
+    {
+      "anio": "2013",
+      "provincia": "Mendoza",
+      "media": 13.92,
+      "maxima": 39.5,
+      "minima": -13.9,
+      "puntos": 10
+    },
+    {
+      "anio": "2013",
+      "provincia": "Misiones",
+      "media": 19.97,
+      "maxima": 38.5,
+      "minima": -1,
+      "puntos": 3
+    },
+    {
+      "anio": "2013",
+      "provincia": "Neuquén",
+      "media": 10,
+      "maxima": 40.1,
+      "minima": -8.8,
+      "puntos": 9
+    },
+    {
+      "anio": "2013",
+      "provincia": "Río Negro",
+      "media": 13.6,
+      "maxima": 40.5,
+      "minima": -13,
+      "puntos": 10
+    },
+    {
+      "anio": "2013",
+      "provincia": "Salta",
+      "media": 19.54,
+      "maxima": 42.6,
+      "minima": -1.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2013",
+      "provincia": "San Juan",
+      "media": 11.88,
+      "maxima": 42.1,
+      "minima": -8.5,
+      "puntos": 8
+    },
+    {
+      "anio": "2013",
+      "provincia": "San Luis",
+      "media": 16.87,
+      "maxima": 39.3,
+      "minima": -9,
+      "puntos": 7
+    },
+    {
+      "anio": "2013",
+      "provincia": "Santa Cruz",
+      "media": 7.64,
+      "maxima": 36.4,
+      "minima": -10.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2013",
+      "provincia": "Santa Fe",
+      "media": 19.18,
+      "maxima": 43.2,
+      "minima": -6,
+      "puntos": 10
+    },
+    {
+      "anio": "2013",
+      "provincia": "Santiago del Estero",
+      "media": 22.37,
+      "maxima": 45,
+      "minima": -6.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2013",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "media": 6.09,
+      "maxima": 26,
+      "minima": -9,
+      "puntos": 2
+    },
+    {
+      "anio": "2013",
+      "provincia": "Tucumán",
+      "media": 21.98,
+      "maxima": 40.9,
+      "minima": -1.5,
+      "puntos": 1
+    },
+    {
+      "anio": "2014",
+      "provincia": "Buenos Aires",
+      "media": 15.16,
+      "maxima": 40.4,
+      "minima": -5.1,
+      "puntos": 10
+    },
+    {
+      "anio": "2014",
+      "provincia": "Catamarca",
+      "media": 10.39,
+      "maxima": 42.5,
+      "minima": -0.1,
+      "puntos": 9
+    },
+    {
+      "anio": "2014",
+      "provincia": "Chaco",
+      "media": 23.4,
+      "maxima": 46.1,
+      "minima": -1.8,
+      "puntos": 7
+    },
+    {
+      "anio": "2014",
+      "provincia": "Chubut",
+      "media": 8.82,
+      "maxima": 41.2,
+      "minima": -11.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2014",
+      "provincia": "Ciudad Autónoma de Buenos Aires",
+      "media": 16.61,
+      "maxima": 38.4,
+      "minima": 1.2,
+      "puntos": 1
+    },
+    {
+      "anio": "2014",
+      "provincia": "Córdoba",
+      "media": 18.19,
+      "maxima": 42.4,
+      "minima": -7.1,
+      "puntos": 10
+    },
+    {
+      "anio": "2014",
+      "provincia": "Corrientes",
+      "media": 21.11,
+      "maxima": 42,
+      "minima": 1,
+      "puntos": 8
+    },
+    {
+      "anio": "2014",
+      "provincia": "Entre Ríos",
+      "media": 18.23,
+      "maxima": 39.8,
+      "minima": -1.5,
+      "puntos": 6
+    },
+    {
+      "anio": "2014",
+      "provincia": "Formosa",
+      "media": 23.76,
+      "maxima": 43.7,
+      "minima": 3,
+      "puntos": 5
+    },
+    {
+      "anio": "2014",
+      "provincia": "Jujuy",
+      "media": 14.83,
+      "maxima": 42.4,
+      "minima": -11,
+      "puntos": 3
+    },
+    {
+      "anio": "2014",
+      "provincia": "La Pampa",
+      "media": 15.4,
+      "maxima": 44.9,
+      "minima": -4.7,
+      "puntos": 10
+    },
+    {
+      "anio": "2014",
+      "provincia": "La Rioja",
+      "media": 14.32,
+      "maxima": 43.8,
+      "minima": -2,
+      "puntos": 8
+    },
+    {
+      "anio": "2014",
+      "provincia": "Mendoza",
+      "media": 13.84,
+      "maxima": 41.5,
+      "minima": -10.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2014",
+      "provincia": "Misiones",
+      "media": 20.82,
+      "maxima": 39,
+      "minima": 2.4,
+      "puntos": 3
+    },
+    {
+      "anio": "2014",
+      "provincia": "Neuquén",
+      "media": 9.21,
+      "maxima": 39.6,
+      "minima": -4.4,
+      "puntos": 9
+    },
+    {
+      "anio": "2014",
+      "provincia": "Río Negro",
+      "media": 12.64,
+      "maxima": 40.2,
+      "minima": -9,
+      "puntos": 10
+    },
+    {
+      "anio": "2014",
+      "provincia": "Salta",
+      "media": 19.68,
+      "maxima": 44.3,
+      "minima": -0.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2014",
+      "provincia": "San Juan",
+      "media": 11.77,
+      "maxima": 44.6,
+      "minima": -5.3,
+      "puntos": 8
+    },
+    {
+      "anio": "2014",
+      "provincia": "San Luis",
+      "media": 16.74,
+      "maxima": 42,
+      "minima": -9.6,
+      "puntos": 7
+    },
+    {
+      "anio": "2014",
+      "provincia": "Santa Cruz",
+      "media": 6.89,
+      "maxima": 33.5,
+      "minima": -17.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2014",
+      "provincia": "Santa Fe",
+      "media": 19.3,
+      "maxima": 40.8,
+      "minima": -4.1,
+      "puntos": 10
+    },
+    {
+      "anio": "2014",
+      "provincia": "Santiago del Estero",
+      "media": 22.17,
+      "maxima": 44.5,
+      "minima": -5,
+      "puntos": 10
+    },
+    {
+      "anio": "2014",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "media": 5.68,
+      "maxima": 24,
+      "minima": -11,
+      "puntos": 2
+    },
+    {
+      "anio": "2014",
+      "provincia": "Tucumán",
+      "media": 22.13,
+      "maxima": 41.9,
+      "minima": 2,
+      "puntos": 1
+    },
+    {
+      "anio": "2015",
+      "provincia": "Buenos Aires",
+      "media": 15.4,
+      "maxima": 38.6,
+      "minima": -8,
+      "puntos": 10
+    },
+    {
+      "anio": "2015",
+      "provincia": "Catamarca",
+      "media": 10.47,
+      "maxima": 40.8,
+      "minima": -1.1,
+      "puntos": 9
+    },
+    {
+      "anio": "2015",
+      "provincia": "Chaco",
+      "media": 23.31,
+      "maxima": 40.6,
+      "minima": -0.6,
+      "puntos": 7
+    },
+    {
+      "anio": "2015",
+      "provincia": "Chubut",
+      "media": 9.35,
+      "maxima": 38.3,
+      "minima": -8.3,
+      "puntos": 10
+    },
+    {
+      "anio": "2015",
+      "provincia": "Ciudad Autónoma de Buenos Aires",
+      "media": 17.36,
+      "maxima": 36.5,
+      "minima": 1.2,
+      "puntos": 1
+    },
+    {
+      "anio": "2015",
+      "provincia": "Córdoba",
+      "media": 18.2,
+      "maxima": 40.2,
+      "minima": -5.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2015",
+      "provincia": "Corrientes",
+      "media": 21.08,
+      "maxima": 38.4,
+      "minima": -0.2,
+      "puntos": 8
+    },
+    {
+      "anio": "2015",
+      "provincia": "Entre Ríos",
+      "media": 18.85,
+      "maxima": 36.6,
+      "minima": -4.4,
+      "puntos": 6
+    },
+    {
+      "anio": "2015",
+      "provincia": "Formosa",
+      "media": 23.81,
+      "maxima": 40,
+      "minima": 3.5,
+      "puntos": 5
+    },
+    {
+      "anio": "2015",
+      "provincia": "Jujuy",
+      "media": 14.75,
+      "maxima": 37.4,
+      "minima": -9.8,
+      "puntos": 3
+    },
+    {
+      "anio": "2015",
+      "provincia": "La Pampa",
+      "media": 15.9,
+      "maxima": 40.9,
+      "minima": -7,
+      "puntos": 10
+    },
+    {
+      "anio": "2015",
+      "provincia": "La Rioja",
+      "media": 14.43,
+      "maxima": 42.8,
+      "minima": -2.5,
+      "puntos": 8
+    },
+    {
+      "anio": "2015",
+      "provincia": "Mendoza",
+      "media": 13.73,
+      "maxima": 39,
+      "minima": -8.1,
+      "puntos": 10
+    },
+    {
+      "anio": "2015",
+      "provincia": "Misiones",
+      "media": 20.9,
+      "maxima": 38,
+      "minima": 3.8,
+      "puntos": 3
+    },
+    {
+      "anio": "2015",
+      "provincia": "Neuquén",
+      "media": 9.48,
+      "maxima": 37.7,
+      "minima": -7,
+      "puntos": 9
+    },
+    {
+      "anio": "2015",
+      "provincia": "Río Negro",
+      "media": 13.21,
+      "maxima": 41.6,
+      "minima": -13.9,
+      "puntos": 10
+    },
+    {
+      "anio": "2015",
+      "provincia": "Salta",
+      "media": 19.78,
+      "maxima": 41.9,
+      "minima": -1,
+      "puntos": 10
+    },
+    {
+      "anio": "2015",
+      "provincia": "San Juan",
+      "media": 11.98,
+      "maxima": 41,
+      "minima": -4.5,
+      "puntos": 8
+    },
+    {
+      "anio": "2015",
+      "provincia": "San Luis",
+      "media": 16.51,
+      "maxima": 38,
+      "minima": -7.7,
+      "puntos": 7
+    },
+    {
+      "anio": "2015",
+      "provincia": "Santa Cruz",
+      "media": 6.97,
+      "maxima": 34.8,
+      "minima": -9.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2015",
+      "provincia": "Santa Fe",
+      "media": 19.43,
+      "maxima": 37.8,
+      "minima": -4.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2015",
+      "provincia": "Santiago del Estero",
+      "media": 22.42,
+      "maxima": 42.2,
+      "minima": -3,
+      "puntos": 10
+    },
+    {
+      "anio": "2015",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "media": 5.63,
+      "maxima": 28,
+      "minima": -9,
+      "puntos": 2
+    },
+    {
+      "anio": "2015",
+      "provincia": "Tucumán",
+      "media": 22.19,
+      "maxima": 39.2,
+      "minima": 2.7,
+      "puntos": 1
+    },
+    {
+      "anio": "2016",
+      "provincia": "Buenos Aires",
+      "media": 15.1,
+      "maxima": 39.2,
+      "minima": -6.3,
+      "puntos": 10
+    },
+    {
+      "anio": "2016",
+      "provincia": "Catamarca",
+      "media": 10.12,
+      "maxima": 43,
+      "minima": -1.2,
+      "puntos": 9
+    },
+    {
+      "anio": "2016",
+      "provincia": "Chaco",
+      "media": 22.01,
+      "maxima": 39.9,
+      "minima": -3.2,
+      "puntos": 7
+    },
+    {
+      "anio": "2016",
+      "provincia": "Chubut",
+      "media": 9.54,
+      "maxima": 39.6,
+      "minima": -9.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2016",
+      "provincia": "Ciudad Autónoma de Buenos Aires",
+      "media": 16.7,
+      "maxima": 37.6,
+      "minima": 0.9,
+      "puntos": 1
+    },
+    {
+      "anio": "2016",
+      "provincia": "Córdoba",
+      "media": 17.51,
+      "maxima": 42,
+      "minima": -4.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2016",
+      "provincia": "Corrientes",
+      "media": 20.12,
+      "maxima": 38.5,
+      "minima": -0.3,
+      "puntos": 8
+    },
+    {
+      "anio": "2016",
+      "provincia": "Entre Ríos",
+      "media": 17.93,
+      "maxima": 39.1,
+      "minima": -2.4,
+      "puntos": 6
+    },
+    {
+      "anio": "2016",
+      "provincia": "Formosa",
+      "media": 22.59,
+      "maxima": 38,
+      "minima": -0.5,
+      "puntos": 5
+    },
+    {
+      "anio": "2016",
+      "provincia": "Jujuy",
+      "media": 14.49,
+      "maxima": 37.2,
+      "minima": -9.5,
+      "puntos": 3
+    },
+    {
+      "anio": "2016",
+      "provincia": "La Pampa",
+      "media": 15.08,
+      "maxima": 38.3,
+      "minima": -4.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2016",
+      "provincia": "La Rioja",
+      "media": 13.81,
+      "maxima": 44.2,
+      "minima": -2.4,
+      "puntos": 8
+    },
+    {
+      "anio": "2016",
+      "provincia": "Mendoza",
+      "media": 13.13,
+      "maxima": 39.6,
+      "minima": -6.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2016",
+      "provincia": "Misiones",
+      "media": 19.69,
+      "maxima": 38,
+      "minima": 0,
+      "puntos": 3
+    },
+    {
+      "anio": "2016",
+      "provincia": "Neuquén",
+      "media": 9.53,
+      "maxima": 40.5,
+      "minima": -4.8,
+      "puntos": 9
+    },
+    {
+      "anio": "2016",
+      "provincia": "Río Negro",
+      "media": 12.88,
+      "maxima": 39.7,
+      "minima": -14.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2016",
+      "provincia": "Salta",
+      "media": 19.01,
+      "maxima": 41.6,
+      "minima": -3,
+      "puntos": 10
+    },
+    {
+      "anio": "2016",
+      "provincia": "San Juan",
+      "media": 11.62,
+      "maxima": 42,
+      "minima": -4.2,
+      "puntos": 8
+    },
+    {
+      "anio": "2016",
+      "provincia": "San Luis",
+      "media": 16.03,
+      "maxima": 38.9,
+      "minima": -9.2,
+      "puntos": 7
+    },
+    {
+      "anio": "2016",
+      "provincia": "Santa Cruz",
+      "media": 7.58,
+      "maxima": 30.8,
+      "minima": -17,
+      "puntos": 10
+    },
+    {
+      "anio": "2016",
+      "provincia": "Santa Fe",
+      "media": 18.54,
+      "maxima": 40.4,
+      "minima": -2.1,
+      "puntos": 10
+    },
+    {
+      "anio": "2016",
+      "provincia": "Santiago del Estero",
+      "media": 21.24,
+      "maxima": 42.2,
+      "minima": -3,
+      "puntos": 10
+    },
+    {
+      "anio": "2016",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "media": 6.29,
+      "maxima": 24,
+      "minima": -8,
+      "puntos": 2
+    },
+    {
+      "anio": "2016",
+      "provincia": "Tucumán",
+      "media": 21.05,
+      "maxima": 40,
+      "minima": 2,
+      "puntos": 1
+    },
+    {
+      "anio": "2017",
+      "provincia": "Buenos Aires",
+      "media": 15.59,
+      "maxima": 40.3,
+      "minima": -6,
+      "puntos": 10
+    },
+    {
+      "anio": "2017",
+      "provincia": "Catamarca",
+      "media": 10.53,
+      "maxima": 44,
+      "minima": -5.3,
+      "puntos": 9
+    },
+    {
+      "anio": "2017",
+      "provincia": "Chaco",
+      "media": 23.47,
+      "maxima": 42.5,
+      "minima": -7.1,
+      "puntos": 7
+    },
+    {
+      "anio": "2017",
+      "provincia": "Chubut",
+      "media": 9.37,
+      "maxima": 40,
+      "minima": -11,
+      "puntos": 10
+    },
+    {
+      "anio": "2017",
+      "provincia": "Ciudad Autónoma de Buenos Aires",
+      "media": 17.43,
+      "maxima": 38,
+      "minima": 0.5,
+      "puntos": 1
+    },
+    {
+      "anio": "2017",
+      "provincia": "Córdoba",
+      "media": 18.74,
+      "maxima": 42,
+      "minima": -8.3,
+      "puntos": 10
+    },
+    {
+      "anio": "2017",
+      "provincia": "Corrientes",
+      "media": 21.18,
+      "maxima": 40,
+      "minima": -1.4,
+      "puntos": 8
+    },
+    {
+      "anio": "2017",
+      "provincia": "Entre Ríos",
+      "media": 18.82,
+      "maxima": 38.2,
+      "minima": -1.8,
+      "puntos": 6
+    },
+    {
+      "anio": "2017",
+      "provincia": "Formosa",
+      "media": 23.89,
+      "maxima": 40.5,
+      "minima": -1,
+      "puntos": 5
+    },
+    {
+      "anio": "2017",
+      "provincia": "Jujuy",
+      "media": 15.01,
+      "maxima": 39.4,
+      "minima": -10.2,
+      "puntos": 3
+    },
+    {
+      "anio": "2017",
+      "provincia": "La Pampa",
+      "media": 15.85,
+      "maxima": 43.3,
+      "minima": -4.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2017",
+      "provincia": "La Rioja",
+      "media": 14.49,
+      "maxima": 45.5,
+      "minima": -8.3,
+      "puntos": 8
+    },
+    {
+      "anio": "2017",
+      "provincia": "Mendoza",
+      "media": 13.91,
+      "maxima": 40.7,
+      "minima": -9.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2017",
+      "provincia": "Misiones",
+      "media": 20.56,
+      "maxima": 38.3,
+      "minima": -1,
+      "puntos": 3
+    },
+    {
+      "anio": "2017",
+      "provincia": "Neuquén",
+      "media": 9.5,
+      "maxima": 41,
+      "minima": -6.4,
+      "puntos": 9
+    },
+    {
+      "anio": "2017",
+      "provincia": "Río Negro",
+      "media": 13.41,
+      "maxima": 40.7,
+      "minima": -25.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2017",
+      "provincia": "Salta",
+      "media": 19.78,
+      "maxima": 41.7,
+      "minima": -5,
+      "puntos": 10
+    },
+    {
+      "anio": "2017",
+      "provincia": "San Juan",
+      "media": 11.79,
+      "maxima": 43.3,
+      "minima": -7,
+      "puntos": 8
+    },
+    {
+      "anio": "2017",
+      "provincia": "San Luis",
+      "media": 16.74,
+      "maxima": 40.3,
+      "minima": -8.8,
+      "puntos": 7
+    },
+    {
+      "anio": "2017",
+      "provincia": "Santa Cruz",
+      "media": 7.02,
+      "maxima": 32.3,
+      "minima": -15,
+      "puntos": 10
+    },
+    {
+      "anio": "2017",
+      "provincia": "Santa Fe",
+      "media": 19.65,
+      "maxima": 42.2,
+      "minima": -6.7,
+      "puntos": 10
+    },
+    {
+      "anio": "2017",
+      "provincia": "Santiago del Estero",
+      "media": 22.8,
+      "maxima": 44,
+      "minima": -6,
+      "puntos": 10
+    },
+    {
+      "anio": "2017",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "media": 6.4,
+      "maxima": 22,
+      "minima": -8,
+      "puntos": 2
+    },
+    {
+      "anio": "2017",
+      "provincia": "Tucumán",
+      "media": 22.02,
+      "maxima": 42.5,
+      "minima": -2,
+      "puntos": 1
+    },
+    {
+      "anio": "2018",
+      "provincia": "Buenos Aires",
+      "media": 15.59,
+      "maxima": 40.2,
+      "minima": -6.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2018",
+      "provincia": "Catamarca",
+      "media": 10.59,
+      "maxima": 41.4,
+      "minima": -5.1,
+      "puntos": 9
+    },
+    {
+      "anio": "2018",
+      "provincia": "Chaco",
+      "media": 23.3,
+      "maxima": 41.6,
+      "minima": -4,
+      "puntos": 7
+    },
+    {
+      "anio": "2018",
+      "provincia": "Chubut",
+      "media": 9.38,
+      "maxima": 40.2,
+      "minima": -17.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2018",
+      "provincia": "Ciudad Autónoma de Buenos Aires",
+      "media": 17.2,
+      "maxima": 37,
+      "minima": 0,
+      "puntos": 1
+    },
+    {
+      "anio": "2018",
+      "provincia": "Córdoba",
+      "media": 18.78,
+      "maxima": 40.8,
+      "minima": -7.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2018",
+      "provincia": "Corrientes",
+      "media": 21.26,
+      "maxima": 39.7,
+      "minima": -2,
+      "puntos": 8
+    },
+    {
+      "anio": "2018",
+      "provincia": "Entre Ríos",
+      "media": 18.86,
+      "maxima": 38.8,
+      "minima": -2.8,
+      "puntos": 6
+    },
+    {
+      "anio": "2018",
+      "provincia": "Formosa",
+      "media": 23.5,
+      "maxima": 39,
+      "minima": 0.1,
+      "puntos": 5
+    },
+    {
+      "anio": "2018",
+      "provincia": "Jujuy",
+      "media": 14.41,
+      "maxima": 40,
+      "minima": -8.6,
+      "puntos": 3
+    },
+    {
+      "anio": "2018",
+      "provincia": "La Pampa",
+      "media": 16.3,
+      "maxima": 40.6,
+      "minima": -5.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2018",
+      "provincia": "La Rioja",
+      "media": 14.46,
+      "maxima": 42.4,
+      "minima": -7.5,
+      "puntos": 8
+    },
+    {
+      "anio": "2018",
+      "provincia": "Mendoza",
+      "media": 13.95,
+      "maxima": 40.5,
+      "minima": -8.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2018",
+      "provincia": "Misiones",
+      "media": 20.37,
+      "maxima": 38,
+      "minima": 2.4,
+      "puntos": 3
+    },
+    {
+      "anio": "2018",
+      "provincia": "Neuquén",
+      "media": 9.35,
+      "maxima": 40.5,
+      "minima": -6,
+      "puntos": 9
+    },
+    {
+      "anio": "2018",
+      "provincia": "Río Negro",
+      "media": 13.19,
+      "maxima": 43.5,
+      "minima": -17.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2018",
+      "provincia": "Salta",
+      "media": 18.93,
+      "maxima": 41.5,
+      "minima": -4.3,
+      "puntos": 10
+    },
+    {
+      "anio": "2018",
+      "provincia": "San Juan",
+      "media": 11.97,
+      "maxima": 42,
+      "minima": -7,
+      "puntos": 8
+    },
+    {
+      "anio": "2018",
+      "provincia": "San Luis",
+      "media": 16.97,
+      "maxima": 39.1,
+      "minima": -10.2,
+      "puntos": 7
+    },
+    {
+      "anio": "2018",
+      "provincia": "Santa Cruz",
+      "media": 7.04,
+      "maxima": 35.5,
+      "minima": -12.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2018",
+      "provincia": "Santa Fe",
+      "media": 19.94,
+      "maxima": 40.4,
+      "minima": -5.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2018",
+      "provincia": "Santiago del Estero",
+      "media": 22.46,
+      "maxima": 42.5,
+      "minima": -5,
+      "puntos": 10
+    },
+    {
+      "anio": "2018",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "media": 6.33,
+      "maxima": 25,
+      "minima": -12.5,
+      "puntos": 2
+    },
+    {
+      "anio": "2018",
+      "provincia": "Tucumán",
+      "media": 21.85,
+      "maxima": 39.8,
+      "minima": -2.5,
+      "puntos": 1
+    },
+    {
+      "anio": "2019",
+      "provincia": "Buenos Aires",
+      "media": 15.36,
+      "maxima": 38.6,
+      "minima": -8,
+      "puntos": 10
+    },
+    {
+      "anio": "2019",
+      "provincia": "Catamarca",
+      "media": 10.77,
+      "maxima": 41.8,
+      "minima": -2.7,
+      "puntos": 9
+    },
+    {
+      "anio": "2019",
+      "provincia": "Chaco",
+      "media": 22.35,
+      "maxima": 42.4,
+      "minima": -2.6,
+      "puntos": 7
+    },
+    {
+      "anio": "2019",
+      "provincia": "Chubut",
+      "media": 9.29,
+      "maxima": 41,
+      "minima": -11.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2019",
+      "provincia": "Ciudad Autónoma de Buenos Aires",
+      "media": 16.83,
+      "maxima": 37.9,
+      "minima": 0.2,
+      "puntos": 1
+    },
+    {
+      "anio": "2019",
+      "provincia": "Córdoba",
+      "media": 18.1,
+      "maxima": 41,
+      "minima": -6.7,
+      "puntos": 10
+    },
+    {
+      "anio": "2019",
+      "provincia": "Corrientes",
+      "media": 20.83,
+      "maxima": 40,
+      "minima": -1,
+      "puntos": 8
+    },
+    {
+      "anio": "2019",
+      "provincia": "Entre Ríos",
+      "media": 18.06,
+      "maxima": 37.4,
+      "minima": -4.5,
+      "puntos": 6
+    },
+    {
+      "anio": "2019",
+      "provincia": "Formosa",
+      "media": 23.23,
+      "maxima": 41,
+      "minima": 2.8,
+      "puntos": 5
+    },
+    {
+      "anio": "2019",
+      "provincia": "Jujuy",
+      "media": 14.85,
+      "maxima": 42.1,
+      "minima": -10.9,
+      "puntos": 3
+    },
+    {
+      "anio": "2019",
+      "provincia": "La Pampa",
+      "media": 16.17,
+      "maxima": 41.2,
+      "minima": -6.9,
+      "puntos": 10
+    },
+    {
+      "anio": "2019",
+      "provincia": "La Rioja",
+      "media": 14.33,
+      "maxima": 44.1,
+      "minima": -2.1,
+      "puntos": 8
+    },
+    {
+      "anio": "2019",
+      "provincia": "Mendoza",
+      "media": 14.28,
+      "maxima": 40,
+      "minima": -10,
+      "puntos": 10
+    },
+    {
+      "anio": "2019",
+      "provincia": "Misiones",
+      "media": 21.27,
+      "maxima": 39,
+      "minima": -0.8,
+      "puntos": 3
+    },
+    {
+      "anio": "2019",
+      "provincia": "Neuquén",
+      "media": 9.65,
+      "maxima": 40,
+      "minima": -5.9,
+      "puntos": 9
+    },
+    {
+      "anio": "2019",
+      "provincia": "Río Negro",
+      "media": 13.25,
+      "maxima": 40.8,
+      "minima": -14,
+      "puntos": 10
+    },
+    {
+      "anio": "2019",
+      "provincia": "Salta",
+      "media": 19.15,
+      "maxima": 44.5,
+      "minima": -3.2,
+      "puntos": 10
+    },
+    {
+      "anio": "2019",
+      "provincia": "San Juan",
+      "media": 12.24,
+      "maxima": 42.5,
+      "minima": -4.5,
+      "puntos": 8
+    },
+    {
+      "anio": "2019",
+      "provincia": "San Luis",
+      "media": 17,
+      "maxima": 39.6,
+      "minima": -11,
+      "puntos": 7
+    },
+    {
+      "anio": "2019",
+      "provincia": "Santa Cruz",
+      "media": 7.05,
+      "maxima": 36.8,
+      "minima": -11,
+      "puntos": 10
+    },
+    {
+      "anio": "2019",
+      "provincia": "Santa Fe",
+      "media": 19.08,
+      "maxima": 40.2,
+      "minima": -4,
+      "puntos": 10
+    },
+    {
+      "anio": "2019",
+      "provincia": "Santiago del Estero",
+      "media": 21.57,
+      "maxima": 42.5,
+      "minima": -3.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2019",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "media": 5.96,
+      "maxima": 30.8,
+      "minima": -13,
+      "puntos": 2
+    },
+    {
+      "anio": "2019",
+      "provincia": "Tucumán",
+      "media": 21.38,
+      "maxima": 40.7,
+      "minima": 0,
+      "puntos": 1
+    },
+    {
+      "anio": "2020",
+      "provincia": "Buenos Aires",
+      "media": 15.21,
+      "maxima": 38.8,
+      "minima": -7.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2020",
+      "provincia": "Catamarca",
+      "media": 11.14,
+      "maxima": 41,
+      "minima": -3.4,
+      "puntos": 9
+    },
+    {
+      "anio": "2020",
+      "provincia": "Chaco",
+      "media": 23.8,
+      "maxima": 43.5,
+      "minima": -6.1,
+      "puntos": 7
+    },
+    {
+      "anio": "2020",
+      "provincia": "Chubut",
+      "media": 9.41,
+      "maxima": 40.2,
+      "minima": -12.9,
+      "puntos": 10
+    },
+    {
+      "anio": "2020",
+      "provincia": "Ciudad Autónoma de Buenos Aires",
+      "media": 17.22,
+      "maxima": 36.7,
+      "minima": 0.3,
+      "puntos": 1
+    },
+    {
+      "anio": "2020",
+      "provincia": "Córdoba",
+      "media": 18.63,
+      "maxima": 41.3,
+      "minima": -8.2,
+      "puntos": 10
+    },
+    {
+      "anio": "2020",
+      "provincia": "Corrientes",
+      "media": 21.52,
+      "maxima": 43.4,
+      "minima": -1.7,
+      "puntos": 8
+    },
+    {
+      "anio": "2020",
+      "provincia": "Entre Ríos",
+      "media": 18.74,
+      "maxima": 39.3,
+      "minima": -4.4,
+      "puntos": 6
+    },
+    {
+      "anio": "2020",
+      "provincia": "Formosa",
+      "media": 24.49,
+      "maxima": 43.6,
+      "minima": -0.4,
+      "puntos": 5
+    },
+    {
+      "anio": "2020",
+      "provincia": "Jujuy",
+      "media": 15.14,
+      "maxima": 39.1,
+      "minima": -11,
+      "puntos": 3
+    },
+    {
+      "anio": "2020",
+      "provincia": "La Pampa",
+      "media": 15.57,
+      "maxima": 40,
+      "minima": -6.1,
+      "puntos": 10
+    },
+    {
+      "anio": "2020",
+      "provincia": "La Rioja",
+      "media": 14.89,
+      "maxima": 43.1,
+      "minima": -4.1,
+      "puntos": 8
+    },
+    {
+      "anio": "2020",
+      "provincia": "Mendoza",
+      "media": 14.48,
+      "maxima": 40.7,
+      "minima": -10.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2020",
+      "provincia": "Misiones",
+      "media": 21.28,
+      "maxima": 40.6,
+      "minima": -2,
+      "puntos": 3
+    },
+    {
+      "anio": "2020",
+      "provincia": "Neuquén",
+      "media": 9.65,
+      "maxima": 40.2,
+      "minima": -4.1,
+      "puntos": 9
+    },
+    {
+      "anio": "2020",
+      "provincia": "Río Negro",
+      "media": 13.19,
+      "maxima": 40.5,
+      "minima": -12.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2020",
+      "provincia": "Salta",
+      "media": 19.84,
+      "maxima": 43,
+      "minima": -5.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2020",
+      "provincia": "San Juan",
+      "media": 12.57,
+      "maxima": 44,
+      "minima": -6.4,
+      "puntos": 8
+    },
+    {
+      "anio": "2020",
+      "provincia": "San Luis",
+      "media": 17.49,
+      "maxima": 41,
+      "minima": -13.1,
+      "puntos": 7
+    },
+    {
+      "anio": "2020",
+      "provincia": "Santa Cruz",
+      "media": 7.16,
+      "maxima": 35.6,
+      "minima": -16.8,
+      "puntos": 10
+    },
+    {
+      "anio": "2020",
+      "provincia": "Santa Fe",
+      "media": 19.65,
+      "maxima": 42.5,
+      "minima": -8.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2020",
+      "provincia": "Santiago del Estero",
+      "media": 22.58,
+      "maxima": 42.5,
+      "minima": -4.7,
+      "puntos": 10
+    },
+    {
+      "anio": "2020",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "media": 6.46,
+      "maxima": 23.3,
+      "minima": -16.5,
+      "puntos": 2
+    },
+    {
+      "anio": "2020",
+      "provincia": "Tucumán",
+      "media": 22.21,
+      "maxima": 42,
+      "minima": -1.3,
+      "puntos": 1
+    },
+    {
+      "anio": "2021",
+      "provincia": "Buenos Aires",
+      "media": 15.66,
+      "maxima": 40.2,
+      "minima": -8.8,
+      "puntos": 10
+    },
+    {
+      "anio": "2021",
+      "provincia": "Catamarca",
+      "media": 10.29,
+      "maxima": 42.6,
+      "minima": -6.2,
+      "puntos": 9
+    },
+    {
+      "anio": "2021",
+      "provincia": "Chaco",
+      "media": 23.19,
+      "maxima": 42.3,
+      "minima": -7.4,
+      "puntos": 7
+    },
+    {
+      "anio": "2021",
+      "provincia": "Chubut",
+      "media": 10.53,
+      "maxima": 40.1,
+      "minima": -13.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2021",
+      "provincia": "Ciudad Autónoma de Buenos Aires",
+      "media": 17.45,
+      "maxima": 37.2,
+      "minima": 1.6,
+      "puntos": 1
+    },
+    {
+      "anio": "2021",
+      "provincia": "Córdoba",
+      "media": 18.31,
+      "maxima": 42,
+      "minima": -9,
+      "puntos": 10
+    },
+    {
+      "anio": "2021",
+      "provincia": "Corrientes",
+      "media": 21.42,
+      "maxima": 40.5,
+      "minima": -1.5,
+      "puntos": 8
+    },
+    {
+      "anio": "2021",
+      "provincia": "Entre Ríos",
+      "media": 19.02,
+      "maxima": 39.4,
+      "minima": -2.6,
+      "puntos": 6
+    },
+    {
+      "anio": "2021",
+      "provincia": "Formosa",
+      "media": 23.68,
+      "maxima": 44,
+      "minima": -2.5,
+      "puntos": 5
+    },
+    {
+      "anio": "2021",
+      "provincia": "Jujuy",
+      "media": 14.34,
+      "maxima": 39.1,
+      "minima": -12.9,
+      "puntos": 3
+    },
+    {
+      "anio": "2021",
+      "provincia": "La Pampa",
+      "media": 15.86,
+      "maxima": 38.5,
+      "minima": -6.2,
+      "puntos": 10
+    },
+    {
+      "anio": "2021",
+      "provincia": "La Rioja",
+      "media": 14.18,
+      "maxima": 41.6,
+      "minima": -4.3,
+      "puntos": 8
+    },
+    {
+      "anio": "2021",
+      "provincia": "Mendoza",
+      "media": 14.02,
+      "maxima": 39.6,
+      "minima": -11.7,
+      "puntos": 10
+    },
+    {
+      "anio": "2021",
+      "provincia": "Misiones",
+      "media": 21.14,
+      "maxima": 39,
+      "minima": -2.1,
+      "puntos": 3
+    },
+    {
+      "anio": "2021",
+      "provincia": "Neuquén",
+      "media": 10.37,
+      "maxima": 41.4,
+      "minima": -7,
+      "puntos": 9
+    },
+    {
+      "anio": "2021",
+      "provincia": "Río Negro",
+      "media": 13.94,
+      "maxima": 41,
+      "minima": -15.3,
+      "puntos": 10
+    },
+    {
+      "anio": "2021",
+      "provincia": "Salta",
+      "media": 19.27,
+      "maxima": 42,
+      "minima": -5.3,
+      "puntos": 10
+    },
+    {
+      "anio": "2021",
+      "provincia": "San Juan",
+      "media": 11.89,
+      "maxima": 40.4,
+      "minima": -6.7,
+      "puntos": 8
+    },
+    {
+      "anio": "2021",
+      "provincia": "San Luis",
+      "media": 16.82,
+      "maxima": 38.8,
+      "minima": -11,
+      "puntos": 7
+    },
+    {
+      "anio": "2021",
+      "provincia": "Santa Cruz",
+      "media": 8.11,
+      "maxima": 33.1,
+      "minima": -12.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2021",
+      "provincia": "Santa Fe",
+      "media": 19.59,
+      "maxima": 39.8,
+      "minima": -7,
+      "puntos": 10
+    },
+    {
+      "anio": "2021",
+      "provincia": "Santiago del Estero",
+      "media": 21.98,
+      "maxima": 43.4,
+      "minima": -6.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2021",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "media": 6.81,
+      "maxima": 26,
+      "minima": -9,
+      "puntos": 2
+    },
+    {
+      "anio": "2021",
+      "provincia": "Tucumán",
+      "media": 21.59,
+      "maxima": 39.7,
+      "minima": 0,
+      "puntos": 1
+    },
+    {
+      "anio": "2022",
+      "provincia": "Buenos Aires",
+      "media": 15.26,
+      "maxima": 43.6,
+      "minima": -8.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2022",
+      "provincia": "Catamarca",
+      "media": 9.96,
+      "maxima": 43.5,
+      "minima": -2.7,
+      "puntos": 9
+    },
+    {
+      "anio": "2022",
+      "provincia": "Chaco",
+      "media": 23.37,
+      "maxima": 43.7,
+      "minima": -6,
+      "puntos": 7
+    },
+    {
+      "anio": "2022",
+      "provincia": "Chubut",
+      "media": 9.06,
+      "maxima": 39,
+      "minima": -12.1,
+      "puntos": 10
+    },
+    {
+      "anio": "2022",
+      "provincia": "Ciudad Autónoma de Buenos Aires",
+      "media": 17.2,
+      "maxima": 41.5,
+      "minima": 1.2,
+      "puntos": 1
+    },
+    {
+      "anio": "2022",
+      "provincia": "Córdoba",
+      "media": 18.35,
+      "maxima": 43.5,
+      "minima": -6.7,
+      "puntos": 10
+    },
+    {
+      "anio": "2022",
+      "provincia": "Corrientes",
+      "media": 21.32,
+      "maxima": 42.8,
+      "minima": 0.3,
+      "puntos": 8
+    },
+    {
+      "anio": "2022",
+      "provincia": "Entre Ríos",
+      "media": 18.32,
+      "maxima": 42,
+      "minima": -3.8,
+      "puntos": 6
+    },
+    {
+      "anio": "2022",
+      "provincia": "Formosa",
+      "media": 23.97,
+      "maxima": 45.3,
+      "minima": 0,
+      "puntos": 5
+    },
+    {
+      "anio": "2022",
+      "provincia": "Jujuy",
+      "media": 14.08,
+      "maxima": 41.1,
+      "minima": -13,
+      "puntos": 3
+    },
+    {
+      "anio": "2022",
+      "provincia": "La Pampa",
+      "media": 15.62,
+      "maxima": 41.6,
+      "minima": -6.7,
+      "puntos": 10
+    },
+    {
+      "anio": "2022",
+      "provincia": "La Rioja",
+      "media": 13.85,
+      "maxima": 44.7,
+      "minima": -2.3,
+      "puntos": 8
+    },
+    {
+      "anio": "2022",
+      "provincia": "Mendoza",
+      "media": 13.85,
+      "maxima": 41.8,
+      "minima": -8.7,
+      "puntos": 10
+    },
+    {
+      "anio": "2022",
+      "provincia": "Misiones",
+      "media": 20.06,
+      "maxima": 42.5,
+      "minima": -0.4,
+      "puntos": 3
+    },
+    {
+      "anio": "2022",
+      "provincia": "Neuquén",
+      "media": 9.63,
+      "maxima": 40.2,
+      "minima": -7.8,
+      "puntos": 9
+    },
+    {
+      "anio": "2022",
+      "provincia": "Río Negro",
+      "media": 12.74,
+      "maxima": 42.8,
+      "minima": -19.9,
+      "puntos": 10
+    },
+    {
+      "anio": "2022",
+      "provincia": "Salta",
+      "media": 19.23,
+      "maxima": 45,
+      "minima": -5,
+      "puntos": 10
+    },
+    {
+      "anio": "2022",
+      "provincia": "San Juan",
+      "media": 11.49,
+      "maxima": 44.9,
+      "minima": -4.6,
+      "puntos": 8
+    },
+    {
+      "anio": "2022",
+      "provincia": "San Luis",
+      "media": 16.86,
+      "maxima": 42.2,
+      "minima": -9.8,
+      "puntos": 7
+    },
+    {
+      "anio": "2022",
+      "provincia": "Santa Cruz",
+      "media": 7.15,
+      "maxima": 35.9,
+      "minima": -16.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2022",
+      "provincia": "Santa Fe",
+      "media": 19.56,
+      "maxima": 43.1,
+      "minima": -7.7,
+      "puntos": 10
+    },
+    {
+      "anio": "2022",
+      "provincia": "Santiago del Estero",
+      "media": 22.07,
+      "maxima": 45.6,
+      "minima": -5.1,
+      "puntos": 10
+    },
+    {
+      "anio": "2022",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "media": 6.29,
+      "maxima": 24.2,
+      "minima": -13,
+      "puntos": 2
+    },
+    {
+      "anio": "2022",
+      "provincia": "Tucumán",
+      "media": 21.75,
+      "maxima": 42.7,
+      "minima": -1,
+      "puntos": 1
+    },
+    {
+      "anio": "2023",
+      "provincia": "Buenos Aires",
+      "media": 16.03,
+      "maxima": 40.6,
+      "minima": -7.2,
+      "puntos": 10
+    },
+    {
+      "anio": "2023",
+      "provincia": "Catamarca",
+      "media": 11.9,
+      "maxima": 43.6,
+      "minima": -3.6,
+      "puntos": 9
+    },
+    {
+      "anio": "2023",
+      "provincia": "Chaco",
+      "media": 24.97,
+      "maxima": 44.2,
+      "minima": -3.5,
+      "puntos": 7
+    },
+    {
+      "anio": "2023",
+      "provincia": "Chubut",
+      "media": 9.5,
+      "maxima": 39.5,
+      "minima": -12.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2023",
+      "provincia": "Ciudad Autónoma de Buenos Aires",
+      "media": 18.38,
+      "maxima": 38.9,
+      "minima": 0.7,
+      "puntos": 1
+    },
+    {
+      "anio": "2023",
+      "provincia": "Córdoba",
+      "media": 19.62,
+      "maxima": 43,
+      "minima": -7,
+      "puntos": 10
+    },
+    {
+      "anio": "2023",
+      "provincia": "Corrientes",
+      "media": 22.46,
+      "maxima": 43,
+      "minima": 0.8,
+      "puntos": 8
+    },
+    {
+      "anio": "2023",
+      "provincia": "Entre Ríos",
+      "media": 19.96,
+      "maxima": 40.5,
+      "minima": -2.3,
+      "puntos": 6
+    },
+    {
+      "anio": "2023",
+      "provincia": "Formosa",
+      "media": 25.52,
+      "maxima": 46,
+      "minima": 2.2,
+      "puntos": 5
+    },
+    {
+      "anio": "2023",
+      "provincia": "Jujuy",
+      "media": 15.93,
+      "maxima": 42.2,
+      "minima": -11.4,
+      "puntos": 3
+    },
+    {
+      "anio": "2023",
+      "provincia": "La Pampa",
+      "media": 16.53,
+      "maxima": 40.7,
+      "minima": -5.7,
+      "puntos": 10
+    },
+    {
+      "anio": "2023",
+      "provincia": "La Rioja",
+      "media": 15.8,
+      "maxima": 44.2,
+      "minima": -2,
+      "puntos": 8
+    },
+    {
+      "anio": "2023",
+      "provincia": "Mendoza",
+      "media": 15.02,
+      "maxima": 44,
+      "minima": -9,
+      "puntos": 10
+    },
+    {
+      "anio": "2023",
+      "provincia": "Misiones",
+      "media": 21.29,
+      "maxima": 38.6,
+      "minima": 2.3,
+      "puntos": 3
+    },
+    {
+      "anio": "2023",
+      "provincia": "Neuquén",
+      "media": 10.17,
+      "maxima": 41,
+      "minima": -9.6,
+      "puntos": 9
+    },
+    {
+      "anio": "2023",
+      "provincia": "Río Negro",
+      "media": 13.39,
+      "maxima": 43.6,
+      "minima": -13,
+      "puntos": 10
+    },
+    {
+      "anio": "2023",
+      "provincia": "Salta",
+      "media": 20.94,
+      "maxima": 46.5,
+      "minima": -4.4,
+      "puntos": 10
+    },
+    {
+      "anio": "2023",
+      "provincia": "San Juan",
+      "media": 13.36,
+      "maxima": 46,
+      "minima": -5,
+      "puntos": 8
+    },
+    {
+      "anio": "2023",
+      "provincia": "San Luis",
+      "media": 18.02,
+      "maxima": 41.6,
+      "minima": -8.8,
+      "puntos": 7
+    },
+    {
+      "anio": "2023",
+      "provincia": "Santa Cruz",
+      "media": 6.89,
+      "maxima": 35.4,
+      "minima": -22.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2023",
+      "provincia": "Santa Fe",
+      "media": 20.93,
+      "maxima": 42.6,
+      "minima": -4,
+      "puntos": 10
+    },
+    {
+      "anio": "2023",
+      "provincia": "Santiago del Estero",
+      "media": 23.77,
+      "maxima": 45.2,
+      "minima": -4,
+      "puntos": 10
+    },
+    {
+      "anio": "2023",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "media": 6.01,
+      "maxima": 25.6,
+      "minima": -12,
+      "puntos": 2
+    },
+    {
+      "anio": "2023",
+      "provincia": "Tucumán",
+      "media": 23.5,
+      "maxima": 43.2,
+      "minima": 2,
+      "puntos": 1
+    },
+    {
+      "anio": "2024",
+      "provincia": "Buenos Aires",
+      "media": 15.53,
+      "maxima": 40.2,
+      "minima": -9.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2024",
+      "provincia": "Catamarca",
+      "media": 12.02,
+      "maxima": 43.6,
+      "minima": -7.3,
+      "puntos": 9
+    },
+    {
+      "anio": "2024",
+      "provincia": "Chaco",
+      "media": 24.11,
+      "maxima": 42.9,
+      "minima": -5,
+      "puntos": 7
+    },
+    {
+      "anio": "2024",
+      "provincia": "Chubut",
+      "media": 9.44,
+      "maxima": 42.6,
+      "minima": -9,
+      "puntos": 10
+    },
+    {
+      "anio": "2024",
+      "provincia": "Ciudad Autónoma de Buenos Aires",
+      "media": 17.53,
+      "maxima": 37.9,
+      "minima": -1.5,
+      "puntos": 1
+    },
+    {
+      "anio": "2024",
+      "provincia": "Córdoba",
+      "media": 18.53,
+      "maxima": 42,
+      "minima": -8,
+      "puntos": 10
+    },
+    {
+      "anio": "2024",
+      "provincia": "Corrientes",
+      "media": 21.56,
+      "maxima": 41.1,
+      "minima": -1.6,
+      "puntos": 8
+    },
+    {
+      "anio": "2024",
+      "provincia": "Entre Ríos",
+      "media": 18.89,
+      "maxima": 38.9,
+      "minima": -7.6,
+      "puntos": 6
+    },
+    {
+      "anio": "2024",
+      "provincia": "Formosa",
+      "media": 24.87,
+      "maxima": 44.3,
+      "minima": -1,
+      "puntos": 5
+    },
+    {
+      "anio": "2024",
+      "provincia": "Jujuy",
+      "media": 15.8,
+      "maxima": 38.7,
+      "minima": -12.3,
+      "puntos": 3
+    },
+    {
+      "anio": "2024",
+      "provincia": "La Pampa",
+      "media": 16.08,
+      "maxima": 42.2,
+      "minima": -6.6,
+      "puntos": 10
+    },
+    {
+      "anio": "2024",
+      "provincia": "La Rioja",
+      "media": 15.46,
+      "maxima": 43.8,
+      "minima": -5.1,
+      "puntos": 8
+    },
+    {
+      "anio": "2024",
+      "provincia": "Mendoza",
+      "media": 14.5,
+      "maxima": 41.3,
+      "minima": -11.8,
+      "puntos": 10
+    },
+    {
+      "anio": "2024",
+      "provincia": "Misiones",
+      "media": 21.21,
+      "maxima": 39.2,
+      "minima": 0.2,
+      "puntos": 3
+    },
+    {
+      "anio": "2024",
+      "provincia": "Neuquén",
+      "media": 9.64,
+      "maxima": 41.6,
+      "minima": -10.5,
+      "puntos": 9
+    },
+    {
+      "anio": "2024",
+      "provincia": "Río Negro",
+      "media": 13.05,
+      "maxima": 43.9,
+      "minima": -12.8,
+      "puntos": 10
+    },
+    {
+      "anio": "2024",
+      "provincia": "Salta",
+      "media": 20.42,
+      "maxima": 45,
+      "minima": -5,
+      "puntos": 10
+    },
+    {
+      "anio": "2024",
+      "provincia": "San Juan",
+      "media": 12.98,
+      "maxima": 42.7,
+      "minima": -7.5,
+      "puntos": 8
+    },
+    {
+      "anio": "2024",
+      "provincia": "San Luis",
+      "media": 17.33,
+      "maxima": 40.3,
+      "minima": -9.3,
+      "puntos": 7
+    },
+    {
+      "anio": "2024",
+      "provincia": "Santa Cruz",
+      "media": 6.93,
+      "maxima": 37,
+      "minima": -17.5,
+      "puntos": 10
+    },
+    {
+      "anio": "2024",
+      "provincia": "Santa Fe",
+      "media": 19.92,
+      "maxima": 42.5,
+      "minima": -8,
+      "puntos": 10
+    },
+    {
+      "anio": "2024",
+      "provincia": "Santiago del Estero",
+      "media": 22.97,
+      "maxima": 45.7,
+      "minima": -5.2,
+      "puntos": 10
+    },
+    {
+      "anio": "2024",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "media": 5.87,
+      "maxima": 24,
+      "minima": -13.1,
+      "puntos": 2
+    },
+    {
+      "anio": "2024",
+      "provincia": "Tucumán",
+      "media": 22.79,
+      "maxima": 41.6,
+      "minima": -2.4,
+      "puntos": 1
+    }
+  ]
+}

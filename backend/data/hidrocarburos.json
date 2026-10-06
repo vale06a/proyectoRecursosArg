@@ -1,0 +1,2251 @@
+{
+  "generado": "2026-09-29T19:05:57.615Z",
+  "nota_ubicacion": "La ubicacion de cada cuenca es aproximada salvo que confianza sea \"oficial\" (calculada promediando pozos georreferenciados reales de Neuquina/Golfo San Jorge/Austral). Para el resto no existe en la carpeta de origen ningun poligono ni punto real de la cuenca -> son coordenadas estimadas para poder ubicarlas en el mapa, no el limite oficial.",
+  "cuencas": [
+    {
+      "cuenca": "Argentina Norte",
+      "clave": "ARGENTINA NORTE",
+      "provincias": [
+        "Estado Nacional"
+      ],
+      "fuenteProvincias": "oficial",
+      "excluirDelMapa": false,
+      "ubicacion": {
+        "lat": -26.5,
+        "lon": -61,
+        "fuente": "aproximada",
+        "confianza": "baja"
+      },
+      "activa": false,
+      "tieneFractura": false,
+      "produccionPorAnio": [
+        {
+          "anio": "2020",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2021",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2022",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2023",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2024",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2025",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2026",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        }
+      ],
+      "reservas": {
+        "comprobadasPetMm3": 0,
+        "probablesPetMm3": 0,
+        "posiblesPetMm3": 0,
+        "totalPetMm3": 0,
+        "comprobadasGasMMm3": 0,
+        "probablesGasMMm3": 0,
+        "posiblesGasMMm3": 0,
+        "totalGasMMm3": 0
+      },
+      "fracturaPorAnio": [],
+      "sismosPorAnio": []
+    },
+    {
+      "cuenca": "Austral",
+      "clave": "AUSTRAL",
+      "provincias": [
+        "Santa Cruz",
+        "Tierra del Fuego"
+      ],
+      "fuenteProvincias": "oficial",
+      "excluirDelMapa": false,
+      "ubicacion": {
+        "lat": -50.7269,
+        "lon": -70.8439,
+        "fuente": "centroide_pozos",
+        "confianza": "oficial"
+      },
+      "activa": true,
+      "tieneFractura": true,
+      "produccionPorAnio": [
+        {
+          "anio": "2009",
+          "petroleoPromedioDiaM3": 4829.73,
+          "gasPromedioDiaMilesM3": 27172.87,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2010",
+          "petroleoPromedioDiaM3": 4332.88,
+          "gasPromedioDiaMilesM3": 28584.96,
+          "varPetroleoPct": -10.29,
+          "varGasPct": 5.2
+        },
+        {
+          "anio": "2011",
+          "petroleoPromedioDiaM3": 4015.18,
+          "gasPromedioDiaMilesM3": 29630.37,
+          "varPetroleoPct": -7.33,
+          "varGasPct": 3.66
+        },
+        {
+          "anio": "2012",
+          "petroleoPromedioDiaM3": 4258.62,
+          "gasPromedioDiaMilesM3": 30421.32,
+          "varPetroleoPct": 6.06,
+          "varGasPct": 2.67
+        },
+        {
+          "anio": "2013",
+          "petroleoPromedioDiaM3": 3924.5,
+          "gasPromedioDiaMilesM3": 28814.28,
+          "varPetroleoPct": -7.85,
+          "varGasPct": -5.28
+        },
+        {
+          "anio": "2014",
+          "petroleoPromedioDiaM3": 3628.98,
+          "gasPromedioDiaMilesM3": 27440.53,
+          "varPetroleoPct": -7.53,
+          "varGasPct": -4.77
+        },
+        {
+          "anio": "2015",
+          "petroleoPromedioDiaM3": 3414.66,
+          "gasPromedioDiaMilesM3": 26447.44,
+          "varPetroleoPct": -5.91,
+          "varGasPct": -3.62
+        },
+        {
+          "anio": "2016",
+          "petroleoPromedioDiaM3": 3168.87,
+          "gasPromedioDiaMilesM3": 28934,
+          "varPetroleoPct": -7.2,
+          "varGasPct": 9.4
+        },
+        {
+          "anio": "2017",
+          "petroleoPromedioDiaM3": 2756.93,
+          "gasPromedioDiaMilesM3": 29219.41,
+          "varPetroleoPct": -13,
+          "varGasPct": 0.99
+        },
+        {
+          "anio": "2018",
+          "petroleoPromedioDiaM3": 3210.31,
+          "gasPromedioDiaMilesM3": 31544.82,
+          "varPetroleoPct": 16.45,
+          "varGasPct": 7.96
+        },
+        {
+          "anio": "2019",
+          "petroleoPromedioDiaM3": 3440.41,
+          "gasPromedioDiaMilesM3": 32978.54,
+          "varPetroleoPct": 7.17,
+          "varGasPct": 4.55
+        },
+        {
+          "anio": "2020",
+          "petroleoPromedioDiaM3": 2521.47,
+          "gasPromedioDiaMilesM3": 31510.98,
+          "varPetroleoPct": -26.71,
+          "varGasPct": -4.45
+        },
+        {
+          "anio": "2021",
+          "petroleoPromedioDiaM3": 2461.33,
+          "gasPromedioDiaMilesM3": 29758.25,
+          "varPetroleoPct": -2.39,
+          "varGasPct": -5.56
+        },
+        {
+          "anio": "2022",
+          "petroleoPromedioDiaM3": 2093.93,
+          "gasPromedioDiaMilesM3": 27371.13,
+          "varPetroleoPct": -14.93,
+          "varGasPct": -8.02
+        },
+        {
+          "anio": "2023",
+          "petroleoPromedioDiaM3": 1737.24,
+          "gasPromedioDiaMilesM3": 25468.4,
+          "varPetroleoPct": -17.03,
+          "varGasPct": -6.95
+        },
+        {
+          "anio": "2024",
+          "petroleoPromedioDiaM3": 1636.81,
+          "gasPromedioDiaMilesM3": 24207.96,
+          "varPetroleoPct": -5.78,
+          "varGasPct": -4.95
+        },
+        {
+          "anio": "2025",
+          "petroleoPromedioDiaM3": 1663.42,
+          "gasPromedioDiaMilesM3": 27104.49,
+          "varPetroleoPct": 1.63,
+          "varGasPct": 11.97
+        },
+        {
+          "anio": "2026",
+          "petroleoPromedioDiaM3": 1547.47,
+          "gasPromedioDiaMilesM3": 22533.7,
+          "varPetroleoPct": -6.97,
+          "varGasPct": -16.86
+        }
+      ],
+      "reservas": {
+        "comprobadasPetMm3": 4846.16,
+        "probablesPetMm3": 4400.09,
+        "posiblesPetMm3": 2165.33,
+        "totalPetMm3": 11411.58,
+        "comprobadasGasMMm3": 68038.83,
+        "probablesGasMMm3": 66363.5,
+        "posiblesGasMMm3": 39263.98,
+        "totalGasMMm3": 173666.31
+      },
+      "fracturaPorAnio": [
+        {
+          "anio": "2014",
+          "cantidadPozos": 2,
+          "cantidadFracturasTotal": 2,
+          "aguaInyectadaTotalM3": 499.85
+        },
+        {
+          "anio": "2015",
+          "cantidadPozos": 2,
+          "cantidadFracturasTotal": 2,
+          "aguaInyectadaTotalM3": 789.82
+        },
+        {
+          "anio": "2017",
+          "cantidadPozos": 30,
+          "cantidadFracturasTotal": 59,
+          "aguaInyectadaTotalM3": 17255.79
+        },
+        {
+          "anio": "2018",
+          "cantidadPozos": 30,
+          "cantidadFracturasTotal": 108,
+          "aguaInyectadaTotalM3": 23700.96
+        },
+        {
+          "anio": "2019",
+          "cantidadPozos": 35,
+          "cantidadFracturasTotal": 94,
+          "aguaInyectadaTotalM3": 299352.43
+        },
+        {
+          "anio": "2020",
+          "cantidadPozos": 13,
+          "cantidadFracturasTotal": 73,
+          "aguaInyectadaTotalM3": 18601.05
+        },
+        {
+          "anio": "2021",
+          "cantidadPozos": 23,
+          "cantidadFracturasTotal": 126,
+          "aguaInyectadaTotalM3": 29819.59
+        },
+        {
+          "anio": "2022",
+          "cantidadPozos": 23,
+          "cantidadFracturasTotal": 43,
+          "aguaInyectadaTotalM3": 16817.89
+        },
+        {
+          "anio": "2023",
+          "cantidadPozos": 27,
+          "cantidadFracturasTotal": 43,
+          "aguaInyectadaTotalM3": 9136.2
+        },
+        {
+          "anio": "2024",
+          "cantidadPozos": 15,
+          "cantidadFracturasTotal": 43,
+          "aguaInyectadaTotalM3": 27723.1
+        }
+      ],
+      "sismosPorAnio": [
+        {
+          "anio": "2017",
+          "sismosTotal": 1,
+          "sismosCandidatoInducido": 0,
+          "magnitudMaxima": 3.6,
+          "magnitudPromedio": 3.6
+        },
+        {
+          "anio": "2018",
+          "sismosTotal": 1,
+          "sismosCandidatoInducido": 1,
+          "magnitudMaxima": 3.7,
+          "magnitudPromedio": 3.7
+        },
+        {
+          "anio": "2019",
+          "sismosTotal": 2,
+          "sismosCandidatoInducido": 1,
+          "magnitudMaxima": 4.4,
+          "magnitudPromedio": 4.1
+        },
+        {
+          "anio": "2021",
+          "sismosTotal": 5,
+          "sismosCandidatoInducido": 3,
+          "magnitudMaxima": 4.1,
+          "magnitudPromedio": 3.38
+        },
+        {
+          "anio": "2022",
+          "sismosTotal": 10,
+          "sismosCandidatoInducido": 5,
+          "magnitudMaxima": 4.4,
+          "magnitudPromedio": 3.33
+        },
+        {
+          "anio": "2023",
+          "sismosTotal": 4,
+          "sismosCandidatoInducido": 1,
+          "magnitudMaxima": 4.3,
+          "magnitudPromedio": 3.68
+        },
+        {
+          "anio": "2024",
+          "sismosTotal": 1,
+          "sismosCandidatoInducido": 1,
+          "magnitudMaxima": 2.5,
+          "magnitudPromedio": 2.5
+        },
+        {
+          "anio": "2025",
+          "sismosTotal": 12,
+          "sismosCandidatoInducido": 9,
+          "magnitudMaxima": 4.5,
+          "magnitudPromedio": 3.3
+        },
+        {
+          "anio": "2026",
+          "sismosTotal": 2,
+          "sismosCandidatoInducido": 2,
+          "magnitudMaxima": 4.7,
+          "magnitudPromedio": 4.45
+        }
+      ]
+    },
+    {
+      "cuenca": "Cañadón Asfalto",
+      "clave": "CANADON ASFALTO",
+      "provincias": [
+        "Chubut"
+      ],
+      "fuenteProvincias": "aproximada",
+      "excluirDelMapa": false,
+      "ubicacion": {
+        "lat": -43.8,
+        "lon": -68.9,
+        "fuente": "aproximada",
+        "confianza": "media"
+      },
+      "activa": false,
+      "tieneFractura": false,
+      "produccionPorAnio": [
+        {
+          "anio": "2012",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2013",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2014",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2015",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2016",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2017",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2018",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2019",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2020",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2021",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2022",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2023",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2024",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2025",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2026",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        }
+      ],
+      "reservas": null,
+      "fracturaPorAnio": [],
+      "sismosPorAnio": []
+    },
+    {
+      "cuenca": "Cuyana",
+      "clave": "CUYANA",
+      "provincias": [
+        "Mendoza"
+      ],
+      "fuenteProvincias": "oficial",
+      "excluirDelMapa": false,
+      "ubicacion": {
+        "lat": -33.4,
+        "lon": -68.6,
+        "fuente": "aproximada",
+        "confianza": "media"
+      },
+      "activa": true,
+      "tieneFractura": false,
+      "produccionPorAnio": [
+        {
+          "anio": "2009",
+          "petroleoPromedioDiaM3": 5247.05,
+          "gasPromedioDiaMilesM3": 163.07,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2010",
+          "petroleoPromedioDiaM3": 5158.71,
+          "gasPromedioDiaMilesM3": 162.14,
+          "varPetroleoPct": -1.68,
+          "varGasPct": -0.57
+        },
+        {
+          "anio": "2011",
+          "petroleoPromedioDiaM3": 5128.63,
+          "gasPromedioDiaMilesM3": 168.26,
+          "varPetroleoPct": -0.58,
+          "varGasPct": 3.78
+        },
+        {
+          "anio": "2012",
+          "petroleoPromedioDiaM3": 4962.83,
+          "gasPromedioDiaMilesM3": 159.26,
+          "varPetroleoPct": -3.23,
+          "varGasPct": -5.35
+        },
+        {
+          "anio": "2013",
+          "petroleoPromedioDiaM3": 4804.65,
+          "gasPromedioDiaMilesM3": 159.28,
+          "varPetroleoPct": -3.19,
+          "varGasPct": 0.01
+        },
+        {
+          "anio": "2014",
+          "petroleoPromedioDiaM3": 4662.28,
+          "gasPromedioDiaMilesM3": 154.52,
+          "varPetroleoPct": -2.96,
+          "varGasPct": -2.99
+        },
+        {
+          "anio": "2015",
+          "petroleoPromedioDiaM3": 4422.53,
+          "gasPromedioDiaMilesM3": 148.06,
+          "varPetroleoPct": -5.14,
+          "varGasPct": -4.18
+        },
+        {
+          "anio": "2016",
+          "petroleoPromedioDiaM3": 4321.65,
+          "gasPromedioDiaMilesM3": 140.17,
+          "varPetroleoPct": -2.28,
+          "varGasPct": -5.33
+        },
+        {
+          "anio": "2017",
+          "petroleoPromedioDiaM3": 4124.67,
+          "gasPromedioDiaMilesM3": 132.62,
+          "varPetroleoPct": -4.56,
+          "varGasPct": -5.39
+        },
+        {
+          "anio": "2018",
+          "petroleoPromedioDiaM3": 3833.37,
+          "gasPromedioDiaMilesM3": 134.19,
+          "varPetroleoPct": -7.06,
+          "varGasPct": 1.18
+        },
+        {
+          "anio": "2019",
+          "petroleoPromedioDiaM3": 3714.39,
+          "gasPromedioDiaMilesM3": 137.09,
+          "varPetroleoPct": -3.1,
+          "varGasPct": 2.16
+        },
+        {
+          "anio": "2020",
+          "petroleoPromedioDiaM3": 3236.65,
+          "gasPromedioDiaMilesM3": 134.17,
+          "varPetroleoPct": -12.86,
+          "varGasPct": -2.14
+        },
+        {
+          "anio": "2021",
+          "petroleoPromedioDiaM3": 3058.24,
+          "gasPromedioDiaMilesM3": 134.5,
+          "varPetroleoPct": -5.51,
+          "varGasPct": 0.25
+        },
+        {
+          "anio": "2022",
+          "petroleoPromedioDiaM3": 2967.77,
+          "gasPromedioDiaMilesM3": 139.63,
+          "varPetroleoPct": -2.96,
+          "varGasPct": 3.81
+        },
+        {
+          "anio": "2023",
+          "petroleoPromedioDiaM3": 2711.39,
+          "gasPromedioDiaMilesM3": 152.7,
+          "varPetroleoPct": -8.64,
+          "varGasPct": 9.36
+        },
+        {
+          "anio": "2024",
+          "petroleoPromedioDiaM3": 2538.68,
+          "gasPromedioDiaMilesM3": 129.14,
+          "varPetroleoPct": -6.37,
+          "varGasPct": -15.43
+        },
+        {
+          "anio": "2025",
+          "petroleoPromedioDiaM3": 2309.65,
+          "gasPromedioDiaMilesM3": 105.1,
+          "varPetroleoPct": -9.02,
+          "varGasPct": -18.62
+        },
+        {
+          "anio": "2026",
+          "petroleoPromedioDiaM3": 2138.9,
+          "gasPromedioDiaMilesM3": 78.67,
+          "varPetroleoPct": -7.39,
+          "varGasPct": -25.15
+        }
+      ],
+      "reservas": {
+        "comprobadasPetMm3": 2299.71,
+        "probablesPetMm3": 1299.16,
+        "posiblesPetMm3": 328.5,
+        "totalPetMm3": 3927.37,
+        "comprobadasGasMMm3": 111.61,
+        "probablesGasMMm3": 58.24,
+        "posiblesGasMMm3": 16.71,
+        "totalGasMMm3": 186.56
+      },
+      "fracturaPorAnio": [],
+      "sismosPorAnio": []
+    },
+    {
+      "cuenca": "Del Colorado",
+      "clave": "DEL COLORADO",
+      "provincias": [
+        "La Pampa",
+        "Río Negro",
+        "Buenos Aires"
+      ],
+      "fuenteProvincias": "aproximada",
+      "excluirDelMapa": false,
+      "ubicacion": {
+        "lat": -38.8,
+        "lon": -64.5,
+        "fuente": "aproximada",
+        "confianza": "baja"
+      },
+      "activa": false,
+      "tieneFractura": false,
+      "produccionPorAnio": [
+        {
+          "anio": "2009",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2010",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2011",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2012",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2013",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2014",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2015",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2016",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2017",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2018",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2019",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2020",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        }
+      ],
+      "reservas": null,
+      "fracturaPorAnio": [],
+      "sismosPorAnio": []
+    },
+    {
+      "cuenca": "Fuera de cuenca",
+      "clave": "FUERA DE CUENCA",
+      "provincias": [],
+      "fuenteProvincias": "no_aplica",
+      "excluirDelMapa": true,
+      "ubicacion": null,
+      "activa": false,
+      "tieneFractura": false,
+      "produccionPorAnio": [
+        {
+          "anio": "2013",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2014",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        }
+      ],
+      "reservas": null,
+      "fracturaPorAnio": [],
+      "sismosPorAnio": []
+    },
+    {
+      "cuenca": "General Levalle",
+      "clave": "GENERAL LEVALLE",
+      "provincias": [
+        "Córdoba"
+      ],
+      "fuenteProvincias": "aproximada",
+      "excluirDelMapa": false,
+      "ubicacion": {
+        "lat": -34.5,
+        "lon": -63.9,
+        "fuente": "aproximada",
+        "confianza": "baja"
+      },
+      "activa": false,
+      "tieneFractura": false,
+      "produccionPorAnio": [
+        {
+          "anio": "2013",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2014",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        }
+      ],
+      "reservas": null,
+      "fracturaPorAnio": [],
+      "sismosPorAnio": []
+    },
+    {
+      "cuenca": "Golfo San Jorge",
+      "clave": "GOLFO SAN JORGE",
+      "provincias": [
+        "Chubut",
+        "Santa Cruz"
+      ],
+      "fuenteProvincias": "oficial",
+      "excluirDelMapa": false,
+      "ubicacion": {
+        "lat": -45.9306,
+        "lon": -67.9327,
+        "fuente": "centroide_pozos",
+        "confianza": "oficial"
+      },
+      "activa": true,
+      "tieneFractura": true,
+      "produccionPorAnio": [
+        {
+          "anio": "2009",
+          "petroleoPromedioDiaM3": 43310.8,
+          "gasPromedioDiaMilesM3": 14226.53,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2010",
+          "petroleoPromedioDiaM3": 43189.59,
+          "gasPromedioDiaMilesM3": 14333.1,
+          "varPetroleoPct": -0.28,
+          "varGasPct": 0.75
+        },
+        {
+          "anio": "2011",
+          "petroleoPromedioDiaM3": 40204.04,
+          "gasPromedioDiaMilesM3": 13367.84,
+          "varPetroleoPct": -6.91,
+          "varGasPct": -6.73
+        },
+        {
+          "anio": "2012",
+          "petroleoPromedioDiaM3": 41365.49,
+          "gasPromedioDiaMilesM3": 14260.39,
+          "varPetroleoPct": 2.89,
+          "varGasPct": 6.68
+        },
+        {
+          "anio": "2013",
+          "petroleoPromedioDiaM3": 41174.22,
+          "gasPromedioDiaMilesM3": 14338.04,
+          "varPetroleoPct": -0.46,
+          "varGasPct": 0.54
+        },
+        {
+          "anio": "2014",
+          "petroleoPromedioDiaM3": 41406.4,
+          "gasPromedioDiaMilesM3": 14524.83,
+          "varPetroleoPct": 0.56,
+          "varGasPct": 1.3
+        },
+        {
+          "anio": "2015",
+          "petroleoPromedioDiaM3": 41780.93,
+          "gasPromedioDiaMilesM3": 15657.13,
+          "varPetroleoPct": 0.9,
+          "varGasPct": 7.8
+        },
+        {
+          "anio": "2016",
+          "petroleoPromedioDiaM3": 39611.57,
+          "gasPromedioDiaMilesM3": 15583.62,
+          "varPetroleoPct": -5.19,
+          "varGasPct": -0.47
+        },
+        {
+          "anio": "2017",
+          "petroleoPromedioDiaM3": 36765.51,
+          "gasPromedioDiaMilesM3": 14655.1,
+          "varPetroleoPct": -7.18,
+          "varGasPct": -5.96
+        },
+        {
+          "anio": "2018",
+          "petroleoPromedioDiaM3": 36931.61,
+          "gasPromedioDiaMilesM3": 13558.87,
+          "varPetroleoPct": 0.45,
+          "varGasPct": -7.48
+        },
+        {
+          "anio": "2019",
+          "petroleoPromedioDiaM3": 36516.82,
+          "gasPromedioDiaMilesM3": 12828.08,
+          "varPetroleoPct": -1.12,
+          "varGasPct": -5.39
+        },
+        {
+          "anio": "2020",
+          "petroleoPromedioDiaM3": 33758.02,
+          "gasPromedioDiaMilesM3": 11360.9,
+          "varPetroleoPct": -7.55,
+          "varGasPct": -11.44
+        },
+        {
+          "anio": "2021",
+          "petroleoPromedioDiaM3": 32557.4,
+          "gasPromedioDiaMilesM3": 10795.74,
+          "varPetroleoPct": -3.56,
+          "varGasPct": -4.97
+        },
+        {
+          "anio": "2022",
+          "petroleoPromedioDiaM3": 32204.82,
+          "gasPromedioDiaMilesM3": 11170.14,
+          "varPetroleoPct": -1.08,
+          "varGasPct": 3.47
+        },
+        {
+          "anio": "2023",
+          "petroleoPromedioDiaM3": 31899.64,
+          "gasPromedioDiaMilesM3": 11277.23,
+          "varPetroleoPct": -0.95,
+          "varGasPct": 0.96
+        },
+        {
+          "anio": "2024",
+          "petroleoPromedioDiaM3": 30231.74,
+          "gasPromedioDiaMilesM3": 10657.91,
+          "varPetroleoPct": -5.23,
+          "varGasPct": -5.49
+        },
+        {
+          "anio": "2025",
+          "petroleoPromedioDiaM3": 29052.39,
+          "gasPromedioDiaMilesM3": 9700.96,
+          "varPetroleoPct": -3.9,
+          "varGasPct": -8.98
+        },
+        {
+          "anio": "2026",
+          "petroleoPromedioDiaM3": 20658.71,
+          "gasPromedioDiaMilesM3": 7615.04,
+          "varPetroleoPct": -28.89,
+          "varGasPct": -21.5
+        }
+      ],
+      "reservas": {
+        "comprobadasPetMm3": 161007.78,
+        "probablesPetMm3": 51870.55,
+        "posiblesPetMm3": 18759.51,
+        "totalPetMm3": 231637.83,
+        "comprobadasGasMMm3": 29734.68,
+        "probablesGasMMm3": 9671.03,
+        "posiblesGasMMm3": 4272.49,
+        "totalGasMMm3": 43678.21
+      },
+      "fracturaPorAnio": [
+        {
+          "anio": "2009",
+          "cantidadPozos": 3,
+          "cantidadFracturasTotal": 4,
+          "aguaInyectadaTotalM3": 209.98
+        },
+        {
+          "anio": "2010",
+          "cantidadPozos": 48,
+          "cantidadFracturasTotal": 130,
+          "aguaInyectadaTotalM3": 434.35
+        },
+        {
+          "anio": "2011",
+          "cantidadPozos": 44,
+          "cantidadFracturasTotal": 127,
+          "aguaInyectadaTotalM3": 262.49
+        },
+        {
+          "anio": "2012",
+          "cantidadPozos": 56,
+          "cantidadFracturasTotal": 145,
+          "aguaInyectadaTotalM3": 579.13
+        },
+        {
+          "anio": "2013",
+          "cantidadPozos": 51,
+          "cantidadFracturasTotal": 148,
+          "aguaInyectadaTotalM3": 1282.65
+        },
+        {
+          "anio": "2014",
+          "cantidadPozos": 60,
+          "cantidadFracturasTotal": 182,
+          "aguaInyectadaTotalM3": 507.75
+        },
+        {
+          "anio": "2015",
+          "cantidadPozos": 53,
+          "cantidadFracturasTotal": 169,
+          "aguaInyectadaTotalM3": 9142.44
+        },
+        {
+          "anio": "2016",
+          "cantidadPozos": 40,
+          "cantidadFracturasTotal": 76,
+          "aguaInyectadaTotalM3": 3768.86
+        },
+        {
+          "anio": "2017",
+          "cantidadPozos": 19,
+          "cantidadFracturasTotal": 35,
+          "aguaInyectadaTotalM3": 1400.2
+        },
+        {
+          "anio": "2018",
+          "cantidadPozos": 21,
+          "cantidadFracturasTotal": 35,
+          "aguaInyectadaTotalM3": 3165.4
+        },
+        {
+          "anio": "2019",
+          "cantidadPozos": 26,
+          "cantidadFracturasTotal": 68,
+          "aguaInyectadaTotalM3": 4294.98
+        },
+        {
+          "anio": "2020",
+          "cantidadPozos": 5,
+          "cantidadFracturasTotal": 10,
+          "aguaInyectadaTotalM3": 471.16
+        },
+        {
+          "anio": "2021",
+          "cantidadPozos": 20,
+          "cantidadFracturasTotal": 55,
+          "aguaInyectadaTotalM3": 597.4
+        },
+        {
+          "anio": "2022",
+          "cantidadPozos": 47,
+          "cantidadFracturasTotal": 145,
+          "aguaInyectadaTotalM3": 14163.08
+        },
+        {
+          "anio": "2023",
+          "cantidadPozos": 42,
+          "cantidadFracturasTotal": 133,
+          "aguaInyectadaTotalM3": 17773.4
+        },
+        {
+          "anio": "2024",
+          "cantidadPozos": 2,
+          "cantidadFracturasTotal": 3,
+          "aguaInyectadaTotalM3": 157
+        },
+        {
+          "anio": "2025",
+          "cantidadPozos": 2,
+          "cantidadFracturasTotal": 5,
+          "aguaInyectadaTotalM3": 41
+        }
+      ],
+      "sismosPorAnio": [
+        {
+          "anio": "2019",
+          "sismosTotal": 1,
+          "sismosCandidatoInducido": 1,
+          "magnitudMaxima": 4.4,
+          "magnitudPromedio": 4.4
+        }
+      ]
+    },
+    {
+      "cuenca": "Las Salinas",
+      "clave": "LAS SALINAS",
+      "provincias": [
+        "San Luis",
+        "La Pampa"
+      ],
+      "fuenteProvincias": "aproximada",
+      "excluirDelMapa": false,
+      "ubicacion": {
+        "lat": -36.5,
+        "lon": -65.5,
+        "fuente": "aproximada",
+        "confianza": "baja"
+      },
+      "activa": false,
+      "tieneFractura": false,
+      "produccionPorAnio": [
+        {
+          "anio": "2013",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2014",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        }
+      ],
+      "reservas": null,
+      "fracturaPorAnio": [],
+      "sismosPorAnio": []
+    },
+    {
+      "cuenca": "Los Bolsones",
+      "clave": "LOS BOLSONES",
+      "provincias": [
+        "San Luis",
+        "Mendoza"
+      ],
+      "fuenteProvincias": "aproximada",
+      "excluirDelMapa": false,
+      "ubicacion": {
+        "lat": -34.3,
+        "lon": -66.8,
+        "fuente": "aproximada",
+        "confianza": "baja"
+      },
+      "activa": false,
+      "tieneFractura": false,
+      "produccionPorAnio": [
+        {
+          "anio": "2009",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2010",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2011",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2012",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2013",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2014",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2015",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2016",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2017",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2018",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2019",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        }
+      ],
+      "reservas": null,
+      "fracturaPorAnio": [],
+      "sismosPorAnio": []
+    },
+    {
+      "cuenca": "Malvinas",
+      "clave": "MALVINAS",
+      "provincias": [
+        "Tierra del Fuego"
+      ],
+      "fuenteProvincias": "aproximada",
+      "excluirDelMapa": false,
+      "ubicacion": {
+        "lat": -51,
+        "lon": -59.5,
+        "fuente": "aproximada",
+        "confianza": "baja"
+      },
+      "activa": false,
+      "tieneFractura": false,
+      "produccionPorAnio": [
+        {
+          "anio": "2012",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2013",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2014",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2015",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2016",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2017",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2018",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2019",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2020",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        }
+      ],
+      "reservas": null,
+      "fracturaPorAnio": [],
+      "sismosPorAnio": []
+    },
+    {
+      "cuenca": "Malvinas Oeste",
+      "clave": "MALVINAS OESTE",
+      "provincias": [
+        "Tierra del Fuego"
+      ],
+      "fuenteProvincias": "aproximada",
+      "excluirDelMapa": false,
+      "ubicacion": {
+        "lat": -52.5,
+        "lon": -66,
+        "fuente": "aproximada",
+        "confianza": "baja"
+      },
+      "activa": false,
+      "tieneFractura": false,
+      "produccionPorAnio": [
+        {
+          "anio": "2019",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2020",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2021",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2022",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2023",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2024",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        }
+      ],
+      "reservas": null,
+      "fracturaPorAnio": [],
+      "sismosPorAnio": []
+    },
+    {
+      "cuenca": "Mercedes",
+      "clave": "MERCEDES",
+      "provincias": [
+        "Corrientes"
+      ],
+      "fuenteProvincias": "aproximada",
+      "excluirDelMapa": false,
+      "ubicacion": {
+        "lat": -29.3,
+        "lon": -58,
+        "fuente": "aproximada",
+        "confianza": "baja"
+      },
+      "activa": false,
+      "tieneFractura": false,
+      "produccionPorAnio": [
+        {
+          "anio": "2016",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2017",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        }
+      ],
+      "reservas": null,
+      "fracturaPorAnio": [],
+      "sismosPorAnio": []
+    },
+    {
+      "cuenca": "Neuquina",
+      "clave": "NEUQUINA",
+      "provincias": [
+        "Neuquén",
+        "Río Negro",
+        "La Pampa",
+        "Mendoza"
+      ],
+      "fuenteProvincias": "oficial",
+      "excluirDelMapa": false,
+      "ubicacion": {
+        "lat": -38.332,
+        "lon": -68.7768,
+        "fuente": "centroide_pozos",
+        "confianza": "oficial"
+      },
+      "activa": true,
+      "tieneFractura": true,
+      "produccionPorAnio": [
+        {
+          "anio": "2009",
+          "petroleoPromedioDiaM3": 40608.52,
+          "gasPromedioDiaMilesM3": 73889.35,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2010",
+          "petroleoPromedioDiaM3": 39242.6,
+          "gasPromedioDiaMilesM3": 71173.44,
+          "varPetroleoPct": -3.36,
+          "varGasPct": -3.68
+        },
+        {
+          "anio": "2011",
+          "petroleoPromedioDiaM3": 37130.26,
+          "gasPromedioDiaMilesM3": 68931.2,
+          "varPetroleoPct": -5.38,
+          "varGasPct": -3.15
+        },
+        {
+          "anio": "2012",
+          "petroleoPromedioDiaM3": 35295.56,
+          "gasPromedioDiaMilesM3": 65181.37,
+          "varPetroleoPct": -4.94,
+          "varGasPct": -5.44
+        },
+        {
+          "anio": "2013",
+          "petroleoPromedioDiaM3": 34639.03,
+          "gasPromedioDiaMilesM3": 62032.43,
+          "varPetroleoPct": -1.86,
+          "varGasPct": -4.83
+        },
+        {
+          "anio": "2014",
+          "petroleoPromedioDiaM3": 33727.36,
+          "gasPromedioDiaMilesM3": 63602.33,
+          "varPetroleoPct": -2.63,
+          "varGasPct": 2.53
+        },
+        {
+          "anio": "2015",
+          "petroleoPromedioDiaM3": 33812.43,
+          "gasPromedioDiaMilesM3": 67468.31,
+          "varPetroleoPct": 0.25,
+          "varGasPct": 6.08
+        },
+        {
+          "anio": "2016",
+          "petroleoPromedioDiaM3": 32958.61,
+          "gasPromedioDiaMilesM3": 70947.31,
+          "varPetroleoPct": -2.53,
+          "varGasPct": 5.16
+        },
+        {
+          "anio": "2017",
+          "petroleoPromedioDiaM3": 31607.68,
+          "gasPromedioDiaMilesM3": 71714.24,
+          "varPetroleoPct": -4.1,
+          "varGasPct": 1.08
+        },
+        {
+          "anio": "2018",
+          "petroleoPromedioDiaM3": 33001.08,
+          "gasPromedioDiaMilesM3": 77780.85,
+          "varPetroleoPct": 4.41,
+          "varGasPct": 8.46
+        },
+        {
+          "anio": "2019",
+          "petroleoPromedioDiaM3": 36423.62,
+          "gasPromedioDiaMilesM3": 84199.38,
+          "varPetroleoPct": 10.37,
+          "varGasPct": 8.25
+        },
+        {
+          "anio": "2020",
+          "petroleoPromedioDiaM3": 36133.13,
+          "gasPromedioDiaMilesM3": 75553.47,
+          "varPetroleoPct": -0.8,
+          "varGasPct": -10.27
+        },
+        {
+          "anio": "2021",
+          "petroleoPromedioDiaM3": 42857.36,
+          "gasPromedioDiaMilesM3": 79146.61,
+          "varPetroleoPct": 18.61,
+          "varGasPct": 4.76
+        },
+        {
+          "anio": "2022",
+          "petroleoPromedioDiaM3": 54613.72,
+          "gasPromedioDiaMilesM3": 90275.84,
+          "varPetroleoPct": 27.43,
+          "varGasPct": 14.06
+        },
+        {
+          "anio": "2023",
+          "petroleoPromedioDiaM3": 63919.85,
+          "gasPromedioDiaMilesM3": 91390.34,
+          "varPetroleoPct": 17.04,
+          "varGasPct": 1.23
+        },
+        {
+          "anio": "2024",
+          "petroleoPromedioDiaM3": 76459.68,
+          "gasPromedioDiaMilesM3": 100238.69,
+          "varPetroleoPct": 19.62,
+          "varGasPct": 9.68
+        },
+        {
+          "anio": "2025",
+          "petroleoPromedioDiaM3": 92867.63,
+          "gasPromedioDiaMilesM3": 101372.89,
+          "varPetroleoPct": 21.46,
+          "varGasPct": 1.13
+        },
+        {
+          "anio": "2026",
+          "petroleoPromedioDiaM3": 79787.52,
+          "gasPromedioDiaMilesM3": 98768.56,
+          "varPetroleoPct": -14.08,
+          "varGasPct": -2.57
+        }
+      ],
+      "reservas": {
+        "comprobadasPetMm3": 322179.9,
+        "probablesPetMm3": 236623.22,
+        "posiblesPetMm3": 217876.85,
+        "totalPetMm3": 776679.97,
+        "comprobadasGasMMm3": 440417.05,
+        "probablesGasMMm3": 181716.77,
+        "posiblesGasMMm3": 119559.36,
+        "totalGasMMm3": 741693.19
+      },
+      "fracturaPorAnio": [
+        {
+          "anio": "2009",
+          "cantidadPozos": 2,
+          "cantidadFracturasTotal": 11,
+          "aguaInyectadaTotalM3": 2031.82
+        },
+        {
+          "anio": "2010",
+          "cantidadPozos": 73,
+          "cantidadFracturasTotal": 178,
+          "aguaInyectadaTotalM3": 16663.84
+        },
+        {
+          "anio": "2011",
+          "cantidadPozos": 91,
+          "cantidadFracturasTotal": 232,
+          "aguaInyectadaTotalM3": 38155.61
+        },
+        {
+          "anio": "2012",
+          "cantidadPozos": 106,
+          "cantidadFracturasTotal": 335,
+          "aguaInyectadaTotalM3": 206886.47
+        },
+        {
+          "anio": "2013",
+          "cantidadPozos": 154,
+          "cantidadFracturasTotal": 856,
+          "aguaInyectadaTotalM3": 709325.68
+        },
+        {
+          "anio": "2014",
+          "cantidadPozos": 256,
+          "cantidadFracturasTotal": 1678,
+          "aguaInyectadaTotalM3": 1313601.16
+        },
+        {
+          "anio": "2015",
+          "cantidadPozos": 284,
+          "cantidadFracturasTotal": 1799,
+          "aguaInyectadaTotalM3": 1467031.72
+        },
+        {
+          "anio": "2016",
+          "cantidadPozos": 222,
+          "cantidadFracturasTotal": 2438,
+          "aguaInyectadaTotalM3": 2394766.32
+        },
+        {
+          "anio": "2017",
+          "cantidadPozos": 235,
+          "cantidadFracturasTotal": 3905,
+          "aguaInyectadaTotalM3": 4426769.21
+        },
+        {
+          "anio": "2018",
+          "cantidadPozos": 274,
+          "cantidadFracturasTotal": 5162,
+          "aguaInyectadaTotalM3": 8136318.14
+        },
+        {
+          "anio": "2019",
+          "cantidadPozos": 241,
+          "cantidadFracturasTotal": 6412,
+          "aguaInyectadaTotalM3": 9223586.48
+        },
+        {
+          "anio": "2020",
+          "cantidadPozos": 94,
+          "cantidadFracturasTotal": 3162,
+          "aguaInyectadaTotalM3": 4603053.26
+        },
+        {
+          "anio": "2021",
+          "cantidadPozos": 294,
+          "cantidadFracturasTotal": 10179,
+          "aguaInyectadaTotalM3": 14661733.75
+        },
+        {
+          "anio": "2022",
+          "cantidadPozos": 334,
+          "cantidadFracturasTotal": 12610,
+          "aguaInyectadaTotalM3": 18071420.6
+        },
+        {
+          "anio": "2023",
+          "cantidadPozos": 333,
+          "cantidadFracturasTotal": 14042,
+          "aguaInyectadaTotalM3": 20856457.58
+        },
+        {
+          "anio": "2024",
+          "cantidadPozos": 342,
+          "cantidadFracturasTotal": 15503,
+          "aguaInyectadaTotalM3": 23027121.87
+        },
+        {
+          "anio": "2025",
+          "cantidadPozos": 427,
+          "cantidadFracturasTotal": 21980,
+          "aguaInyectadaTotalM3": 32702252.92
+        },
+        {
+          "anio": "2026",
+          "cantidadPozos": 190,
+          "cantidadFracturasTotal": 9809,
+          "aguaInyectadaTotalM3": 14605026.17
+        }
+      ],
+      "sismosPorAnio": [
+        {
+          "anio": "2009",
+          "sismosTotal": 1,
+          "sismosCandidatoInducido": 0,
+          "magnitudMaxima": 4.9,
+          "magnitudPromedio": 4.9
+        },
+        {
+          "anio": "2010",
+          "sismosTotal": 2,
+          "sismosCandidatoInducido": 0,
+          "magnitudMaxima": 4.8,
+          "magnitudPromedio": 4.65
+        },
+        {
+          "anio": "2011",
+          "sismosTotal": 2,
+          "sismosCandidatoInducido": 0,
+          "magnitudMaxima": 4.8,
+          "magnitudPromedio": 4.55
+        },
+        {
+          "anio": "2012",
+          "sismosTotal": 3,
+          "sismosCandidatoInducido": 0,
+          "magnitudMaxima": 5.9,
+          "magnitudPromedio": 5.2
+        },
+        {
+          "anio": "2013",
+          "sismosTotal": 3,
+          "sismosCandidatoInducido": 0,
+          "magnitudMaxima": 3.7,
+          "magnitudPromedio": 3.4
+        },
+        {
+          "anio": "2014",
+          "sismosTotal": 2,
+          "sismosCandidatoInducido": 0,
+          "magnitudMaxima": 4.6,
+          "magnitudPromedio": 4.4
+        },
+        {
+          "anio": "2016",
+          "sismosTotal": 2,
+          "sismosCandidatoInducido": 0,
+          "magnitudMaxima": 4.8,
+          "magnitudPromedio": 4.35
+        },
+        {
+          "anio": "2017",
+          "sismosTotal": 2,
+          "sismosCandidatoInducido": 1,
+          "magnitudMaxima": 4.1,
+          "magnitudPromedio": 3.55
+        },
+        {
+          "anio": "2018",
+          "sismosTotal": 4,
+          "sismosCandidatoInducido": 0,
+          "magnitudMaxima": 4.1,
+          "magnitudPromedio": 3.65
+        },
+        {
+          "anio": "2019",
+          "sismosTotal": 13,
+          "sismosCandidatoInducido": 9,
+          "magnitudMaxima": 4.7,
+          "magnitudPromedio": 3.85
+        },
+        {
+          "anio": "2020",
+          "sismosTotal": 12,
+          "sismosCandidatoInducido": 7,
+          "magnitudMaxima": 4.1,
+          "magnitudPromedio": 3.58
+        },
+        {
+          "anio": "2021",
+          "sismosTotal": 23,
+          "sismosCandidatoInducido": 13,
+          "magnitudMaxima": 5.7,
+          "magnitudPromedio": 3.43
+        },
+        {
+          "anio": "2022",
+          "sismosTotal": 13,
+          "sismosCandidatoInducido": 10,
+          "magnitudMaxima": 4.5,
+          "magnitudPromedio": 3.53
+        },
+        {
+          "anio": "2023",
+          "sismosTotal": 34,
+          "sismosCandidatoInducido": 25,
+          "magnitudMaxima": 4.5,
+          "magnitudPromedio": 3.32
+        },
+        {
+          "anio": "2024",
+          "sismosTotal": 30,
+          "sismosCandidatoInducido": 23,
+          "magnitudMaxima": 4.4,
+          "magnitudPromedio": 3.29
+        },
+        {
+          "anio": "2025",
+          "sismosTotal": 58,
+          "sismosCandidatoInducido": 44,
+          "magnitudMaxima": 4.9,
+          "magnitudPromedio": 3.13
+        },
+        {
+          "anio": "2026",
+          "sismosTotal": 56,
+          "sismosCandidatoInducido": 48,
+          "magnitudMaxima": 4.2,
+          "magnitudPromedio": 2.79
+        }
+      ]
+    },
+    {
+      "cuenca": "Ñirihuau",
+      "clave": "NIRIHUAU",
+      "provincias": [
+        "Río Negro",
+        "Chubut"
+      ],
+      "fuenteProvincias": "oficial",
+      "excluirDelMapa": false,
+      "ubicacion": {
+        "lat": -41.5,
+        "lon": -71.3,
+        "fuente": "aproximada",
+        "confianza": "media"
+      },
+      "activa": false,
+      "tieneFractura": false,
+      "produccionPorAnio": [
+        {
+          "anio": "2013",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2014",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2015",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2016",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2017",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2018",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2019",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2020",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2021",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2022",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2023",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2024",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2025",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2026",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        }
+      ],
+      "reservas": {
+        "comprobadasPetMm3": 0,
+        "probablesPetMm3": 0,
+        "posiblesPetMm3": 0,
+        "totalPetMm3": 0,
+        "comprobadasGasMMm3": 0,
+        "probablesGasMMm3": 0,
+        "posiblesGasMMm3": 0,
+        "totalGasMMm3": 0
+      },
+      "fracturaPorAnio": [],
+      "sismosPorAnio": []
+    },
+    {
+      "cuenca": "Noreste",
+      "clave": "NORESTE",
+      "provincias": [
+        "Jujuy"
+      ],
+      "fuenteProvincias": "oficial",
+      "excluirDelMapa": false,
+      "ubicacion": {
+        "lat": -27,
+        "lon": -58.5,
+        "fuente": "aproximada",
+        "confianza": "baja"
+      },
+      "activa": true,
+      "tieneFractura": false,
+      "produccionPorAnio": [
+        {
+          "anio": "2012",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2013",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2014",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2015",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2016",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2017",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2018",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2019",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2020",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2021",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2022",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2023",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2024",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2025",
+          "petroleoPromedioDiaM3": 22.84,
+          "gasPromedioDiaMilesM3": 3.2,
+          "varPetroleoPct": 0,
+          "varGasPct": 0
+        },
+        {
+          "anio": "2026",
+          "petroleoPromedioDiaM3": 0,
+          "gasPromedioDiaMilesM3": 0,
+          "varPetroleoPct": -100,
+          "varGasPct": -100
+        }
+      ],
+      "reservas": {
+        "comprobadasPetMm3": 0,
+        "probablesPetMm3": 0,
+        "posiblesPetMm3": 0,
+        "totalPetMm3": 0,
+        "comprobadasGasMMm3": 0,
+        "probablesGasMMm3": 0,
+        "posiblesGasMMm3": 0,
+        "totalGasMMm3": 0
+      },
+      "fracturaPorAnio": [],
+      "sismosPorAnio": []
+    },
+    {
+      "cuenca": "Noroeste",
+      "clave": "NOROESTE",
+      "provincias": [
+        "Salta",
+        "Jujuy",
+        "Formosa"
+      ],
+      "fuenteProvincias": "oficial",
+      "excluirDelMapa": false,
+      "ubicacion": {
+        "lat": -24.3,
+        "lon": -64.3,
+        "fuente": "aproximada",
+        "confianza": "media"
+      },
+      "activa": true,
+      "tieneFractura": false,
+      "produccionPorAnio": [
+        {
+          "anio": "2009",
+          "petroleoPromedioDiaM3": 2017.58,
+          "gasPromedioDiaMilesM3": 17208.51,
+          "varPetroleoPct": null,
+          "varGasPct": null
+        },
+        {
+          "anio": "2010",
+          "petroleoPromedioDiaM3": 1799.42,
+          "gasPromedioDiaMilesM3": 14808.88,
+          "varPetroleoPct": -10.81,
+          "varGasPct": -13.94
+        },
+        {
+          "anio": "2011",
+          "petroleoPromedioDiaM3": 1516.78,
+          "gasPromedioDiaMilesM3": 12627.16,
+          "varPetroleoPct": -15.71,
+          "varGasPct": -14.73
+        },
+        {
+          "anio": "2012",
+          "petroleoPromedioDiaM3": 1458.65,
+          "gasPromedioDiaMilesM3": 10529.49,
+          "varPetroleoPct": -3.83,
+          "varGasPct": -16.61
+        },
+        {
+          "anio": "2013",
+          "petroleoPromedioDiaM3": 1293.31,
+          "gasPromedioDiaMilesM3": 8934.83,
+          "varPetroleoPct": -11.33,
+          "varGasPct": -15.14
+        },
+        {
+          "anio": "2014",
+          "petroleoPromedioDiaM3": 1181.07,
+          "gasPromedioDiaMilesM3": 7928.8,
+          "varPetroleoPct": -8.68,
+          "varGasPct": -11.26
+        },
+        {
+          "anio": "2015",
+          "petroleoPromedioDiaM3": 1215.91,
+          "gasPromedioDiaMilesM3": 7814.73,
+          "varPetroleoPct": 2.95,
+          "varGasPct": -1.44
+        },
+        {
+          "anio": "2016",
+          "petroleoPromedioDiaM3": 1116.3,
+          "gasPromedioDiaMilesM3": 7299.14,
+          "varPetroleoPct": -8.19,
+          "varGasPct": -6.6
+        },
+        {
+          "anio": "2017",
+          "petroleoPromedioDiaM3": 1003.58,
+          "gasPromedioDiaMilesM3": 6579.59,
+          "varPetroleoPct": -10.1,
+          "varGasPct": -9.86
+        },
+        {
+          "anio": "2018",
+          "petroleoPromedioDiaM3": 848.36,
+          "gasPromedioDiaMilesM3": 5778.43,
+          "varPetroleoPct": -15.47,
+          "varGasPct": -12.18
+        },
+        {
+          "anio": "2019",
+          "petroleoPromedioDiaM3": 777.78,
+          "gasPromedioDiaMilesM3": 5049.32,
+          "varPetroleoPct": -8.32,
+          "varGasPct": -12.62
+        },
+        {
+          "anio": "2020",
+          "petroleoPromedioDiaM3": 794.74,
+          "gasPromedioDiaMilesM3": 4660.36,
+          "varPetroleoPct": 2.18,
+          "varGasPct": -7.7
+        },
+        {
+          "anio": "2021",
+          "petroleoPromedioDiaM3": 698.18,
+          "gasPromedioDiaMilesM3": 4228.64,
+          "varPetroleoPct": -12.15,
+          "varGasPct": -9.26
+        },
+        {
+          "anio": "2022",
+          "petroleoPromedioDiaM3": 733.68,
+          "gasPromedioDiaMilesM3": 3843.58,
+          "varPetroleoPct": 5.08,
+          "varGasPct": -9.11
+        },
+        {
+          "anio": "2023",
+          "petroleoPromedioDiaM3": 734.19,
+          "gasPromedioDiaMilesM3": 3572.99,
+          "varPetroleoPct": 0.07,
+          "varGasPct": -7.04
+        },
+        {
+          "anio": "2024",
+          "petroleoPromedioDiaM3": 533.26,
+          "gasPromedioDiaMilesM3": 3379.26,
+          "varPetroleoPct": -27.37,
+          "varGasPct": -5.42
+        },
+        {
+          "anio": "2025",
+          "petroleoPromedioDiaM3": 375.91,
+          "gasPromedioDiaMilesM3": 3073.97,
+          "varPetroleoPct": -29.51,
+          "varGasPct": -9.03
+        },
+        {
+          "anio": "2026",
+          "petroleoPromedioDiaM3": 235.83,
+          "gasPromedioDiaMilesM3": 2354.38,
+          "varPetroleoPct": -37.26,
+          "varGasPct": -23.41
+        }
+      ],
+      "reservas": {
+        "comprobadasPetMm3": 1502.56,
+        "probablesPetMm3": 1065.56,
+        "posiblesPetMm3": 130.07,
+        "totalPetMm3": 2698.19,
+        "comprobadasGasMMm3": 7969.44,
+        "probablesGasMMm3": 2083.32,
+        "posiblesGasMMm3": 517.93,
+        "totalGasMMm3": 10570.69
+      },
+      "fracturaPorAnio": [],
+      "sismosPorAnio": []
+    }
+  ],
+  "aniosDisponibles": [
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+  ]
+}

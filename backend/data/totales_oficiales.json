@@ -1,0 +1,1879 @@
+{
+  "fuente": "Datos oficiales UMSEF (Ministerio de Ambiente) cargados a mano por Valentina desde los informes de monitoreo de la superficie de bosque nativo, provincia por provincia.",
+  "nota_totales": "El total nacional de cada anio es SIEMPRE la suma de las provincias con dato de ese anio en el excel, no un valor tomado de una fila aparte -> evita arrastrar errores de tipeo en un total ya cargado a mano.",
+  "nota_catamarca_pendiente": "Catamarca 2018 y 2019 tienen el mismo valor exacto (1783 ha) en el excel fuente. A pedido de Valentina se dejo sin tocar, pendiente de que ella lo confirme contra el informe UMSEF original.",
+  "nota_estimaciones_patagonia": "Chubut, Neuquen, Rio Negro, Santa Cruz y Tierra del Fuego no tienen dato oficial propio en 2007-2017 (ni anual ni en los periodos 2007-2011/2011-2013). Se completaron con una estimacion: el total de cada periodo de Ministerio de Ambiente y Desarrollo Sostenible de la Nacion - Direccion de Bosques. Monitoreo de la superficie de bosque nativo. Region Bosque Andino Patagonico (BAP) (2 de octubre de 2019). repartido en partes iguales entre sus anios. Son estimaciones, no mediciones anuales exactas -> quedan marcadas 'estimado': true en por_provincia y listadas en provincias_estimadas de cada anio (o en estimaciones_patagonia_multianio para 2008-2013, que todavia no son anio suelto). Mendoza sigue sin dato: esa fuente no la incluye.",
+  "fuente_estimaciones_patagonia": "Ministerio de Ambiente y Desarrollo Sostenible de la Nacion - Direccion de Bosques. Monitoreo de la superficie de bosque nativo. Region Bosque Andino Patagonico (BAP) (2 de octubre de 2019).",
+  "fuente_estimaciones_patagonia_url": "https://www.argentina.gob.ar/sites/default/files/monitoreo_de_la_superficie_de_bosque_nativo_bap_2_de_octubre_2019.pdf",
+  "anios_anuales_disponibles": [
+    "2007",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024"
+  ],
+  "nacional": [
+    {
+      "anio": "2007",
+      "hectareas": 730515.5,
+      "provincias_sin_dato": [
+        "Mendoza"
+      ],
+      "provincias_estimadas": [
+        "Chubut",
+        "Neuquén",
+        "Río Negro",
+        "Santa Cruz",
+        "Tierra del Fuego, Antártida e Islas del Atlántico Sur"
+      ]
+    },
+    {
+      "anio": "2014",
+      "hectareas": 201801.0,
+      "provincias_sin_dato": [
+        "Mendoza"
+      ],
+      "provincias_estimadas": [
+        "Chubut",
+        "Neuquén",
+        "Río Negro",
+        "Santa Cruz",
+        "Tierra del Fuego, Antártida e Islas del Atlántico Sur"
+      ]
+    },
+    {
+      "anio": "2015",
+      "hectareas": 169171.0,
+      "provincias_sin_dato": [
+        "Mendoza"
+      ],
+      "provincias_estimadas": [
+        "Chubut",
+        "Neuquén",
+        "Río Negro",
+        "Santa Cruz",
+        "Tierra del Fuego, Antártida e Islas del Atlántico Sur"
+      ]
+    },
+    {
+      "anio": "2016",
+      "hectareas": 159042.0,
+      "provincias_sin_dato": [
+        "Mendoza"
+      ],
+      "provincias_estimadas": [
+        "Chubut",
+        "Neuquén",
+        "Río Negro",
+        "Santa Cruz",
+        "Tierra del Fuego, Antártida e Islas del Atlántico Sur"
+      ]
+    },
+    {
+      "anio": "2017",
+      "hectareas": 183820.0,
+      "provincias_sin_dato": [
+        "Mendoza"
+      ],
+      "provincias_estimadas": [
+        "Chubut",
+        "Neuquén",
+        "Río Negro",
+        "Santa Cruz",
+        "Tierra del Fuego, Antártida e Islas del Atlántico Sur"
+      ]
+    },
+    {
+      "anio": "2018",
+      "hectareas": 188001,
+      "provincias_sin_dato": [],
+      "provincias_estimadas": []
+    },
+    {
+      "anio": "2019",
+      "hectareas": 139742,
+      "provincias_sin_dato": [],
+      "provincias_estimadas": []
+    },
+    {
+      "anio": "2020",
+      "hectareas": 333222,
+      "provincias_sin_dato": [],
+      "provincias_estimadas": []
+    },
+    {
+      "anio": "2021",
+      "hectareas": 205492,
+      "provincias_sin_dato": [],
+      "provincias_estimadas": []
+    },
+    {
+      "anio": "2022",
+      "hectareas": 211974,
+      "provincias_sin_dato": [],
+      "provincias_estimadas": []
+    },
+    {
+      "anio": "2023",
+      "hectareas": 173816,
+      "provincias_sin_dato": [],
+      "provincias_estimadas": []
+    },
+    {
+      "anio": "2024",
+      "hectareas": 165064,
+      "provincias_sin_dato": [],
+      "provincias_estimadas": []
+    }
+  ],
+  "por_provincia": [
+    {
+      "anio": "2007",
+      "provincia": "Buenos Aires",
+      "hectareas": 236
+    },
+    {
+      "anio": "2014",
+      "provincia": "Buenos Aires",
+      "hectareas": 31
+    },
+    {
+      "anio": "2015",
+      "provincia": "Buenos Aires",
+      "hectareas": 43
+    },
+    {
+      "anio": "2016",
+      "provincia": "Buenos Aires",
+      "hectareas": 299
+    },
+    {
+      "anio": "2017",
+      "provincia": "Buenos Aires",
+      "hectareas": 528
+    },
+    {
+      "anio": "2018",
+      "provincia": "Buenos Aires",
+      "hectareas": 393
+    },
+    {
+      "anio": "2019",
+      "provincia": "Buenos Aires",
+      "hectareas": 2293
+    },
+    {
+      "anio": "2020",
+      "provincia": "Buenos Aires",
+      "hectareas": 1242
+    },
+    {
+      "anio": "2021",
+      "provincia": "Buenos Aires",
+      "hectareas": 1032
+    },
+    {
+      "anio": "2022",
+      "provincia": "Buenos Aires",
+      "hectareas": 812
+    },
+    {
+      "anio": "2023",
+      "provincia": "Buenos Aires",
+      "hectareas": 481
+    },
+    {
+      "anio": "2024",
+      "provincia": "Buenos Aires",
+      "hectareas": 612
+    },
+    {
+      "anio": "2007",
+      "provincia": "Catamarca",
+      "hectareas": 9571
+    },
+    {
+      "anio": "2014",
+      "provincia": "Catamarca",
+      "hectareas": 272
+    },
+    {
+      "anio": "2015",
+      "provincia": "Catamarca",
+      "hectareas": 664
+    },
+    {
+      "anio": "2016",
+      "provincia": "Catamarca",
+      "hectareas": 3184
+    },
+    {
+      "anio": "2017",
+      "provincia": "Catamarca",
+      "hectareas": 2120
+    },
+    {
+      "anio": "2018",
+      "provincia": "Catamarca",
+      "hectareas": 1783
+    },
+    {
+      "anio": "2019",
+      "provincia": "Catamarca",
+      "hectareas": 1783
+    },
+    {
+      "anio": "2020",
+      "provincia": "Catamarca",
+      "hectareas": 7834
+    },
+    {
+      "anio": "2021",
+      "provincia": "Catamarca",
+      "hectareas": 2031
+    },
+    {
+      "anio": "2022",
+      "provincia": "Catamarca",
+      "hectareas": 3722
+    },
+    {
+      "anio": "2023",
+      "provincia": "Catamarca",
+      "hectareas": 2830
+    },
+    {
+      "anio": "2024",
+      "provincia": "Catamarca",
+      "hectareas": 2891
+    },
+    {
+      "anio": "2007",
+      "provincia": "Chaco",
+      "hectareas": 71552
+    },
+    {
+      "anio": "2014",
+      "provincia": "Chaco",
+      "hectareas": 19350
+    },
+    {
+      "anio": "2015",
+      "provincia": "Chaco",
+      "hectareas": 22797
+    },
+    {
+      "anio": "2016",
+      "provincia": "Chaco",
+      "hectareas": 29383
+    },
+    {
+      "anio": "2017",
+      "provincia": "Chaco",
+      "hectareas": 43780
+    },
+    {
+      "anio": "2018",
+      "provincia": "Chaco",
+      "hectareas": 39774
+    },
+    {
+      "anio": "2019",
+      "provincia": "Chaco",
+      "hectareas": 17550
+    },
+    {
+      "anio": "2020",
+      "provincia": "Chaco",
+      "hectareas": 35915
+    },
+    {
+      "anio": "2021",
+      "provincia": "Chaco",
+      "hectareas": 24427
+    },
+    {
+      "anio": "2022",
+      "provincia": "Chaco",
+      "hectareas": 34152
+    },
+    {
+      "anio": "2023",
+      "provincia": "Chaco",
+      "hectareas": 57893
+    },
+    {
+      "anio": "2024",
+      "provincia": "Chaco",
+      "hectareas": 37788
+    },
+    {
+      "anio": "2018",
+      "provincia": "Chubut",
+      "hectareas": 31
+    },
+    {
+      "anio": "2019",
+      "provincia": "Chubut",
+      "hectareas": 599
+    },
+    {
+      "anio": "2020",
+      "provincia": "Chubut",
+      "hectareas": 156
+    },
+    {
+      "anio": "2021",
+      "provincia": "Chubut",
+      "hectareas": 9266
+    },
+    {
+      "anio": "2022",
+      "provincia": "Chubut",
+      "hectareas": 142
+    },
+    {
+      "anio": "2023",
+      "provincia": "Chubut",
+      "hectareas": 1604
+    },
+    {
+      "anio": "2024",
+      "provincia": "Chubut",
+      "hectareas": 4947
+    },
+    {
+      "anio": "2007",
+      "provincia": "Córdoba",
+      "hectareas": 31255
+    },
+    {
+      "anio": "2014",
+      "provincia": "Córdoba",
+      "hectareas": 2038
+    },
+    {
+      "anio": "2015",
+      "provincia": "Córdoba",
+      "hectareas": 679
+    },
+    {
+      "anio": "2016",
+      "provincia": "Córdoba",
+      "hectareas": 350
+    },
+    {
+      "anio": "2017",
+      "provincia": "Córdoba",
+      "hectareas": 935
+    },
+    {
+      "anio": "2018",
+      "provincia": "Córdoba",
+      "hectareas": 226
+    },
+    {
+      "anio": "2019",
+      "provincia": "Córdoba",
+      "hectareas": 732
+    },
+    {
+      "anio": "2020",
+      "provincia": "Córdoba",
+      "hectareas": 64886
+    },
+    {
+      "anio": "2021",
+      "provincia": "Córdoba",
+      "hectareas": 5190
+    },
+    {
+      "anio": "2022",
+      "provincia": "Córdoba",
+      "hectareas": 20571
+    },
+    {
+      "anio": "2023",
+      "provincia": "Córdoba",
+      "hectareas": 3096
+    },
+    {
+      "anio": "2024",
+      "provincia": "Córdoba",
+      "hectareas": 3169
+    },
+    {
+      "anio": "2007",
+      "provincia": "Corrientes",
+      "hectareas": 1137
+    },
+    {
+      "anio": "2014",
+      "provincia": "Corrientes",
+      "hectareas": 990
+    },
+    {
+      "anio": "2015",
+      "provincia": "Corrientes",
+      "hectareas": 600
+    },
+    {
+      "anio": "2016",
+      "provincia": "Corrientes",
+      "hectareas": 0
+    },
+    {
+      "anio": "2017",
+      "provincia": "Corrientes",
+      "hectareas": 31
+    },
+    {
+      "anio": "2018",
+      "provincia": "Corrientes",
+      "hectareas": 187
+    },
+    {
+      "anio": "2019",
+      "provincia": "Corrientes",
+      "hectareas": 133
+    },
+    {
+      "anio": "2020",
+      "provincia": "Corrientes",
+      "hectareas": 1583
+    },
+    {
+      "anio": "2021",
+      "provincia": "Corrientes",
+      "hectareas": 1065
+    },
+    {
+      "anio": "2022",
+      "provincia": "Corrientes",
+      "hectareas": 416
+    },
+    {
+      "anio": "2023",
+      "provincia": "Corrientes",
+      "hectareas": 224
+    },
+    {
+      "anio": "2024",
+      "provincia": "Corrientes",
+      "hectareas": 538
+    },
+    {
+      "anio": "2007",
+      "provincia": "Entre Ríos",
+      "hectareas": 42856
+    },
+    {
+      "anio": "2014",
+      "provincia": "Entre Ríos",
+      "hectareas": 5853
+    },
+    {
+      "anio": "2015",
+      "provincia": "Entre Ríos",
+      "hectareas": 5866
+    },
+    {
+      "anio": "2016",
+      "provincia": "Entre Ríos",
+      "hectareas": 2370
+    },
+    {
+      "anio": "2017",
+      "provincia": "Entre Ríos",
+      "hectareas": 2818
+    },
+    {
+      "anio": "2018",
+      "provincia": "Entre Ríos",
+      "hectareas": 1850
+    },
+    {
+      "anio": "2019",
+      "provincia": "Entre Ríos",
+      "hectareas": 3625
+    },
+    {
+      "anio": "2020",
+      "provincia": "Entre Ríos",
+      "hectareas": 3514
+    },
+    {
+      "anio": "2021",
+      "provincia": "Entre Ríos",
+      "hectareas": 9024
+    },
+    {
+      "anio": "2022",
+      "provincia": "Entre Ríos",
+      "hectareas": 3185
+    },
+    {
+      "anio": "2023",
+      "provincia": "Entre Ríos",
+      "hectareas": 3568
+    },
+    {
+      "anio": "2024",
+      "provincia": "Entre Ríos",
+      "hectareas": 6146
+    },
+    {
+      "anio": "2007",
+      "provincia": "Formosa",
+      "hectareas": 44737
+    },
+    {
+      "anio": "2014",
+      "provincia": "Formosa",
+      "hectareas": 25476
+    },
+    {
+      "anio": "2015",
+      "provincia": "Formosa",
+      "hectareas": 19324
+    },
+    {
+      "anio": "2016",
+      "provincia": "Formosa",
+      "hectareas": 21531
+    },
+    {
+      "anio": "2017",
+      "provincia": "Formosa",
+      "hectareas": 23086
+    },
+    {
+      "anio": "2018",
+      "provincia": "Formosa",
+      "hectareas": 23705
+    },
+    {
+      "anio": "2019",
+      "provincia": "Formosa",
+      "hectareas": 24442
+    },
+    {
+      "anio": "2020",
+      "provincia": "Formosa",
+      "hectareas": 48549
+    },
+    {
+      "anio": "2021",
+      "provincia": "Formosa",
+      "hectareas": 33345
+    },
+    {
+      "anio": "2022",
+      "provincia": "Formosa",
+      "hectareas": 28690
+    },
+    {
+      "anio": "2023",
+      "provincia": "Formosa",
+      "hectareas": 24445
+    },
+    {
+      "anio": "2024",
+      "provincia": "Formosa",
+      "hectareas": 16635
+    },
+    {
+      "anio": "2007",
+      "provincia": "Jujuy",
+      "hectareas": 1826
+    },
+    {
+      "anio": "2014",
+      "provincia": "Jujuy",
+      "hectareas": 1492
+    },
+    {
+      "anio": "2015",
+      "provincia": "Jujuy",
+      "hectareas": 3143
+    },
+    {
+      "anio": "2016",
+      "provincia": "Jujuy",
+      "hectareas": 623
+    },
+    {
+      "anio": "2017",
+      "provincia": "Jujuy",
+      "hectareas": 1341
+    },
+    {
+      "anio": "2018",
+      "provincia": "Jujuy",
+      "hectareas": 907
+    },
+    {
+      "anio": "2019",
+      "provincia": "Jujuy",
+      "hectareas": 1907
+    },
+    {
+      "anio": "2020",
+      "provincia": "Jujuy",
+      "hectareas": 25525
+    },
+    {
+      "anio": "2021",
+      "provincia": "Jujuy",
+      "hectareas": 3698
+    },
+    {
+      "anio": "2022",
+      "provincia": "Jujuy",
+      "hectareas": 1696
+    },
+    {
+      "anio": "2023",
+      "provincia": "Jujuy",
+      "hectareas": 1525
+    },
+    {
+      "anio": "2024",
+      "provincia": "Jujuy",
+      "hectareas": 3219
+    },
+    {
+      "anio": "2007",
+      "provincia": "La Pampa",
+      "hectareas": 2643
+    },
+    {
+      "anio": "2014",
+      "provincia": "La Pampa",
+      "hectareas": 8040
+    },
+    {
+      "anio": "2015",
+      "provincia": "La Pampa",
+      "hectareas": 5357
+    },
+    {
+      "anio": "2016",
+      "provincia": "La Pampa",
+      "hectareas": 3890
+    },
+    {
+      "anio": "2017",
+      "provincia": "La Pampa",
+      "hectareas": 10925
+    },
+    {
+      "anio": "2018",
+      "provincia": "La Pampa",
+      "hectareas": 33481
+    },
+    {
+      "anio": "2019",
+      "provincia": "La Pampa",
+      "hectareas": 12195
+    },
+    {
+      "anio": "2020",
+      "provincia": "La Pampa",
+      "hectareas": 5084
+    },
+    {
+      "anio": "2021",
+      "provincia": "La Pampa",
+      "hectareas": 4423
+    },
+    {
+      "anio": "2022",
+      "provincia": "La Pampa",
+      "hectareas": 12047
+    },
+    {
+      "anio": "2023",
+      "provincia": "La Pampa",
+      "hectareas": 1354
+    },
+    {
+      "anio": "2024",
+      "provincia": "La Pampa",
+      "hectareas": 2320
+    },
+    {
+      "anio": "2007",
+      "provincia": "La Rioja",
+      "hectareas": 6289
+    },
+    {
+      "anio": "2014",
+      "provincia": "La Rioja",
+      "hectareas": 7298
+    },
+    {
+      "anio": "2015",
+      "provincia": "La Rioja",
+      "hectareas": 10893
+    },
+    {
+      "anio": "2016",
+      "provincia": "La Rioja",
+      "hectareas": 14242
+    },
+    {
+      "anio": "2017",
+      "provincia": "La Rioja",
+      "hectareas": 3933
+    },
+    {
+      "anio": "2018",
+      "provincia": "La Rioja",
+      "hectareas": 1689
+    },
+    {
+      "anio": "2019",
+      "provincia": "La Rioja",
+      "hectareas": 2849
+    },
+    {
+      "anio": "2020",
+      "provincia": "La Rioja",
+      "hectareas": 3252
+    },
+    {
+      "anio": "2021",
+      "provincia": "La Rioja",
+      "hectareas": 6989
+    },
+    {
+      "anio": "2022",
+      "provincia": "La Rioja",
+      "hectareas": 13390
+    },
+    {
+      "anio": "2023",
+      "provincia": "La Rioja",
+      "hectareas": 5206
+    },
+    {
+      "anio": "2024",
+      "provincia": "La Rioja",
+      "hectareas": 5976
+    },
+    {
+      "anio": "2018",
+      "provincia": "Mendoza",
+      "hectareas": 2091
+    },
+    {
+      "anio": "2019",
+      "provincia": "Mendoza",
+      "hectareas": 626
+    },
+    {
+      "anio": "2020",
+      "provincia": "Mendoza",
+      "hectareas": 6
+    },
+    {
+      "anio": "2021",
+      "provincia": "Mendoza",
+      "hectareas": 18
+    },
+    {
+      "anio": "2022",
+      "provincia": "Mendoza",
+      "hectareas": 29
+    },
+    {
+      "anio": "2023",
+      "provincia": "Mendoza",
+      "hectareas": 146
+    },
+    {
+      "anio": "2024",
+      "provincia": "Mendoza",
+      "hectareas": 145
+    },
+    {
+      "anio": "2007",
+      "provincia": "Misiones",
+      "hectareas": 16989
+    },
+    {
+      "anio": "2014",
+      "provincia": "Misiones",
+      "hectareas": 1011
+    },
+    {
+      "anio": "2015",
+      "provincia": "Misiones",
+      "hectareas": 969
+    },
+    {
+      "anio": "2016",
+      "provincia": "Misiones",
+      "hectareas": 1001
+    },
+    {
+      "anio": "2017",
+      "provincia": "Misiones",
+      "hectareas": 3418
+    },
+    {
+      "anio": "2018",
+      "provincia": "Misiones",
+      "hectareas": 1589
+    },
+    {
+      "anio": "2019",
+      "provincia": "Misiones",
+      "hectareas": 2871
+    },
+    {
+      "anio": "2020",
+      "provincia": "Misiones",
+      "hectareas": 6123
+    },
+    {
+      "anio": "2021",
+      "provincia": "Misiones",
+      "hectareas": 3324
+    },
+    {
+      "anio": "2022",
+      "provincia": "Misiones",
+      "hectareas": 2020
+    },
+    {
+      "anio": "2023",
+      "provincia": "Misiones",
+      "hectareas": 1828
+    },
+    {
+      "anio": "2024",
+      "provincia": "Misiones",
+      "hectareas": 1779
+    },
+    {
+      "anio": "2018",
+      "provincia": "Neuquén",
+      "hectareas": 280
+    },
+    {
+      "anio": "2019",
+      "provincia": "Neuquén",
+      "hectareas": 186
+    },
+    {
+      "anio": "2020",
+      "provincia": "Neuquén",
+      "hectareas": 793
+    },
+    {
+      "anio": "2021",
+      "provincia": "Neuquén",
+      "hectareas": 2886
+    },
+    {
+      "anio": "2022",
+      "provincia": "Neuquén",
+      "hectareas": 177
+    },
+    {
+      "anio": "2023",
+      "provincia": "Neuquén",
+      "hectareas": 199
+    },
+    {
+      "anio": "2024",
+      "provincia": "Neuquén",
+      "hectareas": 32
+    },
+    {
+      "anio": "2018",
+      "provincia": "Río Negro",
+      "hectareas": 126
+    },
+    {
+      "anio": "2019",
+      "provincia": "Río Negro",
+      "hectareas": 616
+    },
+    {
+      "anio": "2020",
+      "provincia": "Río Negro",
+      "hectareas": 573
+    },
+    {
+      "anio": "2021",
+      "provincia": "Río Negro",
+      "hectareas": 9705
+    },
+    {
+      "anio": "2022",
+      "provincia": "Río Negro",
+      "hectareas": 3342
+    },
+    {
+      "anio": "2023",
+      "provincia": "Río Negro",
+      "hectareas": 1714
+    },
+    {
+      "anio": "2024",
+      "provincia": "Río Negro",
+      "hectareas": 664
+    },
+    {
+      "anio": "2007",
+      "provincia": "Salta",
+      "hectareas": 204697
+    },
+    {
+      "anio": "2014",
+      "provincia": "Salta",
+      "hectareas": 57396
+    },
+    {
+      "anio": "2015",
+      "provincia": "Salta",
+      "hectareas": 39635
+    },
+    {
+      "anio": "2016",
+      "provincia": "Salta",
+      "hectareas": 24916
+    },
+    {
+      "anio": "2017",
+      "provincia": "Salta",
+      "hectareas": 20465
+    },
+    {
+      "anio": "2018",
+      "provincia": "Salta",
+      "hectareas": 19490
+    },
+    {
+      "anio": "2019",
+      "provincia": "Salta",
+      "hectareas": 16834
+    },
+    {
+      "anio": "2020",
+      "provincia": "Salta",
+      "hectareas": 55868
+    },
+    {
+      "anio": "2021",
+      "provincia": "Salta",
+      "hectareas": 13956
+    },
+    {
+      "anio": "2022",
+      "provincia": "Salta",
+      "hectareas": 15919
+    },
+    {
+      "anio": "2023",
+      "provincia": "Salta",
+      "hectareas": 9473
+    },
+    {
+      "anio": "2024",
+      "provincia": "Salta",
+      "hectareas": 13964
+    },
+    {
+      "anio": "2007",
+      "provincia": "San Juan",
+      "hectareas": 0
+    },
+    {
+      "anio": "2014",
+      "provincia": "San Juan",
+      "hectareas": 0
+    },
+    {
+      "anio": "2015",
+      "provincia": "San Juan",
+      "hectareas": 0
+    },
+    {
+      "anio": "2016",
+      "provincia": "San Juan",
+      "hectareas": 0
+    },
+    {
+      "anio": "2017",
+      "provincia": "San Juan",
+      "hectareas": 0
+    },
+    {
+      "anio": "2018",
+      "provincia": "San Juan",
+      "hectareas": 68
+    },
+    {
+      "anio": "2019",
+      "provincia": "San Juan",
+      "hectareas": 41
+    },
+    {
+      "anio": "2020",
+      "provincia": "San Juan",
+      "hectareas": 59
+    },
+    {
+      "anio": "2021",
+      "provincia": "San Juan",
+      "hectareas": 72
+    },
+    {
+      "anio": "2022",
+      "provincia": "San Juan",
+      "hectareas": 393
+    },
+    {
+      "anio": "2023",
+      "provincia": "San Juan",
+      "hectareas": 61
+    },
+    {
+      "anio": "2024",
+      "provincia": "San Juan",
+      "hectareas": 505
+    },
+    {
+      "anio": "2007",
+      "provincia": "San Luis",
+      "hectareas": 30751
+    },
+    {
+      "anio": "2014",
+      "provincia": "San Luis",
+      "hectareas": 9462
+    },
+    {
+      "anio": "2015",
+      "provincia": "San Luis",
+      "hectareas": 10502
+    },
+    {
+      "anio": "2016",
+      "provincia": "San Luis",
+      "hectareas": 12358
+    },
+    {
+      "anio": "2017",
+      "provincia": "San Luis",
+      "hectareas": 19911
+    },
+    {
+      "anio": "2018",
+      "provincia": "San Luis",
+      "hectareas": 28137
+    },
+    {
+      "anio": "2019",
+      "provincia": "San Luis",
+      "hectareas": 20177
+    },
+    {
+      "anio": "2020",
+      "provincia": "San Luis",
+      "hectareas": 22532
+    },
+    {
+      "anio": "2021",
+      "provincia": "San Luis",
+      "hectareas": 9933
+    },
+    {
+      "anio": "2022",
+      "provincia": "San Luis",
+      "hectareas": 24930
+    },
+    {
+      "anio": "2023",
+      "provincia": "San Luis",
+      "hectareas": 5618
+    },
+    {
+      "anio": "2024",
+      "provincia": "San Luis",
+      "hectareas": 11762
+    },
+    {
+      "anio": "2018",
+      "provincia": "Santa Cruz",
+      "hectareas": 44
+    },
+    {
+      "anio": "2019",
+      "provincia": "Santa Cruz",
+      "hectareas": 41
+    },
+    {
+      "anio": "2020",
+      "provincia": "Santa Cruz",
+      "hectareas": 67
+    },
+    {
+      "anio": "2021",
+      "provincia": "Santa Cruz",
+      "hectareas": 24
+    },
+    {
+      "anio": "2022",
+      "provincia": "Santa Cruz",
+      "hectareas": 9
+    },
+    {
+      "anio": "2023",
+      "provincia": "Santa Cruz",
+      "hectareas": 18
+    },
+    {
+      "anio": "2024",
+      "provincia": "Santa Cruz",
+      "hectareas": 11
+    },
+    {
+      "anio": "2007",
+      "provincia": "Santa Fe",
+      "hectareas": 9580
+    },
+    {
+      "anio": "2014",
+      "provincia": "Santa Fe",
+      "hectareas": 1958
+    },
+    {
+      "anio": "2015",
+      "provincia": "Santa Fe",
+      "hectareas": 1700
+    },
+    {
+      "anio": "2016",
+      "provincia": "Santa Fe",
+      "hectareas": 539
+    },
+    {
+      "anio": "2017",
+      "provincia": "Santa Fe",
+      "hectareas": 1139
+    },
+    {
+      "anio": "2018",
+      "provincia": "Santa Fe",
+      "hectareas": 58
+    },
+    {
+      "anio": "2019",
+      "provincia": "Santa Fe",
+      "hectareas": 407
+    },
+    {
+      "anio": "2020",
+      "provincia": "Santa Fe",
+      "hectareas": 1864
+    },
+    {
+      "anio": "2021",
+      "provincia": "Santa Fe",
+      "hectareas": 3764
+    },
+    {
+      "anio": "2022",
+      "provincia": "Santa Fe",
+      "hectareas": 4077
+    },
+    {
+      "anio": "2023",
+      "provincia": "Santa Fe",
+      "hectareas": 1814
+    },
+    {
+      "anio": "2024",
+      "provincia": "Santa Fe",
+      "hectareas": 4177
+    },
+    {
+      "anio": "2007",
+      "provincia": "Santiago del Estero",
+      "hectareas": 247479
+    },
+    {
+      "anio": "2014",
+      "provincia": "Santiago del Estero",
+      "hectareas": 48623
+    },
+    {
+      "anio": "2015",
+      "provincia": "Santiago del Estero",
+      "hectareas": 34974
+    },
+    {
+      "anio": "2016",
+      "provincia": "Santiago del Estero",
+      "hectareas": 33004
+    },
+    {
+      "anio": "2017",
+      "provincia": "Santiago del Estero",
+      "hectareas": 36988
+    },
+    {
+      "anio": "2018",
+      "provincia": "Santiago del Estero",
+      "hectareas": 32022
+    },
+    {
+      "anio": "2019",
+      "provincia": "Santiago del Estero",
+      "hectareas": 28075
+    },
+    {
+      "anio": "2020",
+      "provincia": "Santiago del Estero",
+      "hectareas": 44540
+    },
+    {
+      "anio": "2021",
+      "provincia": "Santiago del Estero",
+      "hectareas": 59942
+    },
+    {
+      "anio": "2022",
+      "provincia": "Santiago del Estero",
+      "hectareas": 40044
+    },
+    {
+      "anio": "2023",
+      "provincia": "Santiago del Estero",
+      "hectareas": 42889
+    },
+    {
+      "anio": "2024",
+      "provincia": "Santiago del Estero",
+      "hectareas": 44423
+    },
+    {
+      "anio": "2018",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 57
+    },
+    {
+      "anio": "2019",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 313
+    },
+    {
+      "anio": "2020",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 131
+    },
+    {
+      "anio": "2021",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 163
+    },
+    {
+      "anio": "2022",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 358
+    },
+    {
+      "anio": "2023",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 5297
+    },
+    {
+      "anio": "2024",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 753
+    },
+    {
+      "anio": "2007",
+      "provincia": "Tucumán",
+      "hectareas": 6871
+    },
+    {
+      "anio": "2014",
+      "provincia": "Tucumán",
+      "hectareas": 1330
+    },
+    {
+      "anio": "2015",
+      "provincia": "Tucumán",
+      "hectareas": 844
+    },
+    {
+      "anio": "2016",
+      "provincia": "Tucumán",
+      "hectareas": 171
+    },
+    {
+      "anio": "2017",
+      "provincia": "Tucumán",
+      "hectareas": 1221
+    },
+    {
+      "anio": "2018",
+      "provincia": "Tucumán",
+      "hectareas": 13
+    },
+    {
+      "anio": "2019",
+      "provincia": "Tucumán",
+      "hectareas": 1447
+    },
+    {
+      "anio": "2020",
+      "provincia": "Tucumán",
+      "hectareas": 3126
+    },
+    {
+      "anio": "2021",
+      "provincia": "Tucumán",
+      "hectareas": 1215
+    },
+    {
+      "anio": "2022",
+      "provincia": "Tucumán",
+      "hectareas": 1853
+    },
+    {
+      "anio": "2023",
+      "provincia": "Tucumán",
+      "hectareas": 2533
+    },
+    {
+      "anio": "2024",
+      "provincia": "Tucumán",
+      "hectareas": 2608
+    },
+    {
+      "anio": "2007",
+      "provincia": "Neuquén",
+      "hectareas": 172.25,
+      "periodo_fuente": "2005-2009",
+      "estimado": true
+    },
+    {
+      "anio": "2007",
+      "provincia": "Río Negro",
+      "hectareas": 114.5,
+      "periodo_fuente": "2005-2009",
+      "estimado": true
+    },
+    {
+      "anio": "2007",
+      "provincia": "Chubut",
+      "hectareas": 1373.0,
+      "periodo_fuente": "2005-2009",
+      "estimado": true
+    },
+    {
+      "anio": "2007",
+      "provincia": "Santa Cruz",
+      "hectareas": 79.0,
+      "periodo_fuente": "2005-2009",
+      "estimado": true
+    },
+    {
+      "anio": "2007",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 307.75,
+      "periodo_fuente": "2005-2009",
+      "estimado": true
+    },
+    {
+      "anio": "2014",
+      "provincia": "Neuquén",
+      "hectareas": 527.0,
+      "periodo_fuente": "2013-2017",
+      "estimado": true
+    },
+    {
+      "anio": "2014",
+      "provincia": "Río Negro",
+      "hectareas": 17.5,
+      "periodo_fuente": "2013-2017",
+      "estimado": true
+    },
+    {
+      "anio": "2014",
+      "provincia": "Chubut",
+      "hectareas": 10524.5,
+      "periodo_fuente": "2013-2017",
+      "estimado": true
+    },
+    {
+      "anio": "2014",
+      "provincia": "Santa Cruz",
+      "hectareas": 25.5,
+      "periodo_fuente": "2013-2017",
+      "estimado": true
+    },
+    {
+      "anio": "2014",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 86.5,
+      "periodo_fuente": "2013-2017",
+      "estimado": true
+    },
+    {
+      "anio": "2015",
+      "provincia": "Neuquén",
+      "hectareas": 527.0,
+      "periodo_fuente": "2013-2017",
+      "estimado": true
+    },
+    {
+      "anio": "2015",
+      "provincia": "Río Negro",
+      "hectareas": 17.5,
+      "periodo_fuente": "2013-2017",
+      "estimado": true
+    },
+    {
+      "anio": "2015",
+      "provincia": "Chubut",
+      "hectareas": 10524.5,
+      "periodo_fuente": "2013-2017",
+      "estimado": true
+    },
+    {
+      "anio": "2015",
+      "provincia": "Santa Cruz",
+      "hectareas": 25.5,
+      "periodo_fuente": "2013-2017",
+      "estimado": true
+    },
+    {
+      "anio": "2015",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 86.5,
+      "periodo_fuente": "2013-2017",
+      "estimado": true
+    },
+    {
+      "anio": "2016",
+      "provincia": "Neuquén",
+      "hectareas": 527.0,
+      "periodo_fuente": "2013-2017",
+      "estimado": true
+    },
+    {
+      "anio": "2016",
+      "provincia": "Río Negro",
+      "hectareas": 17.5,
+      "periodo_fuente": "2013-2017",
+      "estimado": true
+    },
+    {
+      "anio": "2016",
+      "provincia": "Chubut",
+      "hectareas": 10524.5,
+      "periodo_fuente": "2013-2017",
+      "estimado": true
+    },
+    {
+      "anio": "2016",
+      "provincia": "Santa Cruz",
+      "hectareas": 25.5,
+      "periodo_fuente": "2013-2017",
+      "estimado": true
+    },
+    {
+      "anio": "2016",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 86.5,
+      "periodo_fuente": "2013-2017",
+      "estimado": true
+    },
+    {
+      "anio": "2017",
+      "provincia": "Neuquén",
+      "hectareas": 527.0,
+      "periodo_fuente": "2013-2017",
+      "estimado": true
+    },
+    {
+      "anio": "2017",
+      "provincia": "Río Negro",
+      "hectareas": 17.5,
+      "periodo_fuente": "2013-2017",
+      "estimado": true
+    },
+    {
+      "anio": "2017",
+      "provincia": "Chubut",
+      "hectareas": 10524.5,
+      "periodo_fuente": "2013-2017",
+      "estimado": true
+    },
+    {
+      "anio": "2017",
+      "provincia": "Santa Cruz",
+      "hectareas": 25.5,
+      "periodo_fuente": "2013-2017",
+      "estimado": true
+    },
+    {
+      "anio": "2017",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 86.5,
+      "periodo_fuente": "2013-2017",
+      "estimado": true
+    }
+  ],
+  "periodos_historicos": [
+    {
+      "periodo": "2007-2011",
+      "total_estimado": 1160984,
+      "por_provincia": [
+        {
+          "provincia": "Catamarca",
+          "hectareas": 12163
+        },
+        {
+          "provincia": "Chaco",
+          "hectareas": 110889
+        },
+        {
+          "provincia": "Córdoba",
+          "hectareas": 39936
+        },
+        {
+          "provincia": "Corrientes",
+          "hectareas": 4111
+        },
+        {
+          "provincia": "Formosa",
+          "hectareas": 129603
+        },
+        {
+          "provincia": "Jujuy",
+          "hectareas": 14843
+        },
+        {
+          "provincia": "La Pampa",
+          "hectareas": 3164
+        },
+        {
+          "provincia": "La Rioja",
+          "hectareas": 25683
+        },
+        {
+          "provincia": "Misiones",
+          "hectareas": 21406
+        },
+        {
+          "provincia": "Salta",
+          "hectareas": 236246
+        },
+        {
+          "provincia": "San Juan",
+          "hectareas": 79
+        },
+        {
+          "provincia": "San Luis",
+          "hectareas": 79151
+        },
+        {
+          "provincia": "Santa Fe",
+          "hectareas": 11692
+        },
+        {
+          "provincia": "Santiago del Estero",
+          "hectareas": 453551
+        },
+        {
+          "provincia": "Tucumán",
+          "hectareas": 18467
+        }
+      ],
+      "provincias_sin_dato": [
+        "Buenos Aires",
+        "Chubut",
+        "Entre Ríos",
+        "Mendoza",
+        "Neuquén",
+        "Río Negro",
+        "Santa Cruz",
+        "Tierra del Fuego, Antártida e Islas del Atlántico Sur"
+      ]
+    },
+    {
+      "periodo": "2011-2013",
+      "total_estimado": 677472,
+      "por_provincia": [
+        {
+          "provincia": "Catamarca",
+          "hectareas": 6873
+        },
+        {
+          "provincia": "Chaco",
+          "hectareas": 107145
+        },
+        {
+          "provincia": "Córdoba",
+          "hectareas": 5048
+        },
+        {
+          "provincia": "Corrientes",
+          "hectareas": 1480
+        },
+        {
+          "provincia": "Formosa",
+          "hectareas": 92153
+        },
+        {
+          "provincia": "Jujuy",
+          "hectareas": 9082
+        },
+        {
+          "provincia": "La Pampa",
+          "hectareas": 1504
+        },
+        {
+          "provincia": "La Rioja",
+          "hectareas": 17571
+        },
+        {
+          "provincia": "Misiones",
+          "hectareas": 5614
+        },
+        {
+          "provincia": "Salta",
+          "hectareas": 213327
+        },
+        {
+          "provincia": "San Juan",
+          "hectareas": 765
+        },
+        {
+          "provincia": "San Luis",
+          "hectareas": 25268
+        },
+        {
+          "provincia": "Santa Fe",
+          "hectareas": 5397
+        },
+        {
+          "provincia": "Santiago del Estero",
+          "hectareas": 172058
+        },
+        {
+          "provincia": "Tucumán",
+          "hectareas": 14187
+        }
+      ],
+      "provincias_sin_dato": [
+        "Buenos Aires",
+        "Chubut",
+        "Entre Ríos",
+        "Mendoza",
+        "Neuquén",
+        "Río Negro",
+        "Santa Cruz",
+        "Tierra del Fuego, Antártida e Islas del Atlántico Sur"
+      ]
+    }
+  ],
+  "estimaciones_patagonia_multianio": [
+    {
+      "anio": "2008",
+      "provincia": "Neuquén",
+      "hectareas": 172.25,
+      "periodo_fuente": "2005-2009"
+    },
+    {
+      "anio": "2008",
+      "provincia": "Río Negro",
+      "hectareas": 114.5,
+      "periodo_fuente": "2005-2009"
+    },
+    {
+      "anio": "2008",
+      "provincia": "Chubut",
+      "hectareas": 1373.0,
+      "periodo_fuente": "2005-2009"
+    },
+    {
+      "anio": "2008",
+      "provincia": "Santa Cruz",
+      "hectareas": 79.0,
+      "periodo_fuente": "2005-2009"
+    },
+    {
+      "anio": "2008",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 307.75,
+      "periodo_fuente": "2005-2009"
+    },
+    {
+      "anio": "2009",
+      "provincia": "Neuquén",
+      "hectareas": 172.25,
+      "periodo_fuente": "2005-2009"
+    },
+    {
+      "anio": "2009",
+      "provincia": "Río Negro",
+      "hectareas": 114.5,
+      "periodo_fuente": "2005-2009"
+    },
+    {
+      "anio": "2009",
+      "provincia": "Chubut",
+      "hectareas": 1373.0,
+      "periodo_fuente": "2005-2009"
+    },
+    {
+      "anio": "2009",
+      "provincia": "Santa Cruz",
+      "hectareas": 79.0,
+      "periodo_fuente": "2005-2009"
+    },
+    {
+      "anio": "2009",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 307.75,
+      "periodo_fuente": "2005-2009"
+    },
+    {
+      "anio": "2010",
+      "provincia": "Neuquén",
+      "hectareas": 1481.0,
+      "periodo_fuente": "2009-2013"
+    },
+    {
+      "anio": "2010",
+      "provincia": "Río Negro",
+      "hectareas": 270.5,
+      "periodo_fuente": "2009-2013"
+    },
+    {
+      "anio": "2010",
+      "provincia": "Chubut",
+      "hectareas": 768.5,
+      "periodo_fuente": "2009-2013"
+    },
+    {
+      "anio": "2010",
+      "provincia": "Santa Cruz",
+      "hectareas": 16.75,
+      "periodo_fuente": "2009-2013"
+    },
+    {
+      "anio": "2010",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 1607.0,
+      "periodo_fuente": "2009-2013"
+    },
+    {
+      "anio": "2011",
+      "provincia": "Neuquén",
+      "hectareas": 1481.0,
+      "periodo_fuente": "2009-2013"
+    },
+    {
+      "anio": "2011",
+      "provincia": "Río Negro",
+      "hectareas": 270.5,
+      "periodo_fuente": "2009-2013"
+    },
+    {
+      "anio": "2011",
+      "provincia": "Chubut",
+      "hectareas": 768.5,
+      "periodo_fuente": "2009-2013"
+    },
+    {
+      "anio": "2011",
+      "provincia": "Santa Cruz",
+      "hectareas": 16.75,
+      "periodo_fuente": "2009-2013"
+    },
+    {
+      "anio": "2011",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 1607.0,
+      "periodo_fuente": "2009-2013"
+    },
+    {
+      "anio": "2012",
+      "provincia": "Neuquén",
+      "hectareas": 1481.0,
+      "periodo_fuente": "2009-2013"
+    },
+    {
+      "anio": "2012",
+      "provincia": "Río Negro",
+      "hectareas": 270.5,
+      "periodo_fuente": "2009-2013"
+    },
+    {
+      "anio": "2012",
+      "provincia": "Chubut",
+      "hectareas": 768.5,
+      "periodo_fuente": "2009-2013"
+    },
+    {
+      "anio": "2012",
+      "provincia": "Santa Cruz",
+      "hectareas": 16.75,
+      "periodo_fuente": "2009-2013"
+    },
+    {
+      "anio": "2012",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 1607.0,
+      "periodo_fuente": "2009-2013"
+    },
+    {
+      "anio": "2013",
+      "provincia": "Neuquén",
+      "hectareas": 1481.0,
+      "periodo_fuente": "2009-2013"
+    },
+    {
+      "anio": "2013",
+      "provincia": "Río Negro",
+      "hectareas": 270.5,
+      "periodo_fuente": "2009-2013"
+    },
+    {
+      "anio": "2013",
+      "provincia": "Chubut",
+      "hectareas": 768.5,
+      "periodo_fuente": "2009-2013"
+    },
+    {
+      "anio": "2013",
+      "provincia": "Santa Cruz",
+      "hectareas": 16.75,
+      "periodo_fuente": "2009-2013"
+    },
+    {
+      "anio": "2013",
+      "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "hectareas": 1607.0,
+      "periodo_fuente": "2009-2013"
+    }
+  ]
+}

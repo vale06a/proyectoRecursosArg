@@ -1,0 +1,6 @@
+Poner aca los archivos de datos con estos nombres exactos:
+
+- 2008.geojson, 2009.geojson, ..., 2024.geojson  (uno por anio, esquema: departamento | provincia | anio | hectareas | fuente | geometry)
+- totales.json (totales nacionales / por provincia por anio, para el endpoint /api/totales)
+
+El backend los sirve automaticamente desde /api/deforestacion/:anio y /api/anios sin que haya que tocar codigo.

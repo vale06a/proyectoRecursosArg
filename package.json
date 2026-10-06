@@ -1,0 +1,13 @@
+{
+  "name": "mapa-recursos-ar",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Mapa de Recursos Naturales de Argentina (Deforestacion + Hidrocarburos). Backend Express sirve la API y el build del frontend desde un solo servicio/URL.",
+  "scripts": {
+    "build": "npm install --prefix frontend && npm run build --prefix frontend && npm install --prefix backend",
+    "start": "node backend/src/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-terra-bg: #0b1614;
+  --color-terra-panel: #0f1f1c;
+  --color-terra-card: #13251f;
+  --color-terra-border: #1e3d38;
+  --color-terra-accent: #10f2a5;
+  --color-terra-text: #eaf5f2;
+  --color-terra-muted: #a3c2be;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-terra-bg);
+}
+
+/* Los <select> del TopBar (Provincia, Desde/Hasta, Año A/B) usan
+   bg-transparent + texto claro para que el control cerrado se vea bien
+   contra el fondo oscuro. Pero la lista desplegable de <option> la dibuja
+   el sistema operativo/navegador, no Tailwind: sin esto, hereda el texto
+   claro pero con fondo blanco por defecto -> se ve todo blanco sobre
+   blanco hasta pasar el mouse (que fuerza el color de resaltado del SO).
+   Fijamos fondo y color explicitos en las opciones, y color-scheme para
+   que el propio control (flechita, resaltado nativo) tambien sea oscuro. */
+select {
+  color-scheme: dark;
+}
+
+select option {
+  background-color: var(--color-terra-card);
+  color: var(--color-terra-text);
+}
+
+/* Fondo del mapa Leaflet: sin TileLayer, el area sin datos mostraba el gris
+   claro/blanco por defecto de Leaflet (.leaflet-container { background: #ddd }).
+   Lo reemplazamos por una cuadricula gris para que se lea como "sin mapa base"
+   en vez de un blanco vacio. !important porque leaflet.css se importa despues
+   de este archivo en el bundle y si no, gana su regla. */
+.leaflet-container {
+  background-color: #3f3f46 !important;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px) !important;
+  background-size: 32px 32px !important;
+  background-position: -1px -1px !important;
+}
