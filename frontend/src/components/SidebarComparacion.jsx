@@ -116,22 +116,6 @@ export default function SidebarComparacion({
         )}
       </div>
 
-      {/* Nota puntual: mismo aviso que Sidebar.jsx, aca aplica si 2008 es Año
-          A o Año B (no hay "acumulado" en este modo, cada año es puntual). */}
-      {involucra2008 && (
-        <div className="rounded-lg border border-amber-500/40 bg-terra-card px-3.5 py-3 mt-3">
-          <p className="text-[12px] font-medium text-terra-text">Pico en 2008</p>
-          <p className="text-[11px] text-terra-muted mt-1.5 leading-snug">
-            El pico de deforestación de 2008 se concentra en Salta y coincide con la sanción de la Ley de Bosques
-            (Ley 26.331, septiembre de 2007), que restringió nuevos desmontes una vez que cada provincia definiera
-            su ordenamiento territorial. Hubo una corrida de permisos de desmonte aprobados justo antes de que la
-            ley entrara en vigencia (las audiencias públicas de desmonte en Salta pasaron de 77.612 ha en 2006 a
-            435.399 ha en 2007), y buena parte de esos desmontes ya autorizados se ejecutó recién en 2008. No es un
-            error de los datos satelitales, sino el reflejo de ese evento puntual.
-          </p>
-        </div>
-      )}
-
       {/* Temperatura (grilla propia de Valentina, promedio/min/max por provincia
           y anio) de cada anio puntual, mas la variacion entre ambos = temperatura
           en anioB menos temperatura en anioA -> mismo criterio que la diferencia
@@ -186,6 +170,23 @@ export default function SidebarComparacion({
           </p>
         )}
       </div>
+
+      {/* Nota puntual: mismo aviso que Sidebar.jsx, aca aplica si 2008 es Año
+          A o Año B (no hay "acumulado" en este modo, cada año es puntual).
+          Reubicada debajo de Temperatura a pedido de Valentina (8/10/2026). */}
+      {involucra2008 && (
+        <div className="rounded-lg border border-amber-500/40 bg-terra-card px-3.5 py-3 mt-3">
+          <p className="text-[12px] font-medium text-terra-text">Pico en 2008</p>
+          <p className="text-[11px] text-terra-muted mt-1.5 leading-snug">
+            El pico de deforestación de 2008 se concentra en Salta y coincide con la sanción de la Ley de Bosques
+            (Ley 26.331, septiembre de 2007), que restringió nuevos desmontes una vez que cada provincia definiera
+            su ordenamiento territorial. Hubo una corrida de permisos de desmonte aprobados justo antes de que la
+            ley entrara en vigencia (las audiencias públicas de desmonte en Salta pasaron de 77.612 ha en 2006 a
+            435.399 ha en 2007), y buena parte de esos desmontes ya autorizados se ejecutó recién en 2008. No es un
+            error de los datos satelitales, sino el reflejo de ese evento puntual.
+          </p>
+        </div>
+      )}
 
       <hr className="border-terra-border my-5" />
 
