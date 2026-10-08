@@ -3,13 +3,6 @@
   "nota": "El fetch automatico de metadata (build:noticias-hidrocarburos) no tiene salida a internet desde esta maquina -> estos 6 registros se completaron a mano (una de las 6, elpais.com, bloqueo el fetch directo y quedo solo con el hostname como titulo). Si se agregan mas noticias al CSV y hay salida a internet disponible, correr de nuevo el script para traer el resto con metadata real.",
   "noticias": [
     {
-      "url": "https://elpais.com/america-futura/2026-06-04/montanas-de-residuos-del-fracking-se-acumulan-y-contaminan-el-ambiente-en-argentina.html",
-      "titulo": "elpais.com",
-      "descripcion": null,
-      "imagen": null,
-      "sitio": "elpais.com"
-    },
-    {
       "url": "https://dialogue.earth/es/energia/fracking-sismos-impunidad-receta-zona-sacrificio-vaca-muerta/",
       "titulo": "Fracking, sismos e impunidad: la receta de una zona de sacrificio en Vaca Muerta",
       "descripcion": "El geógrafo Javier Grosso sostiene que las empresas que hacen fracking en Vaca Muerta deben responder por los sismos que provocan. Propone semáforos sísmicos y zonas de exclusión del fracking como medidas de control.",
@@ -22,6 +15,13 @@
       "descripcion": "Artículo de AIDA sobre cómo organizaciones y comunidades, entre ellas pueblos mapuches, buscan frenar los daños del fracking en Argentina, con el caso de FARN, que impugnó permisos para cuatro pozos en Mendoza.",
       "imagen": null,
       "sitio": "AIDA Américas"
+    },
+    {
+      "url": "https://elpais.com/america-futura/2026-06-04/montanas-de-residuos-del-fracking-se-acumulan-y-contaminan-el-ambiente-en-argentina.html",
+      "titulo": "elpais.com",
+      "descripcion": null,
+      "imagen": null,
+      "sitio": "elpais.com"
     },
     {
       "url": "https://eleconomista.com.ar/energia/el-fracking-volvio-acelerar-vaca-muerta-firmo-enero-historico-anticipa-2026-record-n92388",

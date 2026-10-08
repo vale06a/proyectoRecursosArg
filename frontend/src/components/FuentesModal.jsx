@@ -102,7 +102,7 @@ export default function FuentesModal({ abierto, onCerrar }) {
           <p className="text-[11px] text-terra-muted mt-1.5 leading-snug">
             Los datos de deforestación se basan en el dataset Global Forest Change (Hansen/UMD/Google/USGS/NASA),
             distribuido bajo licencia Creative Commons Attribution 4.0 International (CC BY 4.0). Este crédito se
-            muestra también sobre el mapa. El dato original fue transformado antes de mostrarse acá — el detalle
+            muestra también sobre el mapa. El dato original fue transformado antes de mostrarse acá. El detalle
             completo está más abajo, tal como exige la licencia al transformar el material.
           </p>
         </div>
@@ -123,7 +123,7 @@ export default function FuentesModal({ abierto, onCerrar }) {
           de la Región Bosque Andino Patagónico (BAP, 2019, ver Referencias), que publica un total único cada ~4
           años (2001-2005, 2005-2009, 2009-2013, 2013-2017) en vez de una cifra anual: ese total se repartió en
           partes iguales entre los años de cada período para estimar un valor por año. Son estimaciones, no
-          mediciones anuales exactas — el sidebar lo aclara cada vez que una cifra oficial mostrada las incluye.
+          mediciones anuales exactas. El sidebar lo aclara cada vez que una cifra oficial mostrada las incluye.
           Mendoza sigue sin dato en ese rango: ese informe no la incluye.
         </p>
 

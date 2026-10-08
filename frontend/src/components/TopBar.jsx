@@ -78,8 +78,14 @@ export default function TopBar({
     <header className="relative z-30 h-[72px] shrink-0 flex items-center justify-between px-6 bg-terra-panel border-b border-terra-border text-terra-text">
       <div className="flex items-center gap-4">
         <div className="flex items-center gap-3">
-          <div className="h-8 w-8 rounded-full bg-terra-accent/15 border border-terra-accent flex items-center justify-center text-terra-accent text-sm">
-            🌎
+          <div className="h-8 w-8 rounded-full bg-terra-accent/15 border border-terra-accent flex items-center justify-center overflow-hidden">
+            {/* Bandera Argentina como imagen (public/bandera-argentina.svg)
+                en vez de dibujarla inline -> pedido de Valentina, para tener
+                el Sol de Mayo completo (32 rayos alternados + rostro) en vez
+                de la version simplificada que habia antes. El emoji 🇦🇷
+                se habia descartado antes por no tener glifo en Windows (cae
+                al fallback de texto "AR"). */}
+            <img src="/bandera-argentina.svg" alt="Argentina" className="h-full w-full object-cover" />
           </div>
           <div>
             <p className="text-sm font-bold tracking-wide leading-none">RECURSOS ARG.</p>
