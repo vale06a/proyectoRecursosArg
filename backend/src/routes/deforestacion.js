@@ -36,12 +36,54 @@ function archivosDisponibles() {
 // de un pipeline que se corre a mano (ver scripts de build), asi que un
 // reinicio del servidor ya alcanza para levantar datos nuevos si se
 // regeneraron.
+// Limite de anios simultaneos en cache (LRU: Map conserva el orden de
+// insercion, asi que "el primero" es siempre el usado menos recientemente).
+// Sin limite, pedir un rango grande (ej. "Todas", 2001-2024) terminaba
+// reteniendo los 24 anios completos en memoria para siempre -> ~1,1GB
+// medido, que en Render free (512MB de RAM) tira el proceso entero por
+// falta de memoria (confirmado 8/10/2026: crasheaba literal al pedir el
+// rango completo, no solo al arrancar). 6 anios en cache a la vez quedo
+// medido en ~250-300MB de pico sumado al resto del proceso, con margen
+// debajo de esos 512MB; un pedido de rango mas ancho que eso sigue
+// funcionando bien, solo que algunos anios se vuelven a leer del disco en
+// vez de salir ya cacheados (mismo costo que antes de tener cache, nunca un
+// crash).
+// Solo /deforestacion/:anio (modo Comparacion, Año A / Año B) usa este cache
+// ahora -> las otras rutas que recorren rangos completos (rango, totales,
+// sumarPropioPorAnios) pasaron a leerGeojsonAnioSinCache (8/10/2026) para no
+// quedar reteniendo anios grandes en memoria despues de la request. 2 alcanza
+// para tener A y B cacheados a la vez sin repetir lectura de disco en cada
+// cambio de selector.
+const MAX_ANIOS_EN_CACHE = 2;
 const cacheGeojsonPorAnio = new Map();
 function leerGeojsonAnio(archivo) {
-  if (!cacheGeojsonPorAnio.has(archivo)) {
-    cacheGeojsonPorAnio.set(archivo, JSON.parse(fs.readFileSync(path.join(GEOJSON_DIR, archivo), 'utf8')));
+  if (cacheGeojsonPorAnio.has(archivo)) {
+    // "Tocar" la entrada: la saca y la vuelve a poner, para que quede al
+    // final (mas reciente) y no sea la primera candidata a desalojar.
+    const valor = cacheGeojsonPorAnio.get(archivo);
+    cacheGeojsonPorAnio.delete(archivo);
+    cacheGeojsonPorAnio.set(archivo, valor);
+    return valor;
   }
-  return cacheGeojsonPorAnio.get(archivo);
+  const valor = JSON.parse(fs.readFileSync(path.join(GEOJSON_DIR, archivo), 'utf8'));
+  cacheGeojsonPorAnio.set(archivo, valor);
+  if (cacheGeojsonPorAnio.size > MAX_ANIOS_EN_CACHE) {
+    const masViejo = cacheGeojsonPorAnio.keys().next().value;
+    cacheGeojsonPorAnio.delete(masViejo);
+  }
+  return valor;
+}
+
+// Variante SIN cache, para pasadas que solo necesitan leer cada archivo UNA
+// vez y quedarse con un resumen chico (ver obtenerUniversoDepartamentos) ->
+// a diferencia de leerGeojsonAnio, esta NO lo guarda en cacheGeojsonPorAnio,
+// asi que el objeto parseado completo (~17-19MB cada uno) queda libre para
+// el garbage collector apenas se usa, en vez de quedar los 24 anios enteros
+// retenidos en memoria para siempre (ver comentario mas abajo, en
+// obtenerUniversoDepartamentos, de por que esto paso a ser necesario en
+// Render free - 512MB de RAM).
+function leerGeojsonAnioSinCache(archivo) {
+  return JSON.parse(fs.readFileSync(path.join(GEOJSON_DIR, archivo), 'utf8'));
 }
 
 // Universo de TODOS los departamentos que aparecen con datos en CUALQUIER
@@ -61,13 +103,23 @@ function leerGeojsonAnio(archivo) {
 // esa zona).
 //
 // Se calcula UNA sola vez (memoizado), la primera vez que algun pedido lo
-// necesita, leyendo los 24 anios -> como de paso usa el mismo
-// leerGeojsonAnio de arriba, esa misma pasada deja los 24 anios completos
-// ya en cache, asi que de ahi en mas CUALQUIER anio/rango que se pida
-// responde instantaneo (no solo los que ya se habian pedido antes). El
-// costo es un unico pico de varios segundos la primera vez que se lo
-// necesita en la vida del proceso (mismo orden de magnitud que tardaba
-// CADA cambio de filtro antes del cache), nunca mas de una vez.
+// necesita (index.js la llama ya al arrancar el server, ver
+// precalentarUniversoDepartamentos), leyendo los 24 anios con
+// leerGeojsonAnioSinCache (NO leerGeojsonAnio): a proposito NO deja esos 24
+// anios completos retenidos en cacheGeojsonPorAnio -> hacerlo asi (como
+// estaba antes) ocupaba ~1,1GB de pico al arrancar, que esta bien en la
+// compu/el container de verificacion pero hace crashear al proceso por
+// falta de memoria (heap out of memory) en Render free, que da 512MB de RAM
+// (confirmado 8/10/2026, log de Render: "JavaScript heap out of memory" a
+// los ~19s de arrancar, justo lo que tarda en leer los 24 anios). Con el
+// cambio, el pico de memoria de este paso es un archivo a la vez (~17-19MB,
+// liberado por el garbage collector apenas se usa), y el universo que queda
+// en memoria (solo departamento/provincia/geometria, deduplicado) es mucho
+// mas chico que los 24 anios completos. El costo: ya NO deja el cache de
+// anios precalentado de paso, asi que el PRIMER pedido real que pida un
+// anio/rango todavia paga el costo de leerlo del disco esa vez (como pasaba
+// antes de la optimizacion de cache -> ver comentario de cacheGeojsonPorAnio
+// mas arriba), en vez de salir ya instantaneo desde el arranque.
 let universoDepartamentosCache = null;
 // Fuentes que NO deben contar como "este departamento ya fue procesado"
 // para el resto de los anios -> por ahora, la tabla oficial de perdida de
@@ -86,7 +138,7 @@ function obtenerUniversoDepartamentos() {
   if (universoDepartamentosCache) return universoDepartamentosCache;
   const universo = new Map();
   for (const { archivo } of archivosDisponibles()) {
-    const geojson = leerGeojsonAnio(archivo);
+    const geojson = leerGeojsonAnioSinCache(archivo);
     for (const feature of geojson.features) {
       const props = feature.properties || {};
       if (FUENTES_NO_UNIVERSALES.has(props.fuente)) continue;
@@ -188,8 +240,19 @@ router.get('/deforestacion/rango', (req, res) => {
   // nombre en provincias distintas
   const acumulado = new Map();
 
+  // OJO memoria (Render free, 512MB): este endpoint puede llegar a leer los
+  // 24 anios en una sola request (rango completo 2001-2024). Usa la lectura
+  // SIN cache (leerGeojsonAnioSinCache) a proposito -> si usara el cache LRU
+  // de leerGeojsonAnio, los ultimos N anios leidos quedarian retenidos en
+  // memoria despues de que la request termine, sumando con el proximo
+  // request grande en vez de liberarse. Y fuerza un GC cada pocos anios
+  // (si el proceso arranco con --expose-gc) para no dejar que el V8 difiera
+  // la recoleccion de los anios ya procesados hasta llegar cerca del limite
+  // del heap -> eso es lo que causaba picos de RSS por encima de 500MB en
+  // las pruebas, aun con el cache acotado (8/10/2026).
+  let contadorGcRango = 0;
   for (const { archivo } of enRango) {
-    const geojson = leerGeojsonAnio(archivo);
+    const geojson = leerGeojsonAnioSinCache(archivo);
     for (const feature of geojson.features) {
       const props = feature.properties || {};
       const clave = `${props.provincia}|${props.departamento}`;
@@ -203,7 +266,10 @@ router.get('/deforestacion/rango', (req, res) => {
         acumulado.set(clave, { hectareas, geometry: feature.geometry, departamento: props.departamento, provincia: props.provincia });
       }
     }
+    contadorGcRango += 1;
+    if (contadorGcRango % 3 === 0 && typeof global.gc === 'function') global.gc();
   }
+  if (typeof global.gc === 'function') global.gc();
 
   const features = completarConCeros(
     [...acumulado.values()].map((f) => ({
@@ -306,8 +372,12 @@ router.get('/totales/rango', (req, res) => {
   let nacionalAnioHasta = 0;
   const porProvincia = new Map(); // provincia canonica -> { acumulado, anioHasta }
 
+  // Igual que en /deforestacion/rango: sin cache a proposito, este endpoint
+  // solo saca hectareas/provincia (nunca geometria) pero puede recorrer los
+  // 24 anios en una sola request (8/10/2026).
+  let contadorGcTotales = 0;
   for (const { archivo, anio } of enRango) {
-    const geojson = leerGeojsonAnio(archivo);
+    const geojson = leerGeojsonAnioSinCache(archivo);
     const esAnioHasta = anio === anioHasta;
 
     for (const feature of geojson.features) {
@@ -323,7 +393,10 @@ router.get('/totales/rango', (req, res) => {
       if (esAnioHasta) actual.anioHasta += hectareas;
       porProvincia.set(provincia, actual);
     }
+    contadorGcTotales += 1;
+    if (contadorGcTotales % 3 === 0 && typeof global.gc === 'function') global.gc();
   }
+  if (typeof global.gc === 'function') global.gc();
 
   res.json({
     desde: anioDesde,
@@ -354,7 +427,7 @@ function sumarPropioPorAnios(anios) {
   for (const anio of anios) {
     const archivo = disponibles.get(anio);
     if (!archivo) continue; // no hay dataset propio para ese anio tampoco
-    const geojson = leerGeojsonAnio(archivo);
+    const geojson = leerGeojsonAnioSinCache(archivo);
     for (const feature of geojson.features) {
       const props = feature.properties || {};
       const hectareas = Number(props.hectareas) || 0;
@@ -362,6 +435,7 @@ function sumarPropioPorAnios(anios) {
       nacional += hectareas;
       porProvincia.set(provincia, (porProvincia.get(provincia) || 0) + hectareas);
     }
+    if (typeof global.gc === 'function') global.gc();
   }
   return { nacional, porProvincia };
 }
