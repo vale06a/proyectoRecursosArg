@@ -7,12 +7,24 @@ const DATA_DIR = path.join(__dirname, '..', '..', 'data');
 const ARCHIVO_DATOS = path.join(DATA_DIR, 'hidrocarburos.json');
 const ARCHIVO_POZOS = path.join(DATA_DIR, 'hidrocarburos_pozos.geojson');
 const ARCHIVO_SISMOS = path.join(DATA_DIR, 'hidrocarburos_sismos.geojson');
+const ARCHIVO_NOTICIAS = path.join(DATA_DIR, 'noticias_hidrocarburos.json');
 
 // Se lee una sola vez al arrancar el server (igual que totales.json en
 // deforestacion.js) -> para tomar datos nuevos hay que correr de nuevo
-// "npm run build:hidrocarburos" y reiniciar el server.
+// "npm run build:hidrocarburos" y reiniciar el server. Si el archivo falta o
+// quedo mal formado (ej. un "build:hidrocarburos" cortado a mitad de camino),
+// esto NO tiene que tirar abajo el proceso entero -> antes, un require() que
+// explota en el arranque se llevaba puestas tambien las rutas de
+// deforestacion.js, que no tienen nada que ver (revision de Valentina,
+// 8/10/2026). Ahora se loguea el error y "datos" queda en null; las rutas de
+// abajo que lo necesitan devuelven 503 en vez de crashear el proceso.
 function cargarDatos() {
-  return JSON.parse(fs.readFileSync(ARCHIVO_DATOS, 'utf8'));
+  try {
+    return JSON.parse(fs.readFileSync(ARCHIVO_DATOS, 'utf8'));
+  } catch (err) {
+    console.error(`No se pudo cargar ${ARCHIVO_DATOS}: ${err.message}`);
+    return null;
+  }
 }
 let datos = cargarDatos();
 
@@ -81,6 +93,7 @@ function proyectarPerdura(reservas, velocidad, anioBase) {
 // GET /hidrocarburos/cuencas -> resumen liviano por cuenca (selector + mapa),
 // sin las series por anio (eso se pide aparte en /hidrocarburos/rango).
 router.get('/hidrocarburos/cuencas', (req, res) => {
+  if (!datos) return res.status(503).json({ error: 'Datos de hidrocarburos no disponibles (ver logs del servidor)' });
   const resumen = datos.cuencas.map((c) => ({
     cuenca: c.cuenca,
     clave: c.clave,
@@ -96,8 +109,14 @@ router.get('/hidrocarburos/cuencas', (req, res) => {
 
 // GET /hidrocarburos/rango?cuenca=NEUQUINA&anioA=2010&anioB=2020
 router.get('/hidrocarburos/rango', (req, res) => {
+  if (!datos) return res.status(503).json({ error: 'Datos de hidrocarburos no disponibles (ver logs del servidor)' });
   const { cuenca, anioA, anioB } = req.query;
-  if (!cuenca || !/^\d{4}$/.test(anioA) || !/^\d{4}$/.test(anioB)) {
+  // "typeof cuenca !== 'string'" (no "!cuenca") a proposito: si la URL repite
+  // el parametro (?cuenca=A&cuenca=B), Express arma un array, que pasa un
+  // chequeo "!cuenca" (un array no vacio es truthy) pero no tiene
+  // .toUpperCase() -> tiraba un 500 crudo en vez de este 400 (revision de
+  // Valentina, 8/10/2026).
+  if (typeof cuenca !== 'string' || !cuenca.trim() || !/^\d{4}$/.test(anioA) || !/^\d{4}$/.test(anioB)) {
     return res.status(400).json({ error: 'Faltan parametros: cuenca, anioA (YYYY), anioB (YYYY)' });
   }
   const [desde, hasta] = Number(anioA) <= Number(anioB) ? [anioA, anioB] : [anioB, anioA];
@@ -149,6 +168,18 @@ router.get('/hidrocarburos/pozos.geojson', (req, res) => {
 // GET /hidrocarburos/sismos.geojson -> catalogo EMSC, para los puntos rojos del mapa.
 router.get('/hidrocarburos/sismos.geojson', (req, res) => {
   res.sendFile(ARCHIVO_SISMOS);
+});
+
+// GET /hidrocarburos/noticias -> noticias/fuentes periodisticas por cuenca
+// (precalculado con npm run build:noticias-hidrocarburos, a partir de
+// data/fuentes/noticias_hidrocarburos_por_cuenca.csv) -> mismo patron que
+// /api/noticias en deforestacion.js, pero por cuenca en vez de por
+// provincia (ver elegirNoticiasHidro en App.jsx).
+router.get('/hidrocarburos/noticias', (req, res) => {
+  if (!fs.existsSync(ARCHIVO_NOTICIAS)) {
+    return res.status(404).json({ error: 'Todavia no se corrio build:noticias-hidrocarburos' });
+  }
+  res.sendFile(ARCHIVO_NOTICIAS);
 });
 
 module.exports = router;

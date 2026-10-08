@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import useEscapeToClose from '../hooks/useEscapeToClose';
 
 // Leyes nacionales sobre proteccion de bosques nativos (leyes_bosques_nativos_argentina.csv),
 // en orden cronologico. Contenido estatico (5 leyes, no cambia seguido) -> se
@@ -39,14 +39,7 @@ const LEYES = [
 // de bosques nativos, misma estructura visual que FuentesModal.jsx (overlay +
 // panel centrado, cierra con click afuera o Escape).
 export default function LeyesModal({ abierto, onCerrar }) {
-  useEffect(() => {
-    if (!abierto) return;
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') onCerrar();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [abierto, onCerrar]);
+  useEscapeToClose(abierto, onCerrar);
 
   if (!abierto) return null;
 
@@ -68,7 +61,7 @@ export default function LeyesModal({ abierto, onCerrar }) {
           </button>
         </div>
 
-        <p className="text-[12px] text-terra-muted mt-2 leading-snug">
+        <p className="text-[13px] text-terra-muted mt-2 leading-snug">
           Principales normas nacionales sancionadas en Argentina para proteger los bosques nativos, en orden
           cronológico.
         </p>
@@ -77,11 +70,11 @@ export default function LeyesModal({ abierto, onCerrar }) {
           {LEYES.map((ley) => (
             <div key={ley.numero} className="rounded-lg border border-terra-border bg-terra-card px-3.5 py-3">
               <div className="flex items-baseline justify-between gap-2">
-                <p className="text-[13px] font-semibold text-terra-accent">{ley.numero}</p>
-                <p className="text-[11px] text-terra-muted shrink-0">{ley.anio}</p>
+                <p className="text-[14px] font-semibold text-terra-accent">{ley.numero}</p>
+                <p className="text-[12px] text-terra-muted shrink-0">{ley.anio}</p>
               </div>
-              <p className="text-[12px] font-medium text-terra-text mt-0.5 leading-snug">{ley.nombre}</p>
-              <p className="text-[11px] text-terra-muted mt-1.5 leading-snug">{ley.resumen}</p>
+              <p className="text-[13px] font-medium text-terra-text mt-0.5 leading-snug">{ley.nombre}</p>
+              <p className="text-[12px] text-terra-muted mt-1.5 leading-snug">{ley.resumen}</p>
             </div>
           ))}
         </div>

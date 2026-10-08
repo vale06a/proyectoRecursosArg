@@ -48,7 +48,7 @@ export default function SidebarComparacion({
   const involucra2008 = ANIOS_VENTANA_2008.includes(Number(anioA)) || ANIOS_VENTANA_2008.includes(Number(anioB));
 
   return (
-    <aside className="w-80 shrink-0 h-full overflow-y-auto bg-terra-panel border-r border-terra-border px-5 py-5 text-terra-text">
+    <aside className="w-96 shrink-0 h-full overflow-y-auto bg-terra-panel border-r border-terra-border px-5 py-5 text-terra-text">
       <h2 className="text-[13px] font-semibold tracking-wide">Comparación de</h2>
       <p className="text-[13px] font-semibold text-terra-accent mt-1">
         {provincia === 'Todas' ? 'Todo el país' : provincia}
@@ -72,9 +72,20 @@ export default function SidebarComparacion({
           )}
         </div>
       </div>
+      {/* Pedido de Valentina: aclarar la fuente de estos numeros. A
+          diferencia del sidebar normal (Sidebar.jsx), que muestra "Oficial
+          (UMSEF)" y "Estimación satelital" como dos cajas separadas, el modo
+          Comparación usa un solo dato por año puntual -> el mismo "totales"
+          (estimación satelital propia, Hansen/GFW) que ya carga App al
+          inicio (ver comentario de arriba de todo), nunca el oficial de
+          UMSEF. Una sola aclaracion comun para las 2 cajas (en vez de
+          repetirla en cada una) porque es la MISMA fuente para ambos años. */}
+      <p className="text-[10px] text-terra-muted/70 mt-1.5">
+        Según estimación satelital, no el dato oficial de UMSEF.
+      </p>
 
       <div className="rounded-lg border border-terra-border bg-terra-card px-3.5 py-3 mt-3">
-        <p className="text-[13px] text-terra-muted">Diferencia {anioA} → {anioB}</p>
+        <p className="text-[13px] text-terra-muted">Variación estimada de deforestación {anioA} → {anioB}</p>
         {cargando ? (
           <p className="text-xl font-semibold mt-2">—</p>
         ) : mismoAnio ? (
@@ -109,7 +120,7 @@ export default function SidebarComparacion({
           A o Año B (no hay "acumulado" en este modo, cada año es puntual). */}
       {involucra2008 && (
         <div className="rounded-lg border border-amber-500/40 bg-terra-card px-3.5 py-3 mt-3">
-          <p className="text-[12px] font-medium text-terra-text">¿Qué causó el pico en 2008?</p>
+          <p className="text-[12px] font-medium text-terra-text">Pico en 2008</p>
           <p className="text-[11px] text-terra-muted mt-1.5 leading-snug">
             El pico de deforestación de 2008 se concentra en Salta y coincide con la sanción de la Ley de Bosques
             (Ley 26.331, septiembre de 2007), que restringió nuevos desmontes una vez que cada provincia definiera

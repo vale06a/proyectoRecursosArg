@@ -1,5 +1,5 @@
 {
-  "generado": "2026-09-29T19:05:57.615Z",
+  "generado": "2026-10-07T16:11:27.578Z",
   "nota_ubicacion": "La ubicacion de cada cuenca es aproximada salvo que confianza sea \"oficial\" (calculada promediando pozos georreferenciados reales de Neuquina/Golfo San Jorge/Austral). Para el resto no existe en la carpeta de origen ningun poligono ni punto real de la cuenca -> son coordenadas estimadas para poder ubicarlas en el mapa, no el limite oficial.",
   "cuencas": [
     {
@@ -310,56 +310,56 @@
         {
           "anio": "2018",
           "sismosTotal": 1,
-          "sismosCandidatoInducido": 1,
+          "sismosCandidatoInducido": 0,
           "magnitudMaxima": 3.7,
           "magnitudPromedio": 3.7
         },
         {
           "anio": "2019",
           "sismosTotal": 2,
-          "sismosCandidatoInducido": 1,
+          "sismosCandidatoInducido": 0,
           "magnitudMaxima": 4.4,
           "magnitudPromedio": 4.1
         },
         {
           "anio": "2021",
           "sismosTotal": 5,
-          "sismosCandidatoInducido": 3,
+          "sismosCandidatoInducido": 0,
           "magnitudMaxima": 4.1,
           "magnitudPromedio": 3.38
         },
         {
           "anio": "2022",
           "sismosTotal": 10,
-          "sismosCandidatoInducido": 5,
+          "sismosCandidatoInducido": 2,
           "magnitudMaxima": 4.4,
           "magnitudPromedio": 3.33
         },
         {
           "anio": "2023",
           "sismosTotal": 4,
-          "sismosCandidatoInducido": 1,
+          "sismosCandidatoInducido": 0,
           "magnitudMaxima": 4.3,
           "magnitudPromedio": 3.68
         },
         {
           "anio": "2024",
           "sismosTotal": 1,
-          "sismosCandidatoInducido": 1,
+          "sismosCandidatoInducido": 0,
           "magnitudMaxima": 2.5,
           "magnitudPromedio": 2.5
         },
         {
           "anio": "2025",
           "sismosTotal": 12,
-          "sismosCandidatoInducido": 9,
+          "sismosCandidatoInducido": 1,
           "magnitudMaxima": 4.5,
           "magnitudPromedio": 3.3
         },
         {
           "anio": "2026",
           "sismosTotal": 2,
-          "sismosCandidatoInducido": 2,
+          "sismosCandidatoInducido": 1,
           "magnitudMaxima": 4.7,
           "magnitudPromedio": 4.45
         }
@@ -1733,7 +1733,7 @@
         {
           "anio": "2017",
           "sismosTotal": 2,
-          "sismosCandidatoInducido": 1,
+          "sismosCandidatoInducido": 0,
           "magnitudMaxima": 4.1,
           "magnitudPromedio": 3.55
         },
@@ -1747,7 +1747,7 @@
         {
           "anio": "2019",
           "sismosTotal": 13,
-          "sismosCandidatoInducido": 9,
+          "sismosCandidatoInducido": 7,
           "magnitudMaxima": 4.7,
           "magnitudPromedio": 3.85
         },
@@ -1761,42 +1761,42 @@
         {
           "anio": "2021",
           "sismosTotal": 23,
-          "sismosCandidatoInducido": 13,
+          "sismosCandidatoInducido": 12,
           "magnitudMaxima": 5.7,
           "magnitudPromedio": 3.43
         },
         {
           "anio": "2022",
           "sismosTotal": 13,
-          "sismosCandidatoInducido": 10,
+          "sismosCandidatoInducido": 9,
           "magnitudMaxima": 4.5,
           "magnitudPromedio": 3.53
         },
         {
           "anio": "2023",
           "sismosTotal": 34,
-          "sismosCandidatoInducido": 25,
+          "sismosCandidatoInducido": 22,
           "magnitudMaxima": 4.5,
           "magnitudPromedio": 3.32
         },
         {
           "anio": "2024",
           "sismosTotal": 30,
-          "sismosCandidatoInducido": 23,
+          "sismosCandidatoInducido": 16,
           "magnitudMaxima": 4.4,
           "magnitudPromedio": 3.29
         },
         {
           "anio": "2025",
           "sismosTotal": 58,
-          "sismosCandidatoInducido": 44,
+          "sismosCandidatoInducido": 36,
           "magnitudMaxima": 4.9,
           "magnitudPromedio": 3.13
         },
         {
           "anio": "2026",
           "sismosTotal": 56,
-          "sismosCandidatoInducido": 48,
+          "sismosCandidatoInducido": 46,
           "magnitudMaxima": 4.2,
           "magnitudPromedio": 2.79
         }

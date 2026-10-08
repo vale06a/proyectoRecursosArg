@@ -39,9 +39,9 @@ const REFERENCIAS = [
   {
     id: 'monumental',
     hectareas: 8,
-    singular: 'un Monumental',
-    mitad: 'medio Monumental',
-    plural: (texto) => `${texto} veces el Monumental`,
+    singular: 'el Estadio Monumental',
+    mitad: 'medio Estadio Monumental',
+    plural: (texto) => `${texto} veces el Estadio Monumental`,
   },
   { id: 'caba', hectareas: 20300, nombre: 'la Ciudad de Buenos Aires' },
   { id: 'iguazu', hectareas: 67000, nombre: 'el Parque Nacional Iguazú' },

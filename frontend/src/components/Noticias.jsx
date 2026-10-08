@@ -11,8 +11,10 @@ import { useEffect, useState } from 'react';
 // pais" (paginar=true, decidido por quien llama a este componente: ver
 // provincia === 'Todas' en Sidebar.jsx/SidebarComparacion.jsx). Con una
 // provincia puntual la lista ya es corta (1-2 noticias precargadas) y se
-// sigue mostrando entera, sin boton, como siempre.
-const NOTICIAS_POR_TANDA = 4;
+// sigue mostrando entera, sin boton, como siempre. Configurable via el prop
+// "porTanda" (HidrocarburosSidebar.jsx pide 2, pedido de Valentina, en vez
+// del default de 4 que usa Deforestacion).
+const NOTICIAS_POR_TANDA_DEFAULT = 4;
 
 function dominioDe(url) {
   try {
@@ -41,18 +43,18 @@ function NoticiaCard({ noticia }) {
   );
 }
 
-export default function Noticias({ titulo, noticias, cargando, paginar }) {
+export default function Noticias({ titulo, noticias, cargando, paginar, porTanda = NOTICIAS_POR_TANDA_DEFAULT }) {
   const lista = noticias || [];
 
-  // Arranca mostrando NOTICIAS_POR_TANDA y crece de a NOTICIAS_POR_TANDA por
-  // click. Se reinicia a NOTICIAS_POR_TANDA cada vez que cambia la lista en
-  // si (otra provincia elegida, o un nuevo mezclado de "Todas") -> sino, al
-  // volver a "Todas" despues de mirar una provincia, quedaria "abierto" con
-  // el conteo de la vez anterior sin ningun sentido para la seleccion nueva.
-  const [visibles, setVisibles] = useState(NOTICIAS_POR_TANDA);
+  // Arranca mostrando porTanda y crece de a porTanda por click. Se reinicia
+  // cada vez que cambia la lista en si (otra provincia/cuenca elegida, o un
+  // nuevo mezclado de "Todas") -> sino, al volver a "Todas" despues de mirar
+  // una provincia, quedaria "abierto" con el conteo de la vez anterior sin
+  // ningun sentido para la seleccion nueva.
+  const [visibles, setVisibles] = useState(porTanda);
   useEffect(() => {
-    setVisibles(NOTICIAS_POR_TANDA);
-  }, [noticias]);
+    setVisibles(porTanda);
+  }, [noticias, porTanda]);
 
   const listaMostrada = paginar ? lista.slice(0, visibles) : lista;
   const quedanMas = paginar && visibles < lista.length;
@@ -75,7 +77,7 @@ export default function Noticias({ titulo, noticias, cargando, paginar }) {
             <div className="flex justify-center mt-3">
               <button
                 type="button"
-                onClick={() => setVisibles((v) => v + NOTICIAS_POR_TANDA)}
+                onClick={() => setVisibles((v) => v + porTanda)}
                 className="text-[12px] text-terra-accent border border-terra-border rounded-full px-4 py-1.5 hover:border-terra-accent transition-colors"
               >
                 Ver más

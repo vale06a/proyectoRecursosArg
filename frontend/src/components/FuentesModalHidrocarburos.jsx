@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import useEscapeToClose from '../hooks/useEscapeToClose';
 
 // Referencias en formato APA, mismo patron que FuentesModal.jsx (Deforestacion).
 // Fuente: documento "Fuentes de Datos - Mapa de Recursos Naturales de
@@ -92,14 +92,7 @@ const FUENTES_PERIODISTICAS = [
 ];
 
 export default function FuentesModalHidrocarburos({ abierto, onCerrar }) {
-  useEffect(() => {
-    if (!abierto) return;
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') onCerrar();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [abierto, onCerrar]);
+  useEscapeToClose(abierto, onCerrar);
 
   if (!abierto) return null;
 

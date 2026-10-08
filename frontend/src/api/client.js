@@ -109,3 +109,13 @@ export function getHidrocarburosPozos(signal) {
 export function getHidrocarburosSismos(signal) {
   return getJSON('/api/hidrocarburos/sismos.geojson', signal);
 }
+
+// Noticias/fuentes periodisticas por cuenca, precalculadas (npm run
+// build:noticias-hidrocarburos). Mismo patron que getNoticias (deforestacion):
+// se piden una sola vez (en la carga perezosa del modulo, junto con cuencas/
+// pozos/sismos) y despues se elige en el frontend segun la cuenca
+// seleccionada (o mezcladas, si es "TODAS" -ver elegirNoticiasHidro en
+// App.jsx-).
+export function getHidrocarburosNoticias(signal) {
+  return getJSON('/api/hidrocarburos/noticias', signal);
+}

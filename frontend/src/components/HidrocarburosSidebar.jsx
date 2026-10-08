@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { compararAgua, compararProducidoPetroleo, compararProducidoGas } from '../utils/compararVolumen';
+import IconoInfo from './IconoInfo';
+import useFichaCuenca, { VELOCIDAD_OPCIONES } from '../hooks/useFichaCuenca';
+import Noticias from './Noticias';
 
 // Sidebar del modulo Hidrocarburos, siguiendo el wireframe actualizado que
 // Valentina mando (reemplaza la version anterior, que combinaba Sismos y
@@ -53,13 +54,9 @@ const RESERVA_OPCIONES = [
   { clave: 'conRecursos', etiqueta: 'verificada + probable + posible' },
   { clave: 'comprobadasX2MasProbables', etiqueta: '(verificada x2) + probable' },
 ];
-const VELOCIDAD_OPCIONES = [
-  { clave: 'actualMenos20', etiqueta: 'actual - 20%', factor: 0.8 },
-  { clave: 'actualMenos15', etiqueta: 'actual - 15%', factor: 0.85 },
-  { clave: 'actual', etiqueta: 'actual', factor: 1 },
-  { clave: 'actualMas16', etiqueta: 'actual + 16%', factor: 1.16 },
-  { clave: 'actualMas20', etiqueta: 'actual + 20%', factor: 1.2 },
-];
+// VELOCIDAD_OPCIONES se movio a hooks/useFichaCuenca.js (el hook necesita
+// el factor numerico de cada opcion para calcular la proyeccion) -> se
+// reimporta aca arriba para armar las opciones del desplegable.
 
 function formatearNumero(n, decimales = 0) {
   if (n == null || Number.isNaN(n)) return '—';
@@ -77,12 +74,23 @@ const ANIO_EN_CURSO = '2026';
 
 const ULTIMO_ANIO_COMPLETO = String(Number(ANIO_EN_CURSO) - 1);
 
-function NotaAnioEnCurso() {
+// Hasta que mes llegan los datos de ANIO_EN_CURSO en la fuente
+// (datos.energia.gob.ar), segun lo confirmado por Valentina -> gas y
+// petroleo se cargan con desfasajes distintos, no son el mismo mes, asi que
+// el texto de abajo necesita saber que recurso esta mostrando la caja que lo
+// llama (esPetroleo) para decir el mes correcto. OJO: esto es un dato puntual
+// de la fuente a esta fecha, no una regla fija -> va a necesitar
+// actualizarse mas adelante si la fuente carga mas meses.
+const MES_HASTA_ANIO_EN_CURSO = { petroleo: 'abril', gas: 'agosto' };
+
+function NotaAnioEnCurso({ esPetroleo }) {
+  const mes = esPetroleo ? MES_HASTA_ANIO_EN_CURSO.petroleo : MES_HASTA_ANIO_EN_CURSO.gas;
   return (
     <p className="text-[10px] text-amber-400/90 mt-1.5 leading-snug">
       {ANIO_EN_CURSO} todavía no terminó: este valor es solo de los meses que la fuente ya cargó, no del año
-      completo — por eso puede verse más bajo que un año ya cerrado. Recomendación: para comparaciones con datos
-      completos, usar hasta {ULTIMO_ANIO_COMPLETO}.
+      completo (por eso puede verse más bajo que un año ya cerrado). Los datos de {esPetroleo ? 'petróleo' : 'gas'}{' '}
+      de {ANIO_EN_CURSO} llegan hasta {mes}. Recomendación: para comparaciones con datos completos, usar hasta{' '}
+      {ULTIMO_ANIO_COMPLETO}.
     </p>
   );
 }
@@ -92,18 +100,16 @@ function NotaAnioEnCurso() {
 // no se salga del sidebar aunque el texto sea extenso. pointer-events-none
 // en el panel del tooltip: no debe interceptar el hover ni bloquear nada
 // debajo cuando esta oculto.
-function IconoInfo({ texto }) {
-  return (
-    <span className="group relative inline-flex shrink-0">
-      <span className="flex h-4 w-4 cursor-help select-none items-center justify-center rounded-full border border-terra-muted text-[10px] leading-none text-terra-muted">
-        i
-      </span>
-      <span className="pointer-events-none absolute right-0 top-full z-20 mt-1.5 hidden w-72 rounded-md border border-terra-border bg-terra-panel px-3 py-2 text-[10px] leading-snug text-terra-text shadow-lg group-hover:block">
-        {texto}
-      </span>
-    </span>
-  );
-}
+// align="right" (default): tooltip anclado al borde derecho del icono,
+// se despliega hacia la IZQUIERDA -> pensado para los iconos "i" que ya
+// estan pegados al borde derecho de su caja (Sismos, Agua inyectada, Perdura
+// hasta), donde desplegarse a la izquierda los mantiene adentro de la caja.
+// align="left": tooltip anclado al borde izquierdo del icono, se despliega
+// hacia la DERECHA -> para un icono que esta cerca del borde IZQUIERDO del
+// sidebar (ej. el badge "De exploracion" de Noreste, pegado al nombre de la
+// cuenca) -> con align="right" ahi el tooltip se cortaba contra el borde
+// izquierdo del sidebar, como reporto Valentina.
+// (IconoInfo se movio a su propio archivo, compartido con Sidebar.jsx -> ver ./IconoInfo.jsx)
 
 function Variacion({ pct }) {
   if (pct == null) return null;
@@ -129,26 +135,8 @@ function Variacion({ pct }) {
 // Fuentes) -> por eso el campo se llama gasPromedioDiaMilesM3 y no
 // gasPromedioDiaMM3 como antes, para que el nombre coincida con la unidad
 // real en vez de sugerir millones.
-function calcularPerdura(reservas, velocidadDiaria, anioBase, esPetroleo) {
-  if (!reservas || !velocidadDiaria) return null;
-  const velocidadDiaM3 = esPetroleo ? velocidadDiaria : velocidadDiaria * 1000; // gas: miles m3/dia -> m3/dia
-  const produccionAnualM3 = velocidadDiaM3 * 365;
-  if (!produccionAnualM3) return null;
-  const comprobadas = esPetroleo ? reservas.comprobadasPetMm3 : reservas.comprobadasGasMMm3;
-  const probables = esPetroleo ? reservas.probablesPetMm3 : reservas.probablesGasMMm3;
-  const posibles = esPetroleo ? reservas.posiblesPetMm3 : reservas.posiblesGasMMm3;
-  const factorUnidad = esPetroleo ? 1000 : 1_000_000; // Mm3->m3 (petroleo) o MMm3->m3 (gas)
-  const proyectar = (reservaSinConvertir) => {
-    const aniosRestantes = (reservaSinConvertir * factorUnidad) / produccionAnualM3;
-    return { aniosRestantes: Math.round(aniosRestantes * 10) / 10, anio: Number(anioBase) + Math.round(aniosRestantes) };
-  };
-  return {
-    comprobadas: proyectar(comprobadas),
-    comprobadasProbables: proyectar(comprobadas + probables),
-    conRecursos: proyectar(comprobadas + probables + posibles),
-    comprobadasX2MasProbables: proyectar(comprobadas * 2 + probables),
-  };
-}
+// calcularPerdura se movio a hooks/useFichaCuenca.js junto con el resto del
+// calculo de FichaCuenca (ver 3 de la revision general).
 
 // Combina el detalle de varias cuencas (llega un array cuando esta elegida
 // "Todas" en el TopBar) en UN solo objeto con la misma forma que devuelve
@@ -279,6 +267,7 @@ function agregarTotalNacional(cuencasData) {
 
 function FichaCuenca({ datos, recurso }) {
   const {
+    clave,
     cuenca,
     provincias,
     fuenteProvincias,
@@ -289,101 +278,55 @@ function FichaCuenca({ datos, recurso }) {
     reservas,
     aguaInyectada,
     sismos,
-  } = datos;
-
-  const [reservaBase, setReservaBase] = useState('comprobadas');
-  const [velocidadBase, setVelocidadBase] = useState('actual');
-
-  const esPetroleo = recurso === 'petroleo';
-  const etiquetaRecurso = esPetroleo ? 'Petróleo' : 'Gas';
-  const campoProducido = esPetroleo ? 'petroleoPromedioDiaM3' : 'gasPromedioDiaMilesM3';
-  const unidadProducido = esPetroleo ? 'm³' : 'miles m³';
-  const unidadVelocidad = esPetroleo ? 'm³/día' : 'miles m³/día';
-
-  const promedioProducido = (campo) => {
-    if (!producidoPorAnio?.length) return null;
-    const suma = producidoPorAnio.reduce((acc, p) => acc + (p[campo] || 0), 0);
-    return suma / producidoPorAnio.length;
-  };
-  const promedioRecursoActual = promedioProducido(campoProducido);
-  const primerAnioValor = producidoPorAnio?.[0]?.[campoProducido];
-  const ultimoAnioValor = producidoPorAnio?.[producidoPorAnio.length - 1]?.[campoProducido];
-  const variacionPeriodo =
-    primerAnioValor && ultimoAnioValor ? ((ultimoAnioValor - primerAnioValor) / primerAnioValor) * 100 : null;
-
-  // Comparaciones cuantificables (pedido de Valentina, mismo espiritu que
-  // compararArea.js en el sidebar de Deforestacion): "Producido" ya muestra
-  // el promedio diario del rango (promedioRecursoActual), en la unidad que
-  // corresponda segun el recurso -> se compara ESE valor, no un acumulado.
-  const comparacionProducido = esPetroleo
-    ? compararProducidoPetroleo(promedioRecursoActual)
-    : compararProducidoGas(promedioRecursoActual);
-
-  // "Agua inyectada" si muestra un acumulado del rango (aguaInyectada.totalM3),
-  // asi que la comparacion se hace directo sobre ese total.
-  const comparacionAgua = compararAgua(aguaInyectada?.totalM3);
-
-  // A diferencia de variacionPeriodo (produccion), aca NO se compara primer
-  // vs. ultimo año del rango: "candidato a sismicidad inducida" es 0 por
-  // definicion en cualquier año anterior a 2015 (ver build-hidrocarburos.js),
-  // asi que con el rango por defecto (desde 2009) esa comparacion siempre
-  // arrancaria en 0 y la variacion nunca se podria calcular. Se compara en
-  // cambio el ultimo año del rango contra el anterior a ese (año contra año
-  // anterior, mismo criterio que "Velocidad de produccion actual") -> y,
-  // pedido por Valentina, el calculo solo mira años desde 2015 en adelante:
-  // un año anterior a 2015 nunca tiene candidatos (no por falta de datos,
-  // sino porque el criterio de "candidato a inducido" los excluye de
-  // entrada), asi que dejarlo entrar en la comparacion daria una variacion
-  // artificial o nula segun donde caiga el limite del rango elegido.
-  const sismosPorAnioValidos = (sismos?.porAnio || []).filter((s) => Number(s.anio) >= 2015);
-  const ultimoSismosAnio = sismosPorAnioValidos[sismosPorAnioValidos.length - 1];
-  const anteriorSismosAnio = sismosPorAnioValidos[sismosPorAnioValidos.length - 2];
-  const variacionSismosPeriodo = anteriorSismosAnio?.sismosCandidatoInducido
-    ? ((ultimoSismosAnio.sismosCandidatoInducido - anteriorSismosAnio.sismosCandidatoInducido) /
-        anteriorSismosAnio.sismosCandidatoInducido) *
-      100
-    : null;
-  // El encabezado de la caja de Sismos mostraba el rango elegido tal cual
-  // (ej. "2009–2025"), aunque ningun candidato a inducido pueda existir
-  // antes de 2015 -> pedido de Valentina, el "desde" que se muestra ahi
-  // tiene un piso de 2015, sin tocar el rango real (rango.desde/hasta) que
-  // usan el resto de las cajas ni lo que se le pide al backend.
-  const desdeSismosMostrado = String(Math.max(Number(rango.desde), 2015));
-
-  const velocidadValor = esPetroleo ? velocidadActual?.petroleoPromedioDiaM3 : velocidadActual?.gasPromedioDiaMilesM3;
-  const velocidadVarPct = esPetroleo ? velocidadActual?.varPetroleoPct : velocidadActual?.varGasPct;
-
-  const reservaComprobada = reservas ? (esPetroleo ? reservas.comprobadasPetMm3 : reservas.comprobadasGasMMm3) : null;
-  const unidadReserva = esPetroleo ? 'miles m³' : 'MMm³';
-  const reservaProbable = reservas ? (esPetroleo ? reservas.probablesPetMm3 : reservas.probablesGasMMm3) : null;
-  const reservaPosible = reservas ? (esPetroleo ? reservas.posiblesPetMm3 : reservas.posiblesGasMMm3) : null;
-
-  // Escenario de velocidad: factor sobre la velocidad ACTUAL (ultimo año
-  // disponible), no un promedio historico -> "actual + 16%"/"actual - 15%"
-  // son hipotesis de suba/baja pedidas por Valentina, no una proyeccion
-  // estadistica de hacia donde va la produccion.
-  const factorVelocidad = VELOCIDAD_OPCIONES.find((o) => o.clave === velocidadBase)?.factor ?? 1;
-  const velocidadParaProyeccion = velocidadValor != null ? velocidadValor * factorVelocidad : null;
-  const perduraCalculado = calcularPerdura(reservas, velocidadParaProyeccion, rango.hasta, esPetroleo);
-  const perduraMostrado = perduraCalculado ? perduraCalculado[reservaBase] : null;
-
-  // Pedido de Valentina: que se vea el numero concreto detras de la opcion
-  // elegida en cada desplegable (no solo el año resultante) -> el mismo
-  // criterio de suma que usa calcularPerdura, pero aca solo para MOSTRAR la
-  // reserva total del nivel elegido, no para proyectar nada.
-  const reservaSegunBase =
-    reservaComprobada == null
-      ? null
-      : {
-          comprobadas: reservaComprobada,
-          comprobadasProbables: reservaComprobada + reservaProbable,
-          conRecursos: reservaComprobada + reservaProbable + reservaPosible,
-          comprobadasX2MasProbables: reservaComprobada * 2 + reservaProbable,
-        }[reservaBase];
+    reservaBase,
+    setReservaBase,
+    velocidadBase,
+    setVelocidadBase,
+    esPetroleo,
+    etiquetaRecurso,
+    unidadProducido,
+    unidadVelocidad,
+    promedioRecursoActual,
+    variacionPeriodo,
+    comparacionProducido,
+    comparacionAgua,
+    ultimoSismosAnio,
+    anteriorSismosAnio,
+    variacionSismosPeriodo,
+    desdeSismosMostrado,
+    velocidadValor,
+    velocidadVarPct,
+    reservaComprobada,
+    unidadReserva,
+    reservaProbable,
+    velocidadParaProyeccion,
+    perduraMostrado,
+    reservaSegunBase,
+  } = useFichaCuenca(datos, recurso);
 
   return (
     <div>
-      <p className="text-xl font-bold text-terra-accent">{cuenca}</p>
+      <div className="flex items-center gap-2 flex-wrap">
+        <p className="text-xl font-bold text-terra-accent">{cuenca}</p>
+        {/* Marcador "De exploracion" (pedido de Valentina): solo para Noreste
+            por ahora -> en los datos reales (hidrocarburos.json) esta cuenca
+            tiene produccion en 0 desde 2012 hasta 2024, reservas comprobadas/
+            probables/posibles en 0 los 15 anios, y recien aparece un volumen
+            minimo (22,84 m3/dia petroleo, 3,2 miles m3/dia gas) a partir de
+            2025 -> "en exploracion" describe mejor ese patron que "inactiva"
+            (que sugeriria produccion previa que se detuvo, cuando en este
+            caso nunca llego a arrancar en serio). Evita que los ceros/numeros
+            chicos de esta ficha se lean como un error de datos. */}
+        {clave === 'NORESTE' && (
+          <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium text-amber-400">
+            De exploración
+            <IconoInfo
+              align="left"
+              texto="Cuenca en etapa de exploración: sin producción comercial significativa ni reservas comprobadas, probables o posibles registradas. Recién aparece un volumen mínimo de producción a partir de 2025. Los valores bajos o en cero que se ven en esta ficha no son un error de datos: reflejan ese estado."
+            />
+          </span>
+        )}
+      </div>
       <p className="text-[14px] text-terra-muted mt-0.5">
         {provincias?.length ? provincias.join(', ') : 'Sin provincia registrada'}
         {fuenteProvincias !== 'oficial' && ' (aproximado)'}
@@ -405,6 +348,7 @@ function FichaCuenca({ datos, recurso }) {
                 <p className="text-[11px] text-terra-muted mt-1 flex items-center gap-1">
                   <span>{comparacionProducido}</span>
                   <IconoInfo
+                    align="left"
                     texto={
                       esPetroleo
                         ? 'Estimado con un camión cisterna estándar de referencia (30.000 litros = 30 m³). La capacidad real varía según el equipo, desde 1.500 hasta 25.000+ litros en camiones de reparto, más en semirremolques de larga distancia — es una comparación de escala, no una cifra logística exacta.'
@@ -419,7 +363,9 @@ function FichaCuenca({ datos, recurso }) {
                   {producidoPorAnio[0].anio} y {producidoPorAnio[producidoPorAnio.length - 1].anio}
                 </p>
               )}
-              {producidoPorAnio[producidoPorAnio.length - 1].anio === ANIO_EN_CURSO && <NotaAnioEnCurso />}
+              {producidoPorAnio[producidoPorAnio.length - 1].anio === ANIO_EN_CURSO && (
+                <NotaAnioEnCurso esPetroleo={esPetroleo} />
+              )}
             </>
           ) : (
             <p className="text-[11px] text-terra-muted mt-2">Sin producción registrada en este rango.</p>
@@ -429,16 +375,20 @@ function FichaCuenca({ datos, recurso }) {
         {/* Fila 1, columna 2: Sismos asociados rango (caja propia, separada
             de Agua inyectada segun el wireframe actualizado).
             Solo cuenta los candidatos a sismicidad inducida (profundidad
-            <=15km y anio >=2015, ver normalizarCuenca.js/
-            build-hidrocarburos.js), no el total de sismos de la cuenca -> un
-            numero grande de sismos tectonicos comunes en esa zona no tiene
-            nada que ver con la fractura, mezclar los dos en un mismo total
-            exagera la asociacion. */}
+            <=15km, distancia <=50km al pozo de fractura mas cercano, y anio
+            >=2015, ver build-hidrocarburos.js), no el total de sismos de la
+            cuenca -> un numero grande de sismos tectonicos comunes en esa
+            zona no tiene nada que ver con la fractura, mezclar los dos en un
+            mismo total exagera la asociacion. El filtro de distancia se
+            agrego porque el dataset original marcaba como "candidato" a
+            sismos de profundidad valida pero a decenas/cientos de km de
+            cualquier pozo, geográficamente implausibles como asociados a esa
+            fractura puntual. */}
         <div className="relative rounded-lg border border-terra-border bg-terra-card px-3.5 py-3">
           <div className="absolute right-2.5 top-2.5">
             <IconoInfo
               texto={
-                'Sismos de magnitud ≥2,4 (piso de detección confiable de la red sismológica regional), registrados desde 2015 (año a partir del cual la literatura científica documenta el inicio de la sismicidad asociada al fracking en la región, antes inexistente) dentro de cada cuenca hidrocarburífera, según el catálogo internacional EMSC. Se marcan como "candidatos a inducidos" los que además tienen profundidad ≤15 km, el rango típico de este tipo de sismicidad (los sismos tectónicos naturales de la región promedian ~90 km de profundidad). Es una aproximación estadística, no una confirmación caso por caso: la profundidad reportada en catálogos públicos tiene margen de error real, y esta cifra es menor a la que reporta el Observatorio de Sismicidad Inducida (OSI) para la misma zona, que usa métodos de detección más precisos y datos no públicos de menor magnitud.'
+                'Sismos de magnitud ≥2,4 (piso de detección confiable de la red sismológica regional), registrados desde 2015 (año a partir del cual la literatura científica documenta el inicio de la sismicidad asociada al fracking en la región, antes inexistente) dentro de cada cuenca hidrocarburífera, según el catálogo internacional EMSC. Se marcan como "candidatos a inducidos" los que además cumplen dos condiciones a la vez: profundidad ≤15 km (el rango típico de este tipo de sismicidad; los sismos tectónicos naturales de la región promedian ~90 km de profundidad) y distancia ≤50 km al pozo de fractura más cercano de la cuenca (la gran mayoría de los casos documentados de sismicidad inducida ocurre a pocos km del pozo; 50 km es el límite del caso más extremo citado en la literatura científica, no una distancia esperable). Es una aproximación estadística, no una confirmación caso por caso: tanto la profundidad como la ubicación reportadas en catálogos públicos tienen margen de error real, y esta cifra es menor a la que reporta el Observatorio de Sismicidad Inducida (OSI) para la misma zona, que usa métodos de detección más precisos y datos no públicos de menor magnitud.'
               }
             />
           </div>
@@ -451,8 +401,20 @@ function FichaCuenca({ datos, recurso }) {
               <p className="text-[11px] text-terra-muted mt-1">candidatos a sismicidad inducida · M máx {sismos?.magnitudMaxima ?? '—'}</p>
               {variacionSismosPeriodo != null && (
                 <p className="text-[11px] text-terra-muted mt-1">
-                  <Variacion pct={variacionSismosPeriodo} /> vs. {anteriorSismosAnio.anio} (
-                  {ultimoSismosAnio.anio}: {formatearNumero(ultimoSismosAnio.sismosCandidatoInducido)})
+                  <Variacion pct={variacionSismosPeriodo} /> vs. {anteriorSismosAnio.anio}
+                </p>
+              )}
+              {/* Subtitulo aparte (pedido de Valentina) con el total de SOLO
+                  el ultimo año del rango, en vez de ir metido entre
+                  parentesis al final de la linea de variacion de arriba
+                  (antes "vs. 2024 (2025: 37)", dificil de leer de un
+                  vistazo) -> ahora es su propia linea, y se muestra aunque
+                  la variacion no se pueda calcular (ej. el año anterior
+                  tuvo 0 candidatos, division por cero evitada mas arriba),
+                  caso en el que antes no se mostraba ESTE numero tampoco. */}
+              {ultimoSismosAnio && (
+                <p className="text-[10px] text-terra-muted mt-0.5">
+                  Solo en {ultimoSismosAnio.anio}: {formatearNumero(ultimoSismosAnio.sismosCandidatoInducido)} sismos
                 </p>
               )}
             </>
@@ -463,11 +425,17 @@ function FichaCuenca({ datos, recurso }) {
 
         {/* Fila 2, columna 1: Agua inyectada rango (caja propia). "relative"
             para poder anclar el icono "i" (de donde sale esa agua, pedido de
-            Valentina) arriba a la derecha, mismo patron que la caja de
-            Sismos. */}
+            Valentina) arriba a la derecha. A diferencia de la caja de Sismos
+            (columna DERECHA de la grilla, donde el tooltip default
+            desplegandose a la izquierda entra sin problema), esta caja esta
+            en la columna IZQUIERDA -> con align="right" (default) el
+            tooltip se salia por el borde izquierdo de la pantalla, como
+            reporto Valentina. align="left" lo despliega hacia la derecha,
+            donde el resto de la grilla le deja lugar de sobra. */}
         <div className="relative rounded-lg border border-terra-border bg-terra-card px-3.5 py-3">
           <div className="absolute right-2.5 top-2.5">
             <IconoInfo
+              align="left"
               texto="El agua para fracking en Argentina viene de dos fuentes según lo que haya disponible en cada zona: agua fresca (ríos regulados y pozos subterráneos profundos, no aptos para consumo) donde hay caudal suficiente, como en Vaca Muerta; o agua de producción reutilizada (la que viene junto con el petróleo y se trata para sacarle sal y bacterias) en zonas de escasez, como Golfo San Jorge. No hay un único origen nacional: cada cuenca resuelve el agua según el recurso hídrico que tiene, y el reúso en general todavía es parcial, no un modelo circular completo."
             />
           </div>
@@ -483,7 +451,7 @@ function FichaCuenca({ datos, recurso }) {
               {comparacionAgua && (
                 <p className="text-[11px] text-terra-muted mt-1 flex items-center gap-1">
                   <span>{comparacionAgua}</span>
-                  <IconoInfo texto="Piscina olímpica reglamentaria: 50 x 25 x 2 metros = 2.500 m³. Comparación de escala aproximada." />
+                  <IconoInfo align="left" texto="Piscina olímpica reglamentaria: 50 x 25 x 2 metros = 2.500 m³. Comparación de escala aproximada." />
                 </p>
               )}
             </>
@@ -505,7 +473,7 @@ function FichaCuenca({ datos, recurso }) {
               </p>
               <p className="text-[11px] text-terra-muted mt-1">{etiquetaRecurso}</p>
               <Variacion pct={velocidadVarPct} />
-              {velocidadActual.anio === ANIO_EN_CURSO && <NotaAnioEnCurso />}
+              {velocidadActual.anio === ANIO_EN_CURSO && <NotaAnioEnCurso esPetroleo={esPetroleo} />}
             </>
           ) : (
             <p className="text-[11px] text-terra-muted mt-2">Sin dato en este rango.</p>
@@ -565,7 +533,7 @@ function FichaCuenca({ datos, recurso }) {
               'detrás de cada nivel salen de Secretaría de Energía de la Nación, "Reservas de petróleo y gas al 31 de ' +
               'diciembre de 2024" (datos.gob.ar). "(Verificada x2) + probable" es un escenario optimista adicional, no ' +
               'una categoría oficial de reservas. Los escenarios de velocidad (±15/16/20%) son hipótesis de suba o baja ' +
-              'sobre el último año disponible, no una proyección real. Ver Fuentes.'
+              'sobre el último año disponible, no una proyección real.'
             }
           />
         </div>
@@ -615,7 +583,7 @@ function FichaCuenca({ datos, recurso }) {
   );
 }
 
-export default function HidrocarburosSidebar({ cuencasData, cargando, recurso, esTotalNacional }) {
+export default function HidrocarburosSidebar({ cuencasData, cargando, recurso, esTotalNacional, noticias, cargandoNoticias }) {
   // Con "Todas" (esTotalNacional) se combinan las cuencas recibidas en un
   // solo objeto agregado y se muestra UNA sola ficha -> ver
   // agregarTotalNacional mas arriba. Con una cuenca puntual, cuencasData ya
@@ -642,6 +610,15 @@ export default function HidrocarburosSidebar({ cuencasData, cargando, recurso, e
             <FichaCuenca datos={datos} recurso={recurso} />
           </div>
         ))}
+
+      <hr className="border-terra-border my-5" />
+
+      {/* Noticias sobre fracking y sismos asociados -> mismo componente
+          Noticias.jsx que usa Sidebar.jsx (Deforestacion), pero SIN
+          distincion de cuenca (pedido de Valentina): un solo bloque fijo,
+          igual sea cual sea la cuenca elegida en el TopBar, paginado de a 2
+          en vez de los 4 que usa Deforestacion (porTanda=2). */}
+      <Noticias titulo="Noticias destacadas" noticias={noticias} cargando={cargandoNoticias} paginar porTanda={2} />
     </aside>
   );
 }

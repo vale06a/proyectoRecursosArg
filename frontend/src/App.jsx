@@ -9,6 +9,8 @@ import HidrocarburosSidebar from './components/HidrocarburosSidebar';
 import MapaHidrocarburos from './components/MapaHidrocarburos';
 import FuentesModalHidrocarburos from './components/FuentesModalHidrocarburos';
 import LeyesModalHidrocarburos from './components/LeyesModalHidrocarburos';
+import GraficoModal from './components/GraficoModal';
+import GraficoModalHidrocarburos from './components/GraficoModalHidrocarburos';
 import {
   getAnios,
   getDeforestacion,
@@ -22,6 +24,7 @@ import {
   getHidrocarburosRango,
   getHidrocarburosPozos,
   getHidrocarburosSismos,
+  getHidrocarburosNoticias,
 } from './api/client';
 import { normalizarProvincia } from './utils/normalizarProvincia';
 import { mezclarArray } from './utils/mezclarArray';
@@ -51,6 +54,7 @@ export default function App() {
   const [departamentos, setDepartamentos] = useState(null);
   const [mostrarFuentes, setMostrarFuentes] = useState(false);
   const [mostrarLeyes, setMostrarLeyes] = useState(false);
+  const [mostrarGrafico, setMostrarGrafico] = useState(false);
   const [totalesRango, setTotalesRango] = useState(null);
   const [cargandoTotales, setCargandoTotales] = useState(false);
   const [totalesOficialesRango, setTotalesOficialesRango] = useState(null);
@@ -98,11 +102,13 @@ export default function App() {
   const [hidroPozos, setHidroPozos] = useState(null);
   const [hidroSismos, setHidroSismos] = useState(null);
   const [hidroCuencasData, setHidroCuencasData] = useState([]); // detalle (/rango) de la cuenca elegida, o de TODAS
+  const [noticiasHidro, setNoticiasHidro] = useState(null);
   const [cargandoHidroInicial, setCargandoHidroInicial] = useState(false);
   const [cargandoHidroDetalle, setCargandoHidroDetalle] = useState(false);
   const [errorHidro, setErrorHidro] = useState(null);
   const [mostrarFuentesHidro, setMostrarFuentesHidro] = useState(false);
   const [mostrarLeyesHidro, setMostrarLeyesHidro] = useState(false);
+  const [mostrarGraficoHidro, setMostrarGraficoHidro] = useState(false);
 
   // limites de provincias (IGN) como fondo de contexto - archivo estatico
   // opcional en public/limites-argentina.geojson, si no esta el mapa sigue
@@ -278,12 +284,14 @@ export default function App() {
       getHidrocarburosCuencas(controller.signal),
       getHidrocarburosPozos(controller.signal),
       getHidrocarburosSismos(controller.signal),
+      getHidrocarburosNoticias(controller.signal).catch(() => null),
     ])
-      .then(([resumen, pozos, sismos]) => {
+      .then(([resumen, pozos, sismos, noticiasData]) => {
         setCuencasHidro(resumen.cuencas);
         setAniosHidro(resumen.aniosDisponibles);
         setHidroPozos(pozos);
         setHidroSismos(sismos);
+        setNoticiasHidro(noticiasData);
         if (resumen.aniosDisponibles?.length) {
           // Rango predeterminado 2009-2025 (pedido por Valentina): 2025 es el
           // ultimo año con datos completos, a diferencia del ultimo año de la
@@ -370,6 +378,7 @@ export default function App() {
   // mapa (pedido de Valentina, con color gris y tooltip al pasar el cursor)
   // pero no tiene sentido poder "filtrar" por algo sin datos.
   const cuencasHidroSelector = useMemo(() => cuencasHidro.filter((c) => c.activa), [cuencasHidro]);
+  const cuencasConFractura = useMemo(() => cuencasHidro.filter((c) => c.tieneFractura), [cuencasHidro]);
 
   const { totalAcumulado, hectareasAnio } = useMemo(() => {
     if (!totalesRango) return { totalAcumulado: null, hectareasAnio: null };
@@ -388,6 +397,7 @@ export default function App() {
     oficialAniosParcial,
     oficialProvinciasParcial,
     oficialAnioHastaEsPropio,
+    oficialAnioHastaUnidad,
     oficialAniosSinDatoOficial,
     oficialRangoAmpliado,
     oficialDesdeEfectivo,
@@ -404,6 +414,7 @@ export default function App() {
         oficialAniosParcial: [],
         oficialProvinciasParcial: [],
         oficialAnioHastaEsPropio: false,
+        oficialAnioHastaUnidad: null,
         oficialAniosSinDatoOficial: [],
         oficialRangoAmpliado: false,
         oficialDesdeEfectivo: null,
@@ -443,6 +454,15 @@ export default function App() {
       // sidebar usa esto para mostrar "Sin datos" en vez de ese numero
       // sustituido.
       oficialAnioHastaEsPropio: totalesOficialesRango.anio_hasta_fuente === 'propio',
+      // "Solo año {hasta}" cuando ese anio puntual cae DENTRO de una unidad
+      // multi-anio (ej. 2012 dentro de "2011-2013"): el backend ya amplio el
+      // numero a la unidad completa (anio_hasta_fuente==='oficial_ampliado',
+      // ver mas arriba) en vez de mostrar "Sin datos" -> este objeto
+      // ({etiqueta, inicio, fin}) le dice al sidebar que rango representa en
+      // verdad ese numero, para el titulo y el aviso de abajo (mismo patron
+      // que oficialRangoAmpliado/oficialUnidadesInvolucradas, pero para el
+      // recuadro de "Solo año", no el de "Acumulado").
+      oficialAnioHastaUnidad: totalesOficialesRango.anio_hasta_unidad || null,
       // Anios del rango EFECTIVO (ver mas abajo) sin ningun dato oficial, ni
       // anual ni de unidad multi-anio -> ahi el Acumulado va "Sin datos".
       oficialAniosSinDatoOficial: totalesOficialesRango.anios_sin_dato_oficial || [],
@@ -565,6 +585,12 @@ export default function App() {
 
   const noticiasSeleccion = useMemo(() => elegirNoticias(provincia), [noticias, provincia]);
 
+  // A diferencia de noticiasSeleccion (Deforestacion, por provincia), estas
+  // van SIN distincion de cuenca -> pedido de Valentina, un solo bloque fijo
+  // al final del sidebar de Hidrocarburos, igual para cualquier cuenca
+  // elegida en el TopBar (no se filtran ni se mezclan al azar).
+  const noticiasHidroSeleccion = noticiasHidro?.noticias || [];
+
   const mapa = (
     <MapView
       rangoLabel={`${desde}-${hasta}`}
@@ -574,6 +600,7 @@ export default function App() {
       departamentos={departamentos}
       cargando={cargandoMapa}
       error={errorMapa}
+      activo={modulo !== 'hidrocarburos'}
     />
   );
 
@@ -600,6 +627,7 @@ export default function App() {
             onAnioBChange={setAnioB}
             onFuentesClick={() => (modulo === 'hidrocarburos' ? setMostrarFuentesHidro(true) : setMostrarFuentes(true))}
             onLeyesClick={() => (modulo === 'hidrocarburos' ? setMostrarLeyesHidro(true) : setMostrarLeyes(true))}
+            onGraficoClick={() => (modulo === 'hidrocarburos' ? setMostrarGraficoHidro(true) : setMostrarGrafico(true))}
             modulo={modulo}
             onModuloChange={setModulo}
             cuencasHidro={cuencasHidroSelector}
@@ -614,108 +642,138 @@ export default function App() {
             onHidroAnioBChange={handleHidroAnioBChange}
           />
           <div className="flex flex-1 overflow-hidden">
-            {modulo === 'hidrocarburos' ? (
-              <>
-                <HidrocarburosSidebar
-                  cuencasData={hidroCuencasData}
-                  cargando={cargandoHidroInicial || cargandoHidroDetalle}
-                  recurso={recursoHidro}
-                  esTotalNacional={cuencaSeleccionada === 'TODAS'}
+            {/* Hidrocarburos y Deforestacion (esta ultima con o sin
+                Comparacion) quedan SIEMPRE montados a la vez -> el que no
+                esta activo se oculta con CSS ("hidden", display:none) en vez
+                de desmontarse como antes. Cambiar de modulo desmontaba y
+                volvia a montar todo un <MapContainer> de Leaflet entero
+                (aunque el geojson ya estuviera en cache y no hiciera falta
+                ningun pedido de red), lo que se sentia como una demora de
+                mas o menos 1,5s -> con esto el cambio es instantaneo, a
+                costa de mantener 2 mapas en memoria en vez de 1. No hace
+                falta preservar el zoom/paneo de cuando quedo cada modulo
+                (pedido de Valentina), asi que el mapa que se vuelve a
+                mostrar siempre reencuadra su geojson actual (ver prop
+                "activo" en MapView.jsx/MapaHidrocarburos.jsx). */}
+            <div className={`flex flex-1 overflow-hidden ${modulo === 'hidrocarburos' ? '' : 'hidden'}`}>
+              <HidrocarburosSidebar
+                cuencasData={hidroCuencasData}
+                cargando={cargandoHidroInicial || cargandoHidroDetalle}
+                recurso={recursoHidro}
+                esTotalNacional={cuencaSeleccionada === 'TODAS'}
+                noticias={noticiasHidroSeleccion}
+                cargandoNoticias={cargandoHidroInicial || !noticiasHidro}
+              />
+              <main className="flex-1">
+                <MapaHidrocarburos
+                  limites={limites}
+                  pozosGeojson={hidroPozos}
+                  sismosGeojson={hidroSismos}
+                  cuencas={cuencasHidro}
+                  cuencasSeleccionadas={cuencaSeleccionada === 'TODAS' ? [] : [cuencaSeleccionada]}
+                  anioA={hidroAnioA}
+                  anioB={hidroAnioB}
+                  cargando={cargandoHidroInicial}
+                  activo={modulo === 'hidrocarburos'}
                 />
-                <main className="flex-1">
-                  <MapaHidrocarburos
-                    limites={limites}
-                    pozosGeojson={hidroPozos}
-                    sismosGeojson={hidroSismos}
-                    cuencas={cuencasHidro}
-                    cuencasSeleccionadas={cuencaSeleccionada === 'TODAS' ? [] : [cuencaSeleccionada]}
-                    cargando={cargandoHidroInicial}
+              </main>
+            </div>
+            <div className={`flex flex-1 overflow-hidden ${modulo === 'hidrocarburos' ? 'hidden' : ''}`}>
+              {modoComparacion ? (
+                <>
+                  <SidebarComparacion
+                    provincia={provincia}
+                    anioA={anioA}
+                    anioB={anioB}
+                    hectareasA={hectareasComparacionA}
+                    hectareasB={hectareasComparacionB}
+                    cargando={!totales}
+                    temperaturaA={temperaturaA}
+                    temperaturaB={temperaturaB}
+                    temperaturaVariacion={temperaturaVariacionComparacion}
+                    cargandoTemperatura={!temperaturas}
+                    noticias={noticiasSeleccion}
+                    cargandoNoticias={!noticias}
                   />
-                </main>
-              </>
-            ) : modoComparacion ? (
-              <>
-                <SidebarComparacion
-                  provincia={provincia}
-                  anioA={anioA}
-                  anioB={anioB}
-                  hectareasA={hectareasComparacionA}
-                  hectareasB={hectareasComparacionB}
-                  cargando={!totales}
-                  temperaturaA={temperaturaA}
-                  temperaturaB={temperaturaB}
-                  temperaturaVariacion={temperaturaVariacionComparacion}
-                  cargandoTemperatura={!temperaturas}
-                  noticias={noticiasSeleccion}
-                  cargandoNoticias={!noticias}
-                />
-                <main className="flex-1 grid grid-cols-2 gap-px bg-terra-border overflow-hidden">
-                  <MapView
-                    rangoLabel={`año ${anioA}`}
-                    titulo={`Año ${anioA}`}
-                    capaKey={`comparacionA-${capaVersionA}-${provincia}`}
-                    geojson={geojsonAFiltrado}
-                    limites={limites}
-                    departamentos={departamentos}
-                    cargando={cargandoComparacionA}
-                    error={errorComparacionA}
+                  <main className="flex-1 grid grid-cols-2 gap-px bg-terra-border overflow-hidden">
+                    <MapView
+                      rangoLabel={`año ${anioA}`}
+                      titulo={`Año ${anioA}`}
+                      capaKey={`comparacionA-${capaVersionA}-${provincia}`}
+                      geojson={geojsonAFiltrado}
+                      limites={limites}
+                      departamentos={departamentos}
+                      cargando={cargandoComparacionA}
+                      error={errorComparacionA}
+                      activo={modulo !== 'hidrocarburos'}
+                    />
+                    <MapView
+                      rangoLabel={`año ${anioB}`}
+                      titulo={`Año ${anioB}`}
+                      capaKey={`comparacionB-${capaVersionB}-${provincia}`}
+                      geojson={geojsonBFiltrado}
+                      limites={limites}
+                      departamentos={departamentos}
+                      cargando={cargandoComparacionB}
+                      error={errorComparacionB}
+                      activo={modulo !== 'hidrocarburos'}
+                    />
+                  </main>
+                </>
+              ) : (
+                <>
+                  <Sidebar
+                    provincia={provincia}
+                    desde={desde || '—'}
+                    hasta={hasta || '—'}
+                    totalHectareasAcumulado={totalAcumulado}
+                    hectareasAnio={hectareasAnio}
+                    cargando={cargandoTotales || !totalesRango}
+                    oficialTotalHectareasAcumulado={oficialAcumulado}
+                    oficialHectareasAnio={oficialAnioHasta}
+                    oficialAniosSinCobertura={oficialAniosSinCobertura}
+                    oficialAniosParcial={oficialAniosParcial}
+                    oficialProvinciasParcial={oficialProvinciasParcial}
+                    oficialAnioHastaEsPropio={oficialAnioHastaEsPropio}
+                    oficialAnioHastaUnidad={oficialAnioHastaUnidad}
+                    oficialAniosSinDatoOficial={oficialAniosSinDatoOficial}
+                    oficialRangoAmpliado={oficialRangoAmpliado}
+                    oficialDesdeEfectivo={oficialDesdeEfectivo}
+                    oficialHastaEfectivo={oficialHastaEfectivo}
+                    oficialUnidadesInvolucradas={oficialUnidadesInvolucradas}
+                    oficialProvinciasEstimadas={oficialProvinciasEstimadas}
+                    oficialAniosEstimacion={oficialAniosEstimacion}
+                    cargandoOficial={cargandoOficiales || !totalesOficialesRango}
+                    temperaturaHasta={temperaturaHasta}
+                    temperaturaDesde={temperaturaDesde}
+                    temperaturaVariacion={temperaturaVariacion}
+                    cargandoTemperatura={!temperaturas}
+                    noticias={noticiasSeleccion}
+                    cargandoNoticias={!noticias}
                   />
-                  <MapView
-                    rangoLabel={`año ${anioB}`}
-                    titulo={`Año ${anioB}`}
-                    capaKey={`comparacionB-${capaVersionB}-${provincia}`}
-                    geojson={geojsonBFiltrado}
-                    limites={limites}
-                    departamentos={departamentos}
-                    cargando={cargandoComparacionB}
-                    error={errorComparacionB}
-                  />
-                </main>
-              </>
-            ) : (
-              <>
-                <Sidebar
-                  provincia={provincia}
-                  desde={desde || '—'}
-                  hasta={hasta || '—'}
-                  totalHectareasAcumulado={totalAcumulado}
-                  hectareasAnio={hectareasAnio}
-                  cargando={cargandoTotales || !totalesRango}
-                  oficialTotalHectareasAcumulado={oficialAcumulado}
-                  oficialHectareasAnio={oficialAnioHasta}
-                  oficialAniosSinCobertura={oficialAniosSinCobertura}
-                  oficialAniosParcial={oficialAniosParcial}
-                  oficialProvinciasParcial={oficialProvinciasParcial}
-                  oficialAnioHastaEsPropio={oficialAnioHastaEsPropio}
-                  oficialAniosSinDatoOficial={oficialAniosSinDatoOficial}
-                  oficialRangoAmpliado={oficialRangoAmpliado}
-                  oficialDesdeEfectivo={oficialDesdeEfectivo}
-                  oficialHastaEfectivo={oficialHastaEfectivo}
-                  oficialUnidadesInvolucradas={oficialUnidadesInvolucradas}
-                  oficialProvinciasEstimadas={oficialProvinciasEstimadas}
-                  oficialAniosEstimacion={oficialAniosEstimacion}
-                  cargandoOficial={cargandoOficiales || !totalesOficialesRango}
-                  temperaturaHasta={temperaturaHasta}
-                  temperaturaDesde={temperaturaDesde}
-                  temperaturaVariacion={temperaturaVariacion}
-                  cargandoTemperatura={!temperaturas}
-                  noticias={noticiasSeleccion}
-                  cargandoNoticias={!noticias}
-                />
-                <main className="flex-1">{mapa}</main>
-              </>
-            )}
+                  <main className="flex-1">{mapa}</main>
+                </>
+              )}
+            </div>
           </div>
 
       {modulo === 'hidrocarburos' ? (
         <>
           <FuentesModalHidrocarburos abierto={mostrarFuentesHidro} onCerrar={() => setMostrarFuentesHidro(false)} />
           <LeyesModalHidrocarburos abierto={mostrarLeyesHidro} onCerrar={() => setMostrarLeyesHidro(false)} />
+          <GraficoModalHidrocarburos
+            abierto={mostrarGraficoHidro}
+            onCerrar={() => setMostrarGraficoHidro(false)}
+            cuencasConFractura={cuencasConFractura}
+            cuencaInicial={cuencaSeleccionada}
+            aniosHidro={aniosHidro}
+          />
         </>
       ) : (
         <>
           <FuentesModal abierto={mostrarFuentes} onCerrar={() => setMostrarFuentes(false)} />
           <LeyesModal abierto={mostrarLeyes} onCerrar={() => setMostrarLeyes(false)} />
+          <GraficoModal abierto={mostrarGrafico} onCerrar={() => setMostrarGrafico(false)} provinciaInicial={provincia} />
         </>
       )}
 

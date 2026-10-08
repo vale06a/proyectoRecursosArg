@@ -10,7 +10,9 @@
     "build:totales": "node scripts/build-totales.js",
     "build:temperaturas": "node scripts/build-temperaturas.js",
     "build:noticias": "node scripts/build-noticias.js",
-    "build:hidrocarburos": "node scripts/build-hidrocarburos.js"
+    "build:noticias-hidrocarburos": "node scripts/build-noticias-hidrocarburos.js",
+    "build:hidrocarburos": "node scripts/build-hidrocarburos.js",
+    "build:departamentos-confirmados": "node scripts/build-departamentos-confirmados.js"
   },
   "keywords": [],
   "author": "",

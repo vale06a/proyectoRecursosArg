@@ -50,15 +50,58 @@ function sismoOnEachFeature(feature, layer) {
   );
 }
 
-function AjustarVista({ geojson }) {
+// activo: igual tratamiento que AjustarVista en MapView.jsx -> Deforestacion
+// e Hidrocarburos quedan siempre montados (ver App.jsx), el que no esta
+// activo se oculta con CSS en vez de desmontarse, asi que hay que avisarle a
+// Leaflet (invalidateSize) y reajustar la vista cada vez que este mapa vuelve
+// a mostrarse.
+function AjustarVista({ geojson, activo = true }) {
   const map = useMap();
   useEffect(() => {
+    if (!activo) return;
+    map.invalidateSize();
     if (!geojson?.features?.length) return;
     const layer = L.geoJSON(geojson);
     const bounds = layer.getBounds();
     if (bounds.isValid()) map.fitBounds(bounds, { padding: [30, 30] });
-  }, [geojson, map]);
+  }, [geojson, map, activo]);
   return null;
+}
+
+// Mismos controles de zoom (lupa +/-) que ya tiene el mapa de Deforestacion
+// (ver ControlesZoom en MapView.jsx) -> pedido de Valentina, uniformar los
+// dos mapas. Va DENTRO de MapContainer para poder usar useMap() y llamar
+// zoomIn()/zoomOut() sobre la instancia real de Leaflet.
+function ControlesZoom() {
+  const map = useMap();
+  return (
+    <div className="absolute bottom-4 right-4 z-[1000] flex gap-1.5">
+      <button
+        type="button"
+        onClick={() => map.zoomIn()}
+        title="Acercar"
+        aria-label="Acercar mapa"
+        className="flex h-8 w-8 items-center justify-center rounded-md border border-terra-border bg-terra-panel text-terra-text shadow hover:bg-terra-card"
+      >
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <circle cx="6.8" cy="6.8" r="4.3" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M14 14l-3.8-3.8M6.8 4.7v4.2M4.7 6.8h4.2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        onClick={() => map.zoomOut()}
+        title="Alejar"
+        aria-label="Alejar mapa"
+        className="flex h-8 w-8 items-center justify-center rounded-md border border-terra-border bg-terra-panel text-terra-text shadow hover:bg-terra-card"
+      >
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <circle cx="6.8" cy="6.8" r="4.3" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M14 14l-3.8-3.8M4.7 6.8h4.2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+    </div>
+  );
 }
 
 export default function MapaHidrocarburos({
@@ -67,18 +110,38 @@ export default function MapaHidrocarburos({
   sismosGeojson,
   cuencas, // resumen liviano de /hidrocarburos/cuencas (todas, incluidas las en cero)
   cuencasSeleccionadas, // claves elegidas en el TopBar, [] = todas
+  anioA, // rango elegido en el TopBar (RANGO Año A / Año B) -> antes este
+  anioB, // componente lo ignoraba por completo y el mapa siempre mostraba
+  // TODOS los pozos/sismos de TODOS los años sin importar el rango elegido,
+  // mientras el sidebar y "Ver Gráfico" si lo respetaban (pedido de
+  // Valentina: el mapa no se actualizaba con el filtro de años). Tanto
+  // pozos como sismos ya traen su propio "anio" por feature (ver
+  // build-hidrocarburos.js), asi que el filtro se hace aca mismo, sin pedir
+  // nada nuevo al backend.
   cargando,
+  activo = true,
 }) {
-  const hayFiltro = cuencasSeleccionadas?.length > 0;
+  const hayFiltroCuenca = cuencasSeleccionadas?.length > 0;
+  const hayFiltroAnio = anioA !== undefined && anioA !== '' && anioB !== undefined && anioB !== '';
+  const anioAN = Number(anioA);
+  const anioBN = Number(anioB);
+  const dentroDelRango = (anioFeature) => {
+    if (!hayFiltroAnio) return true;
+    const a = Number(anioFeature);
+    return !Number.isNaN(a) && a >= anioAN && a <= anioBN;
+  };
 
   const pozosFiltrados = useMemo(() => {
     if (!pozosGeojson) return null;
-    if (!hayFiltro) return pozosGeojson;
     return {
       ...pozosGeojson,
-      features: pozosGeojson.features.filter((f) => cuencasSeleccionadas.includes((f.properties?.cuenca || '').toUpperCase())),
+      features: pozosGeojson.features.filter(
+        (f) =>
+          (!hayFiltroCuenca || cuencasSeleccionadas.includes((f.properties?.cuenca || '').toUpperCase())) &&
+          dentroDelRango(f.properties?.anio),
+      ),
     };
-  }, [pozosGeojson, hayFiltro, cuencasSeleccionadas]);
+  }, [pozosGeojson, hayFiltroCuenca, cuencasSeleccionadas, hayFiltroAnio, anioAN, anioBN]);
 
   // Sismos: solo se pintan los "asociados", es decir los candidatos a
   // sismicidad inducida (mismo criterio que la caja "Sismos asociados" del
@@ -86,16 +149,16 @@ export default function MapaHidrocarburos({
   // la fractura, mostrar los 299 sin distincion exageraba la asociacion.
   const sismosFiltrados = useMemo(() => {
     if (!sismosGeojson) return null;
-    const soloAsociados = {
-      ...sismosGeojson,
-      features: sismosGeojson.features.filter((f) => f.properties?.candidatoInducido),
-    };
-    if (!hayFiltro) return soloAsociados;
     return {
-      ...soloAsociados,
-      features: soloAsociados.features.filter((f) => cuencasSeleccionadas.includes((f.properties?.cuenca || '').toUpperCase())),
+      ...sismosGeojson,
+      features: sismosGeojson.features.filter(
+        (f) =>
+          f.properties?.candidatoInducido &&
+          (!hayFiltroCuenca || cuencasSeleccionadas.includes((f.properties?.cuenca || '').toUpperCase())) &&
+          dentroDelRango(f.properties?.anio),
+      ),
     };
-  }, [sismosGeojson, hayFiltro, cuencasSeleccionadas]);
+  }, [sismosGeojson, hayFiltroCuenca, cuencasSeleccionadas, hayFiltroAnio, anioAN, anioBN]);
 
   // Cuencas sin geometria de pozos (Cuyana/Noroeste, ver nota_ubicacion de
   // hidrocarburos.json): se marcan con un circulo en su ubicacion
@@ -108,9 +171,9 @@ export default function MapaHidrocarburos({
   const cuencasVisibles = useMemo(() => {
     if (!cuencas) return [];
     return cuencas.filter(
-      (c) => c.activa && !c.excluirDelMapa && c.ubicacion && (!hayFiltro || cuencasSeleccionadas.includes(c.clave)),
+      (c) => c.activa && !c.excluirDelMapa && c.ubicacion && (!hayFiltroCuenca || cuencasSeleccionadas.includes(c.clave)),
     );
-  }, [cuencas, hayFiltro, cuencasSeleccionadas]);
+  }, [cuencas, hayFiltroCuenca, cuencasSeleccionadas]);
 
   return (
     // z-0 ademas de "relative": crea un contexto de apilamiento propio para
@@ -128,11 +191,21 @@ export default function MapaHidrocarburos({
         {limites && <GeoJSON data={limites} style={estiloLimites} />}
 
         {pozosFiltrados && (
-          <GeoJSON key={`pozos-${cuencasSeleccionadas.join(',')}`} data={pozosFiltrados} pointToLayer={pozoPointToLayer} onEachFeature={pozoOnEachFeature} />
+          <GeoJSON
+            key={`pozos-${cuencasSeleccionadas.join(',')}-${anioA}-${anioB}`}
+            data={pozosFiltrados}
+            pointToLayer={pozoPointToLayer}
+            onEachFeature={pozoOnEachFeature}
+          />
         )}
 
         {sismosFiltrados && (
-          <GeoJSON key={`sismos-${cuencasSeleccionadas.join(',')}`} data={sismosFiltrados} pointToLayer={sismoPointToLayer} onEachFeature={sismoOnEachFeature} />
+          <GeoJSON
+            key={`sismos-${cuencasSeleccionadas.join(',')}-${anioA}-${anioB}`}
+            data={sismosFiltrados}
+            pointToLayer={sismoPointToLayer}
+            onEachFeature={sismoOnEachFeature}
+          />
         )}
 
         {cuencasVisibles.map((c) => (
@@ -161,7 +234,8 @@ export default function MapaHidrocarburos({
           </CircleMarker>
         ))}
 
-        <AjustarVista geojson={hayFiltro ? pozosFiltrados : limites} />
+        <AjustarVista geojson={hayFiltroCuenca || hayFiltroAnio ? pozosFiltrados : limites} activo={activo} />
+        <ControlesZoom />
       </MapContainer>
 
       <div className="absolute bottom-4 left-4 z-[1000] rounded-md border border-terra-border bg-terra-panel px-3 py-2 shadow text-terra-text">

@@ -44,19 +44,24 @@ function colorPorGravedad(haPorAnio) {
 // desde/hasta que ya vienen en las properties), no el acumulado crudo: asi
 // seleccionar 2 años o 17 años no cambia el color de un mismo ritmo de
 // deforestacion.
-function estiloFeature() {
-  return (feature) => {
-    const p = feature.properties || {};
-    const hectareas = p.hectareas || 0;
-    const anios = p.desde != null && p.hasta != null ? Number(p.hasta) - Number(p.desde) + 1 : 1;
-    const haPorAnio = anios > 0 ? hectareas / anios : hectareas;
-    const color = colorPorGravedad(haPorAnio);
-    return {
-      color,
-      weight: 1,
-      fillColor: color,
-      fillOpacity: 0.55,
-    };
+// Funcion ya resuelta (no una fabrica): mantiene SIEMPRE la misma identidad
+// de referencia entre renders. Antes `estiloFeature()` se llamaba inline en
+// el JSX y devolvia una funcion nueva en cada render -> react-leaflet mira la
+// identidad de `style` y, si cambia, vuelve a aplicar .setStyle() a TODOS los
+// departamentos ya dibujados aunque el resultado sea exactamente igual (por
+// ejemplo, en cada re-render mientras cargandoMapa pasa de true a false). Ver
+// 2.2 de la revision general.
+function estiloFeature(feature) {
+  const p = feature.properties || {};
+  const hectareas = p.hectareas || 0;
+  const anios = p.desde != null && p.hasta != null ? Number(p.hasta) - Number(p.desde) + 1 : 1;
+  const haPorAnio = anios > 0 ? hectareas / anios : hectareas;
+  const color = colorPorGravedad(haPorAnio);
+  return {
+    color,
+    weight: 1,
+    fillColor: color,
+    fillOpacity: 0.55,
   };
 }
 
@@ -79,6 +84,26 @@ const estiloDepartamentos = {
   interactive: false,
 };
 
+// Contorno de provincia, pedido de Valentina (antes casi no se notaba: el
+// trazo de estiloLimites de arriba es casi del mismo tono que su propio
+// relleno, y ademas queda TAPADO por los trazos de departamento y del
+// choropleth de deforestacion, que se dibujan despues/encima). En vez de
+// tocar estiloLimites (sigue haciendo su trabajo de relleno de fondo del
+// pais, capa de mas abajo), esto es una SEGUNDA capa con la misma geometria
+// de limites, sin relleno (fillOpacity 0) y dibujada AL FINAL -> por encima
+// de departamentos y del choropleth, para que el contorno azul se vea
+// siempre entero en vez de competir con lo que haya debajo. Mismo azul que
+// ya se usa en Hidrocarburos (AZUL_POZO/Petroleo, #3987e5 en MapaHidrocarburos.jsx/
+// GraficoModalHidrocarburos.jsx) para no inventar un segundo azul de
+// referencia en la app.
+const estiloContornoProvincias = {
+  color: '#3987e5',
+  weight: 1.5,
+  opacity: 0.9,
+  fillOpacity: 0,
+  interactive: false,
+};
+
 // "Imagen satelital": aclara que el numero de este tooltip (por
 // departamento, al pasar el cursor por el mapa) sale de la estimacion
 // satelital (Hansen/GFW), no del dato oficial de UMSEF que se ve en el
@@ -95,19 +120,32 @@ function onEachFeature(feature, layer) {
   const rango = p.desde === p.hasta ? p.hasta : `${p.desde}–${p.hasta}`;
   layer.bindTooltip(
     `<strong>${p.departamento}</strong>, ${p.provincia}<br/>${hectareas} ha (${rango})` +
-      `<div style="margin-top:4px;font-size:10px;color:#666;">Imagen satelital</div>`,
+      `<div style="margin-top:4px;font-size:10px;color:#666;">Estimación satelital</div>`,
     { sticky: true },
   );
 }
 
-function AjustarVista({ geojson }) {
+// activo: Deforestacion e Hidrocarburos ahora quedan SIEMPRE montados (ver
+// App.jsx) -> el que no esta activo se oculta con CSS (display:none) en vez
+// de desmontarse, para no pagar de nuevo el costo de inicializar Leaflet y
+// redibujar todos los poligonos cada vez que Valentina cambia de modulo
+// (antes tardaba ~1,5s en percibirse, aunque el geojson ya estuviera en
+// cache y no hiciera falta ningun pedido de red nuevo). Mientras un mapa
+// esta oculto, Leaflet no sabe su tamaño real -> apenas vuelve a estar
+// activo hay que avisarle (invalidateSize) y recien ahi reajustar la vista;
+// no hace falta preservar el zoom/paneo que tenia antes de ocultarse
+// (pedido de Valentina), asi que siempre se vuelve a encuadrar el geojson
+// actual, igual que lo hacia el remontaje viejo.
+function AjustarVista({ geojson, activo = true }) {
   const map = useMap();
   useEffect(() => {
+    if (!activo) return;
+    map.invalidateSize();
     if (!geojson?.features?.length) return;
     const layer = L.geoJSON(geojson);
     const bounds = layer.getBounds();
     if (bounds.isValid()) map.fitBounds(bounds, { padding: [30, 30] });
-  }, [geojson, map]);
+  }, [geojson, map, activo]);
   return null;
 }
 
@@ -159,6 +197,7 @@ export default function MapView({
   cargando,
   error,
   titulo,
+  activo = true,
 }) {
   const hayDatos = Boolean(geojson?.features?.length);
 
@@ -189,9 +228,12 @@ export default function MapView({
         {limites && <GeoJSON data={limites} style={estiloLimites} />}
         {departamentos && <GeoJSON data={departamentos} style={estiloDepartamentos} />}
         {geojson && (
-          <GeoJSON key={capaKey} data={geojson} style={estiloFeature()} onEachFeature={onEachFeature} />
+          <GeoJSON key={capaKey} data={geojson} style={estiloFeature} onEachFeature={onEachFeature} />
         )}
-        <AjustarVista geojson={geojson} />
+        {/* Contorno de provincia por encima de todo lo anterior -> ver
+            comentario de estiloContornoProvincias. */}
+        {limites && <GeoJSON data={limites} style={estiloContornoProvincias} />}
+        <AjustarVista geojson={geojson} activo={activo} />
         <ControlesZoom />
       </MapContainer>
 

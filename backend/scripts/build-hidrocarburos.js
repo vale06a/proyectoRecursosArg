@@ -27,6 +27,33 @@ const DIR_SALIDA = path.join(__dirname, '..', 'data');
 // a este piso, en vez de solo ocultarla en el selector.
 const ANIO_MINIMO = 2009;
 
+// "candidato a inducido" en sismos_emsc_unificado.csv viene marcado SOLO por
+// profundidad (3-15km de profundidad = candidato; sismos de subduccion a
+// 100-600km quedan afuera), sin chequear la distancia real a ningun pozo de
+// fractura. Validado con Valentina (17/10): midiendo esa distancia, el 21%
+// de los "candidatos" quedaban a mas de 50km del pozo mas cercano de su
+// cuenca (hasta 278km en Austral) - fisicamente imposible de atribuir al
+// fracking. La literatura sobre sismicidad inducida ubica la gran mayoria de
+// los casos a pocos km del pozo, y el caso documentado mas extremo (fallas
+// conectadas que propagan presion a distancia, un hallazgo excepcional, no
+// lo tipico) llega a "decenas de km", citado como maximo ~50km (ver
+// Clarke et al. 2019, Newcastle University / Seismological Research
+// Letters). Por eso se suma este segundo filtro: "candidato a inducido" para
+// el mapa y las estadisticas de la app exige AMBAS cosas (profundidad Y
+// estar a <=50km de un pozo real de su cuenca), no solo la primera.
+const UMBRAL_DISTANCIA_INDUCIDO_KM = 50;
+
+// Distancia entre dos puntos geograficos (formula de Haversine), en km.
+function haversineKm(lat1, lon1, lat2, lon2) {
+  const R = 6371;
+  const toRad = (g) => (g * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
+
 function leerCSV(nombreArchivo) {
   const ruta = path.join(DIR_FUENTES, nombreArchivo);
   const texto = fs.readFileSync(ruta, 'utf8').replace(/^\uFEFF/, ''); // saca el BOM
@@ -79,12 +106,69 @@ function calcularCentroidesDesdePozos() {
   return centroides;
 }
 
+// Lista de pozos (lat/lon) por cuenca, para calcular -mas abajo- la
+// distancia de cada sismo al pozo real mas cercano (no solo al centroide:
+// una cuenca puede tener pozos dispersos en un radio grande, asi que el
+// centroide no sirve para decidir "que tan lejos" esta un sismo puntual).
+function calcularPozosPorCuenca() {
+  const ruta = path.join(DIR_FUENTES, 'pozos_para_mapa_finalFinal.geojson');
+  const geojson = JSON.parse(fs.readFileSync(ruta, 'utf8'));
+  const porCuenca = new Map(); // clave -> [{ lat, lon }]
+
+  for (const feature of geojson.features) {
+    if (!feature.geometry || feature.geometry.type !== 'Point') continue;
+    const props = feature.properties || {};
+    const clave = normalizarClave(props.cuenca);
+    const [lon, lat] = feature.geometry.coordinates;
+    if (!porCuenca.has(clave)) porCuenca.set(clave, []);
+    porCuenca.get(clave).push({ lat, lon });
+  }
+  return porCuenca;
+}
+
+// Distancia (km) de un punto al pozo mas cercano de su misma cuenca, o null
+// si esa cuenca no tiene ningun pozo georreferenciado (Cuyana/Noroeste/etc,
+// que no tienen fractura real -> no hay con que comparar).
+function distanciaAlPozoMasCercano(lat, lon, clave, pozosPorCuenca) {
+  const pozos = pozosPorCuenca.get(clave);
+  if (!pozos || pozos.length === 0) return null;
+  let minimo = Infinity;
+  for (const p of pozos) {
+    const d = haversineKm(lat, lon, p.lat, p.lon);
+    if (d < minimo) minimo = d;
+  }
+  return redondear(minimo, 1);
+}
+
 function main() {
   const produccion = leerCSV('produccion_anualgaspet_por_cuenca.csv');
   const reservas = leerCSV('reservas_por_cuenca.csv');
   const fractura = leerCSV('fractura_por_cuenca_anio.csv');
-  const sismos = leerCSV('sismos_por_cuenca_anio_corregido.csv');
   const centroidesPozos = calcularCentroidesDesdePozos();
+  const pozosPorCuenca = calcularPozosPorCuenca();
+
+  // sismos_por_cuenca_anio_corregido.csv (agregado por cuenca/año) ya no se
+  // lee aca: se verifico que es exactamente la agregacion directa de
+  // sismos_emsc_unificado.csv (0 diferencias en los 27 pares cuenca/año), asi
+  // que se recalcula una sola vez a partir del detalle, con el filtro de
+  // distancia aplicado -> el mapa (sismosGeojson, mas abajo) y estas
+  // estadisticas por año quedan siempre consistentes entre si, en vez de
+  // depender de mantener sincronizados dos archivos.
+  let filasDescartadasPorDistancia = 0;
+  const sismosCrudos = leerCSV('sismos_emsc_unificado.csv');
+  const sismosDetalle = sismosCrudos
+    .filter((f) => num(f.anio) >= ANIO_MINIMO)
+    .map((f) => {
+      const clave = normalizarClave(f.cuenca);
+      const distanciaPozoMasCercanoKm = distanciaAlPozoMasCercano(num(f.lat), num(f.lon), clave, pozosPorCuenca);
+      const candidatoInducidoProfundidad = f.candidato_inducido === 'True';
+      const candidatoInducido =
+        candidatoInducidoProfundidad &&
+        distanciaPozoMasCercanoKm !== null &&
+        distanciaPozoMasCercanoKm <= UMBRAL_DISTANCIA_INDUCIDO_KM;
+      if (candidatoInducidoProfundidad && !candidatoInducido) filasDescartadasPorDistancia += 1;
+      return { ...f, clave, distanciaPozoMasCercanoKm, candidatoInducidoProfundidad, candidatoInducido };
+    });
 
   const cuencas = new Map(); // clave -> objeto cuenca
   const aniosSet = new Set();
@@ -156,19 +240,28 @@ function main() {
     });
   }
 
-  for (const fila of sismos) {
-    if (num(fila.anio) < ANIO_MINIMO) {
-      filasDescartadasPorAnio += 1;
-      continue;
+  filasDescartadasPorAnio += sismosCrudos.filter((f) => num(f.anio) < ANIO_MINIMO).length;
+
+  const sismosPorCuencaAnio = new Map(); // "clave|anio" -> acumulador
+  for (const s of sismosDetalle) {
+    const k = `${s.clave}|${s.anio}`;
+    if (!sismosPorCuencaAnio.has(k)) {
+      sismosPorCuencaAnio.set(k, { clave: s.clave, anio: s.anio, total: 0, candidatos: 0, magnitudes: [] });
     }
-    const c = obtenerCuenca(fila.cuenca);
-    aniosSet.add(fila.anio);
+    const acc = sismosPorCuencaAnio.get(k);
+    acc.total += 1;
+    if (s.candidatoInducido) acc.candidatos += 1;
+    acc.magnitudes.push(num(s.magnitud));
+  }
+  for (const { clave, anio, total, candidatos, magnitudes } of sismosPorCuencaAnio.values()) {
+    const c = obtenerCuenca(clave); // clave ya normalizada: normalizarClave()/cuencaCanonica() son idempotentes sobre ella
+    aniosSet.add(anio);
     c.sismosPorAnio.push({
-      anio: fila.anio,
-      sismosTotal: num(fila.sismos_total),
-      sismosCandidatoInducido: num(fila.sismos_candidato_inducido),
-      magnitudMaxima: redondear(num(fila.magnitud_maxima), 1),
-      magnitudPromedio: redondear(num(fila.magnitud_promedio), 2),
+      anio,
+      sismosTotal: total,
+      sismosCandidatoInducido: candidatos,
+      magnitudMaxima: redondear(Math.max(...magnitudes), 1),
+      magnitudPromedio: redondear(magnitudes.reduce((a, b) => a + b, 0) / magnitudes.length, 2),
     });
   }
 
@@ -234,13 +327,38 @@ function main() {
 
   fs.writeFileSync(path.join(DIR_SALIDA, 'hidrocarburos.json'), JSON.stringify(salida, null, 2));
 
-  // copia el geojson de pozos y arma un geojson de sismos, ambos servidos aparte
-  fs.copyFileSync(
-    path.join(DIR_FUENTES, 'pozos_para_mapa_finalFinal.geojson'),
-    path.join(DIR_SALIDA, 'hidrocarburos_pozos.geojson'),
-  );
+  // Pozos: en vez de copiar el archivo fuente tal cual, se valida cada
+  // coordenada contra el bounding box real de Argentina y se corrige
+  // automaticamente si lon/lat estan transpuestos -> se detecto asi un caso
+  // real (SIGLA PBE.Nq.M-1063(d), yacimiento EL MANGRULLO, Neuquina) con
+  // longitud y latitud invertidas en el archivo fuente
+  // (pozos_para_mapa_finalFinal.geojson): quedaba a miles de km de los demas
+  // pozos de ese mismo yacimiento, en el extremo sur del mapa en vez de en
+  // Neuquen, como reporto Valentina. El chequeo es generico (no hardcodea
+  // esa SIGLA) para que si el archivo fuente se regenera y el error se
+  // repite (u ocurre en otro pozo), se corrija solo en vez de volver a colar
+  // un punto mal ubicado en el mapa.
+  const BBOX_ARGENTINA = { lonMin: -73.6, lonMax: -53.5, latMin: -55.2, latMax: -21.7 };
+  const dentroDeArgentina = (lon, lat) =>
+    lon >= BBOX_ARGENTINA.lonMin && lon <= BBOX_ARGENTINA.lonMax && lat >= BBOX_ARGENTINA.latMin && lat <= BBOX_ARGENTINA.latMax;
 
-  const sismosDetalle = leerCSV('sismos_emsc_unificado.csv').filter((f) => num(f.anio) >= ANIO_MINIMO);
+  const pozosFuente = JSON.parse(
+    fs.readFileSync(path.join(DIR_FUENTES, 'pozos_para_mapa_finalFinal.geojson'), 'utf8'),
+  );
+  let pozosCorregidos = 0;
+  for (const f of pozosFuente.features) {
+    const [lon, lat] = f.geometry.coordinates;
+    if (!dentroDeArgentina(lon, lat) && dentroDeArgentina(lat, lon)) {
+      f.geometry.coordinates = [lat, lon];
+      pozosCorregidos++;
+      console.log(`Pozo con lon/lat transpuestos, corregido: ${f.properties?.SIGLA || '(sin SIGLA)'} (${f.properties?.yacimiento || ''})`);
+    }
+  }
+  if (pozosCorregidos === 0) {
+    console.log('Pozos: 0 coordenadas transpuestas detectadas.');
+  }
+  fs.writeFileSync(path.join(DIR_SALIDA, 'hidrocarburos_pozos.geojson'), JSON.stringify(pozosFuente));
+
   const sismosGeojson = {
     type: 'FeatureCollection',
     features: sismosDetalle.map((f) => ({
@@ -255,7 +373,9 @@ function main() {
         tipoMagnitud: f.tipo_magnitud,
         agenciaMagnitud: f.agencia_magnitud,
         cuenca: cuencaCanonica(f.cuenca),
-        candidatoInducido: f.candidato_inducido === 'True',
+        candidatoInducido: f.candidatoInducido,
+        candidatoInducidoProfundidad: f.candidatoInducidoProfundidad,
+        distanciaPozoMasCercanoKm: f.distanciaPozoMasCercanoKm,
         anio: f.anio,
       },
     })),
@@ -265,6 +385,9 @@ function main() {
   console.log(`Escrito ${path.join(DIR_SALIDA, 'hidrocarburos.json')}`);
   console.log(`Cuencas: ${salidaCuencas.length} | Anios: ${salida.aniosDisponibles.length} (desde ${salida.aniosDisponibles[0]}) | Sismos: ${sismosDetalle.length}`);
   console.log(`Filas descartadas por ser anteriores a ${ANIO_MINIMO}: ${filasDescartadasPorAnio}`);
+  console.log(
+    `Sismos que pasaban el filtro de profundidad pero quedaron afuera de "candidato a inducido" por estar a mas de ${UMBRAL_DISTANCIA_INDUCIDO_KM}km de cualquier pozo: ${filasDescartadasPorDistancia}`,
+  );
   console.log('Activas (con produccion o reservas):', salidaCuencas.filter((c) => c.activa).map((c) => c.cuenca).join(', '));
   console.log('Con geometria oficial de pozos:', [...centroidesPozos.keys()].map((k) => cuencaCanonica(k)).join(', '));
   if (clavesSinReferencia.length) {

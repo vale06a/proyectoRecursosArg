@@ -35,4 +35,17 @@ app.get(/^\/(?!api).*/, (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`Servidor corriendo en http://localhost:${PORT}`);
+
+  // Precalienta el cache del universo de departamentos (completarConCeros)
+  // una sola vez al arrancar, en vez de dejar que lo pague el primer pedido
+  // real de un usuario -> lee y parsea los 24 anios de forma sincronica, asi
+  // que conviene que ese bache pase una sola vez de forma controlada aca
+  // (ver 2.1 de la revision general). Si por algun motivo falla, se loguea
+  // pero no se cae el server: el primer pedido que lo necesite simplemente
+  // lo calcula en el momento, como pasaba antes de este cambio.
+  try {
+    deforestacionRouter.precalentarUniversoDepartamentos();
+  } catch (err) {
+    console.error('No se pudo precalentar el universo de departamentos:', err.message);
+  }
 });

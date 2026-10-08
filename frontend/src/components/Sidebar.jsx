@@ -1,6 +1,6 @@
-import { useState } from 'react';
 import { compararArea } from '../utils/compararArea';
 import Noticias from './Noticias';
+import IconoInfo from './IconoInfo';
 
 function rangoAnios(anios) {
   if (!anios || anios.length === 0) return '';
@@ -8,21 +8,10 @@ function rangoAnios(anios) {
   return `${Math.min(...anios)}–${Math.max(...anios)}`;
 }
 
-// Solo el icono en si (span, no button): quien controla mostrar/ocultar es
-// el wrapper "relative" que lo envuelve en cada uso, vía onMouseEnter/
-// onMouseLeave (ver mas abajo) -> pedido de Valentina, ningun "i" de la app
-// deberia necesitar click, el texto tiene que aparecer solo con pasar el
-// cursor. cursor-help en vez de cursor-pointer: ya no es un boton clickeable.
-function BotonInfo({ label }) {
-  return (
-    <span
-      aria-label={label}
-      className="w-4 h-4 shrink-0 rounded-full border border-terra-muted text-terra-muted text-[10px] leading-none flex items-center justify-center hover:border-terra-accent hover:text-terra-accent transition-colors cursor-help"
-    >
-      i
-    </span>
-  );
-}
+// El icono "i" con tooltip al pasar el cursor (o foco de teclado) vive en
+// IconoInfo.jsx, compartido con HidrocarburosSidebar.jsx -> antes cada uso
+// de aca repetia su propio useState + onMouseEnter/onMouseLeave/onFocus/
+// onBlur, ver 3 de la revision general.
 
 export default function Sidebar({
   provincia,
@@ -37,6 +26,7 @@ export default function Sidebar({
   oficialAniosParcial,
   oficialProvinciasParcial,
   oficialAnioHastaEsPropio,
+  oficialAnioHastaUnidad,
   oficialAniosSinDatoOficial,
   oficialRangoAmpliado,
   oficialDesdeEfectivo,
@@ -52,9 +42,6 @@ export default function Sidebar({
   noticias,
   cargandoNoticias,
 }) {
-  const [mostrarInfoOficial, setMostrarInfoOficial] = useState(false);
-  const [mostrarLeyendaPropia, setMostrarLeyendaPropia] = useState(false);
-
   const formatear = (n) => (n == null ? '—' : `${Math.round(n).toLocaleString('es-AR')} ha`);
 
   // Comparaciones de superficie (canchas de futbol, CABA, etc.), elegidas
@@ -112,13 +99,38 @@ export default function Sidebar({
   const desdeEnVentana2008 = desde !== '—' && ANIOS_VENTANA_2008.includes(Number(desde));
   const mostrarAviso2008 = hastaEnVentana2008 || desdeEnVentana2008;
 
+  // Mismo criterio que leyendaRangoAmpliado (arriba), pero para el recuadro
+  // de "Solo año": cuando el anio hasta elegido cae dentro de una unidad
+  // multi-anio de UMSEF (ej. 2012 dentro de "2011-2013"), el numero mostrado
+  // ya no es "Sin datos" sino el total real de esa unidad completa (ver
+  // oficialAnioHastaUnidad, llega desde anio_hasta_fuente==='oficial_ampliado'
+  // en /api/totales-oficiales/rango) -> este aviso aclara que rango
+  // representa en verdad ese numero.
+  const leyendaAnioAmpliado = oficialAnioHastaUnidad
+    ? `Los datos oficiales de UMSEF registran el período ${oficialAnioHastaUnidad.etiqueta} en un único total, sin desglose por año, por lo que el valor de "Año ${oficialAnioHastaUnidad.inicio}–${oficialAnioHastaUnidad.fin}" corresponde a ese período completo en vez de solo ${hasta}.`
+    : null;
+
+  // Aviso de provincias sin dato oficial en el rango (ej. Mendoza): antes se
+  // mostraba siempre debajo del recuadro, igual que los otros avisos.
+  // Pedido de Valentina: que aparezca solo al pasar el cursor por el icono
+  // "i" de arriba (junto con la explicacion general de UMSEF), con una
+  // aclaracion mas explicita de que UMSEF directamente no publica dato
+  // oficial para esa provincia en esos anios (no es que el numero mostrado
+  // la "excluya" de paso, no existe esa informacion oficial).
+  const avisoProvinciasParcial = oficialAniosParcial?.length
+    ? (() => {
+        const provincias = oficialProvinciasParcial?.length ? oficialProvinciasParcial.join(', ') : 'algunas provincias';
+        const esPlural = (oficialProvinciasParcial?.length || 0) > 1;
+        return `La cifra oficial de ${rangoAnios(oficialAniosParcial)} no incluye datos de ${provincias}: no hay información oficial de UMSEF disponible para ${esPlural ? 'esas provincias' : 'esa provincia'} en esos años.`;
+      })()
+    : null;
+
   const avisos = [];
-  if (oficialAniosParcial?.length) {
-    const provincias = oficialProvinciasParcial?.length ? oficialProvinciasParcial.join(', ') : 'algunas provincias';
-    avisos.push(`La cifra oficial de ${rangoAnios(oficialAniosParcial)} no incluye datos de ${provincias}.`);
-  }
   if (!mostrarAcumuladoSinDatos && leyendaRangoAmpliado) {
     avisos.push(leyendaRangoAmpliado);
+  }
+  if (leyendaAnioAmpliado) {
+    avisos.push(leyendaAnioAmpliado);
   }
   // Provincias completadas con una estimación (repartida de un informe
   // regional que no publica cifra anual, ver Fuentes) en vez de una medición
@@ -162,21 +174,17 @@ export default function Sidebar({
       <div className="rounded-lg border border-terra-accent/50 bg-terra-card px-3.5 py-3 mt-4">
         <div className="flex items-center justify-between gap-2">
           <p className="text-[13px] font-medium text-terra-text">Oficial (UMSEF)</p>
-          <div
-            className="relative"
-            tabIndex={0}
-            onMouseEnter={() => setMostrarInfoOficial(true)}
-            onMouseLeave={() => setMostrarInfoOficial(false)}
-            onFocus={() => setMostrarInfoOficial(true)}
-            onBlur={() => setMostrarInfoOficial(false)}
-          >
-            <BotonInfo label="Más información sobre el dato oficial" />
-            {mostrarInfoOficial && (
-              <div className="absolute right-0 top-6 z-10 w-64 rounded-md border border-terra-border bg-terra-panel px-3 py-2 text-[11px] text-terra-muted shadow-lg leading-snug">
-                Todos los datos fueron recopilados de los informes oficiales de la UMSEF, a cargo de la Secretaría de Ambiente de la Nación.
-              </div>
-            )}
-          </div>
+          <IconoInfo
+            label="Más información sobre el dato oficial"
+            texto={
+              <>
+                <p>
+                  Todos los datos fueron recopilados de los informes oficiales de la UMSEF (Unidad de Manejo del Sistema de Evaluación Forestal), dependiente de la Secretaría de Ambiente de la Nación. Para el período 2001–2006, dicho organismo no publica información oficial desagregada por provincia, motivo por el cual no se dispone de dato oficial correspondiente a esos años.
+                </p>
+                {avisoProvinciasParcial && <p className="mt-2">{avisoProvinciasParcial}</p>}
+              </>
+            }
+          />
         </div>
         <div className="grid grid-cols-2 gap-3 mt-2">
           <div>
@@ -194,18 +202,23 @@ export default function Sidebar({
             <p className="text-xl font-semibold text-terra-accent">
               {cargandoOficial ? '—' : oficialAnioHastaEsPropio ? 'Sin datos' : formatear(oficialHectareasAnio)}
             </p>
-            <p className="text-[11px] text-terra-muted mt-1">Solo año {hasta}</p>
+            <p className="text-[11px] text-terra-muted mt-1">
+              {oficialAnioHastaUnidad ? `Año ${oficialAnioHastaUnidad.inicio}–${oficialAnioHastaUnidad.fin}` : `Solo año ${hasta}`}
+            </p>
             {!cargandoOficial && !oficialAnioHastaEsPropio && comparacionAnio && (
               <p className="text-[11px] text-terra-muted/80 mt-0.5 italic">{comparacionAnio}</p>
             )}
           </div>
         </div>
-        {/* Antes esto se mostraba siempre que hubiera avisos; ahora, pedido
-            de Valentina, solo aparece al pasar el cursor sobre el icono "i"
-            (mismo estado mostrarInfoOficial que abre el tooltip de arriba,
-            ahora controlado por hover/focus del wrapper "relative", no por
-            click) -> menos texto siempre visible en la caja principal. */}
-        {!cargandoOficial && avisos.length > 0 && mostrarInfoOficial && (
+        {/* Pedido de Valentina: estos avisos (rango/año ampliado,
+            estimaciones) son aclaraciones necesarias para leer bien el
+            numero oficial mostrado arriba, asi que se muestran siempre que
+            existan, sin depender de pasar el cursor por el icono "i". El
+            aviso de "provincias sin dato" (ej. Mendoza) es la excepcion: ese
+            SI quedo atado al hover del icono "i" de arriba
+            (avisoProvinciasParcial, ver mas arriba), pedido aparte de
+            Valentina. */}
+        {!cargandoOficial && avisos.length > 0 && (
           <p className="text-[11px] text-terra-muted mt-2 pt-2 border-t border-terra-border leading-snug">
             {avisos.join(' ')}
           </p>
@@ -216,17 +229,10 @@ export default function Sidebar({
       <div className="rounded-lg border border-terra-border bg-terra-card px-3.5 py-3 mt-3">
         <div className="flex items-center justify-between gap-2">
           <p className="text-[13px] text-terra-muted">Estimación satelital</p>
-          <div
-            className="relative"
-            tabIndex={0}
-            onMouseEnter={() => setMostrarLeyendaPropia(true)}
-            onMouseLeave={() => setMostrarLeyendaPropia(false)}
-            onFocus={() => setMostrarLeyendaPropia(true)}
-            onBlur={() => setMostrarLeyendaPropia(false)}
-          >
-            <BotonInfo label="Por qué difiere del dato oficial" />
-            {mostrarLeyendaPropia && (
-              <div className="absolute right-0 top-6 z-10 w-72 rounded-md border border-terra-border bg-terra-panel px-3 py-2 text-[11px] text-terra-muted shadow-lg leading-snug">
+          <IconoInfo
+            label="Por qué difiere del dato oficial"
+            texto={
+              <>
                 <p>
                   La estimación da un total menor que UMSEF en bosques abiertos y de baja densidad (monte/chaqueño
                   occidental, como Catamarca): su umbral de 30% de cobertura arbórea y su detección de caídas
@@ -242,9 +248,9 @@ export default function Sidebar({
                   nivel localidad: al pasar el cursor sobre el mapa se ve el detalle por departamento, algo que
                   UMSEF no publica.
                 </p>
-              </div>
-            )}
-          </div>
+              </>
+            }
+          />
         </div>
         <div className="grid grid-cols-2 gap-3 mt-2">
           <div>

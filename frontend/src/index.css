@@ -49,3 +49,16 @@ select option {
   background-size: 32px 32px !important;
   background-position: -1px -1px !important;
 }
+
+/* Pedido de Valentina: que no pase nada al hacer click en un departamento,
+   solo el tooltip de hover. Lo que se veia como un "recuadro negro" al
+   clickear un departamento no era nada dibujado por la app: Leaflet hace
+   focuseable (tabindex) a cada poligono interactivo por accesibilidad de
+   teclado, y el click le da foco -> el navegador dibuja ENCIMA su contorno
+   de foco por defecto (ese marco negro), sin que ningun estilo nuestro lo
+   pida. Sacamos ese contorno nativo; el hover (bindTooltip en
+   onEachFeature, en MapView.jsx/MapaHidrocarburos.jsx) sigue igual, no
+   depende del foco. */
+.leaflet-interactive:focus {
+  outline: none;
+}

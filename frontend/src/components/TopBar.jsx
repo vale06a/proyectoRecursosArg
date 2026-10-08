@@ -41,6 +41,7 @@ export default function TopBar({
   onAnioBChange,
   onFuentesClick,
   onLeyesClick,
+  onGraficoClick,
   modulo,
   onModuloChange,
   cuencasHidro,
@@ -355,15 +356,18 @@ export default function TopBar({
       )}
 
       <div className="flex items-center gap-2">
-        {/* Comparación cambia el MODO de toda la app (rango acumulado <->
-            dos años puntuales lado a lado), no abre un modal informativo
-            como Fuentes/Leyes -> se prueba como un botón de selección (con
-            su propio círculo, como un radio button) en vez de un color
-            distinto: mismo verde terra-accent que el resto de la app, y el
-            círculo vacío se rellena de verde brillante al elegirlo, para
-            marcar que es una accion distinta sin cambiar de paleta. Solo
-            tiene sentido en el modulo Deforestacion (Hidrocarburos todavia
-            no tiene su propio modo de comparacion). */}
+        {/* Comparación y Ver Gráfico llevan acento verde terra-accent
+            SIEMPRE (no solo al pasar el mouse o activarlos), a diferencia de
+            Fuentes/Leyes que quedan neutros -> pedido de Valentina (17/10),
+            para separar visualmente "acciones/herramientas que cambian lo
+            que se ve" (Comparación cambia el modo de toda la app, Ver
+            Gráfico abre una vista de datos interactiva) de "enlaces de
+            referencia estáticos" (Fuentes/Leyes). Comparación ademas tiene
+            su propio círculo tipo radio button: vacío cuando esta apagada,
+            relleno de verde solido cuando esta prendida, para marcar ese
+            segundo estado (on/off) sin salir de la misma paleta. Solo tiene
+            sentido en el modulo Deforestacion (Hidrocarburos todavia no
+            tiene su propio modo de comparacion). */}
         {esDeforestacion && (
         <button
           type="button"
@@ -371,19 +375,26 @@ export default function TopBar({
           aria-pressed={modoComparacion}
           className={`flex items-center gap-2 rounded-full border px-3.5 py-2 text-[14px] font-semibold transition-colors ${
             modoComparacion
-              ? 'border-terra-accent bg-terra-accent/15 text-terra-accent'
-              : 'border-terra-border bg-terra-card text-terra-text hover:border-terra-accent'
+              ? 'border-terra-accent bg-terra-accent/25 text-terra-accent'
+              : 'border-terra-accent/40 bg-terra-accent/10 text-terra-accent hover:border-terra-accent'
           }`}
         >
           Comparación
           <span
             aria-hidden="true"
             className={`h-3 w-3 shrink-0 rounded-full border transition-colors ${
-              modoComparacion ? 'border-terra-accent bg-terra-accent' : 'border-terra-muted bg-transparent'
+              modoComparacion ? 'border-terra-accent bg-terra-accent' : 'border-terra-accent/50 bg-transparent'
             }`}
           />
         </button>
         )}
+        <button
+          type="button"
+          onClick={onGraficoClick}
+          className="rounded-full border border-terra-accent/40 bg-terra-accent/10 px-3.5 py-2 text-[14px] font-semibold text-terra-accent hover:border-terra-accent hover:bg-terra-accent/15 transition-colors"
+        >
+          Ver Gráfico
+        </button>
         <button
           type="button"
           onClick={onFuentesClick}

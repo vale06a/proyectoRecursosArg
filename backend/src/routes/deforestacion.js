@@ -7,6 +7,7 @@ const router = express.Router();
 const DATA_DIR = path.join(__dirname, '..', '..', 'data');
 const GEOJSON_DIR = path.join(DATA_DIR, 'salida_por_anio');
 const OFICIALES_ARCHIVO = path.join(DATA_DIR, 'totales_oficiales.json');
+const CONFIRMADOS_CERO_ARCHIVO = path.join(DATA_DIR, 'departamentos_confirmados_cero.json');
 const PATRON_ARCHIVO = /^deforestacion_(\d{4})\.geojson$/;
 
 function archivosDisponibles() {
@@ -15,6 +16,135 @@ function archivosDisponibles() {
     .map((f) => f.match(PATRON_ARCHIVO))
     .filter(Boolean)
     .map((m) => ({ archivo: m[0], anio: Number(m[1]) }));
+}
+
+// Cache en memoria de cada archivo deforestacion_AAAA.geojson ya parseado,
+// clave = nombre de archivo. Antes, CADA pedido a /deforestacion/rango,
+// /totales/rango o al respaldo de /totales-oficiales/rango volvia a leer y
+// parsear del disco los mismos archivos (~17-19MB cada uno) de cero, y las
+// tres rutas lo hacian cada una por su lado -> con el rango por defecto
+// (2007-2024, 18 anios) eso tardaba ~8s por lectura y ~15s quien sabe
+// cuantas veces por cada cambio de filtro (medido, no estimado), que es la
+// lentitud que reporto Valentina. Ahora cada archivo se lee del disco UNA
+// sola vez (la primera vez que algun pedido lo necesita) y de ahi en
+// adelante se reusa el objeto ya parseado desde memoria -> el mismo pedido
+// que tardaba ~8s pasa a tardar ~1ms. El costo es RAM: los 24 anios
+// completos ocupan ~1,1GB si se llegan a pedir todos en la misma corrida del
+// servidor (medido) -> aceptable para lo que gana en velocidad, pero vale
+// tenerlo presente si el plan de hosting tiene poca memoria disponible. No
+// hace falta invalidar el cache en caliente: estos archivos son el resultado
+// de un pipeline que se corre a mano (ver scripts de build), asi que un
+// reinicio del servidor ya alcanza para levantar datos nuevos si se
+// regeneraron.
+const cacheGeojsonPorAnio = new Map();
+function leerGeojsonAnio(archivo) {
+  if (!cacheGeojsonPorAnio.has(archivo)) {
+    cacheGeojsonPorAnio.set(archivo, JSON.parse(fs.readFileSync(path.join(GEOJSON_DIR, archivo), 'utf8')));
+  }
+  return cacheGeojsonPorAnio.get(archivo);
+}
+
+// Universo de TODOS los departamentos que aparecen con datos en CUALQUIER
+// anio del dataset propio (2001-2024), clave = "provincia|departamento" ->
+// geometria + nombres. Resuelve lo que reporto Valentina: algunos
+// departamentos de provincias que mapeo COMPLETAS (ej. Chaco, Formosa,
+// Jujuy) no tienen fila en el .geojson de un anio puntual simplemente
+// porque ese anio dieron 0 hectareas desmontadas -> sin esto, el mapa los
+// pintaba igual que un departamento que directamente nunca se proceso
+// (mismo fondo "sin dato"), cuando el dato real es "0 ha ese anio". Regla
+// para distinguir "0 ha" de "sin procesar": si el departamento aparece con
+// una fila (el valor que sea) en AL MENOS un anio de toda la serie, se lo
+// considera procesado, y en los anios donde falte se le agrega una feature
+// sintetica con hectareas:0 (se pinta verde, "< 25 ha/año", en vez de
+// quedar en el fondo "sin dato"). Si un departamento NUNCA aparece en
+// ningun anio, se deja tal cual (sigue siendo "sin dato": nunca se proceso
+// esa zona).
+//
+// Se calcula UNA sola vez (memoizado), la primera vez que algun pedido lo
+// necesita, leyendo los 24 anios -> como de paso usa el mismo
+// leerGeojsonAnio de arriba, esa misma pasada deja los 24 anios completos
+// ya en cache, asi que de ahi en mas CUALQUIER anio/rango que se pida
+// responde instantaneo (no solo los que ya se habian pedido antes). El
+// costo es un unico pico de varios segundos la primera vez que se lo
+// necesita en la vida del proceso (mismo orden de magnitud que tardaba
+// CADA cambio de filtro antes del cache), nunca mas de una vez.
+let universoDepartamentosCache = null;
+// Fuentes que NO deben contar como "este departamento ya fue procesado"
+// para el resto de los anios -> por ahora, la tabla oficial de perdida de
+// tierras forestales por categoria OTBN que paso Valentina, cargada SOLO
+// para 2024 puntual (ver deforestacion_2024.geojson). Sin este filtro, un
+// departamento que antes estaba "sin dato" en TODOS los anios (ej. Formosa,
+// Pilagás, Pirané, Pilcomayo; 25 de Mayo, Libertad, Presidencia de la Plaza,
+// Tapenagá en Chaco) pasaria a verse en 0 ha en 2001-2023 solo por tener
+// ahora una fila real en 2024 -> pedido explicito de Valentina (8/10/2026):
+// esta tabla aplica nada mas que a 2024, el resto de los anios de estos
+// departamentos tienen que seguir "sin dato" hasta que haya un dato real
+// para ellos tambien.
+const FUENTES_NO_UNIVERSALES = new Set(['umsef-otbn-2024']);
+
+function obtenerUniversoDepartamentos() {
+  if (universoDepartamentosCache) return universoDepartamentosCache;
+  const universo = new Map();
+  for (const { archivo } of archivosDisponibles()) {
+    const geojson = leerGeojsonAnio(archivo);
+    for (const feature of geojson.features) {
+      const props = feature.properties || {};
+      if (FUENTES_NO_UNIVERSALES.has(props.fuente)) continue;
+      const clave = `${props.provincia}|${props.departamento}`;
+      if (!universo.has(clave)) {
+        universo.set(clave, {
+          departamento: props.departamento,
+          provincia: props.provincia,
+          geometry: feature.geometry,
+        });
+      }
+    }
+  }
+  // Suma, encima del universo real, los departamentos que Valentina confirmo
+  // a mano como mapeados-pero-siempre-en-0 (nunca tuvieron una fila en NINGUN
+  // anio, asi que el loop de arriba no los puede detectar solo) -> ver
+  // scripts/build-departamentos-confirmados.js para como se genera este
+  // archivo y que provincias quedan afuera (Formosa, CABA) a pedido de ella.
+  if (fs.existsSync(CONFIRMADOS_CERO_ARCHIVO)) {
+    const confirmados = JSON.parse(fs.readFileSync(CONFIRMADOS_CERO_ARCHIVO, 'utf8'));
+    for (const dep of confirmados) {
+      const clave = `${dep.provincia}|${dep.departamento}`;
+      if (!universo.has(clave)) {
+        universo.set(clave, { departamento: dep.departamento, provincia: dep.provincia, geometry: dep.geometry });
+      }
+    }
+  }
+
+  universoDepartamentosCache = universo;
+  return universo;
+}
+
+// Dada una lista de features ya resueltas para un anio/rango puntual, agrega
+// una feature sintetica (hectareas:0) por cada departamento del universo
+// que no este presente -> ver comentario de obtenerUniversoDepartamentos.
+// "propsExtra" son las propiedades ademas de departamento/provincia/hectareas
+// que tiene que llevar cada feature de esta ruta en particular (desde/hasta,
+// o anio, segun corresponda). No muta "features": devuelve un array nuevo,
+// asi el objeto que viene del cache de leerGeojsonAnio queda intacto para
+// las otras rutas que lo reusan (totales/rango, sumarPropioPorAnios).
+function completarConCeros(features, propsExtra) {
+  const presentes = new Set(features.map((f) => `${f.properties.provincia}|${f.properties.departamento}`));
+  const universo = obtenerUniversoDepartamentos();
+  const faltantes = [];
+  for (const [clave, dep] of universo) {
+    if (presentes.has(clave)) continue;
+    faltantes.push({
+      type: 'Feature',
+      geometry: dep.geometry,
+      properties: {
+        departamento: dep.departamento,
+        provincia: dep.provincia,
+        hectareas: 0,
+        ...propsExtra,
+      },
+    });
+  }
+  return [...features, ...faltantes];
 }
 
 // GET /api/anios -> lista de anios disponibles, segun los .geojson presentes en data/salida_por_anio
@@ -59,7 +189,7 @@ router.get('/deforestacion/rango', (req, res) => {
   const acumulado = new Map();
 
   for (const { archivo } of enRango) {
-    const geojson = JSON.parse(fs.readFileSync(path.join(GEOJSON_DIR, archivo), 'utf8'));
+    const geojson = leerGeojsonAnio(archivo);
     for (const feature of geojson.features) {
       const props = feature.properties || {};
       const clave = `${props.provincia}|${props.departamento}`;
@@ -75,32 +205,40 @@ router.get('/deforestacion/rango', (req, res) => {
     }
   }
 
-  const features = [...acumulado.values()].map((f) => ({
-    type: 'Feature',
-    geometry: f.geometry,
-    properties: {
-      departamento: f.departamento,
-      provincia: f.provincia,
-      desde: anioDesde,
-      hasta: anioHasta,
-      hectareas: Math.round(f.hectareas * 100) / 100,
-    },
-  }));
+  const features = completarConCeros(
+    [...acumulado.values()].map((f) => ({
+      type: 'Feature',
+      geometry: f.geometry,
+      properties: {
+        departamento: f.departamento,
+        provincia: f.provincia,
+        desde: anioDesde,
+        hasta: anioHasta,
+        hectareas: Math.round(f.hectareas * 100) / 100,
+      },
+    })),
+    { desde: anioDesde, hasta: anioHasta },
+  );
 
   res.json({ type: 'FeatureCollection', features });
 });
 
-// GET /api/deforestacion/:anio -> GeoJSON de deforestacion de un anio puntual
+// GET /api/deforestacion/:anio -> GeoJSON de deforestacion de un anio puntual.
+// Usa el mismo cache en memoria que las rutas de arriba (leerGeojsonAnio) en
+// vez de res.sendFile -> esta ruta es la que pide el modo Comparacion (2
+// pedidos, uno por cada anio puntual elegido) en cada cambio de Año A/Año B,
+// asi que sin cache volvia a leer del disco un archivo de ~17-19MB cada vez.
 router.get('/deforestacion/:anio', (req, res) => {
   const { anio } = req.params;
   if (!/^\d{4}$/.test(anio)) {
     return res.status(400).json({ error: 'El anio debe tener 4 digitos, ej: 2020' });
   }
-  const archivo = path.join(GEOJSON_DIR, `deforestacion_${anio}.geojson`);
-  if (!fs.existsSync(archivo)) {
+  const archivo = `deforestacion_${anio}.geojson`;
+  if (!fs.existsSync(path.join(GEOJSON_DIR, archivo))) {
     return res.status(404).json({ error: `No hay datos para el anio ${anio}` });
   }
-  res.sendFile(archivo);
+  const geojson = leerGeojsonAnio(archivo);
+  res.json({ ...geojson, features: completarConCeros(geojson.features, { anio: Number(anio) }) });
 });
 
 // GET /api/totales -> totales nacionales / por provincia por anio (precalculado con npm run build:totales)
@@ -169,7 +307,7 @@ router.get('/totales/rango', (req, res) => {
   const porProvincia = new Map(); // provincia canonica -> { acumulado, anioHasta }
 
   for (const { archivo, anio } of enRango) {
-    const geojson = JSON.parse(fs.readFileSync(path.join(GEOJSON_DIR, archivo), 'utf8'));
+    const geojson = leerGeojsonAnio(archivo);
     const esAnioHasta = anio === anioHasta;
 
     for (const feature of geojson.features) {
@@ -216,7 +354,7 @@ function sumarPropioPorAnios(anios) {
   for (const anio of anios) {
     const archivo = disponibles.get(anio);
     if (!archivo) continue; // no hay dataset propio para ese anio tampoco
-    const geojson = JSON.parse(fs.readFileSync(path.join(GEOJSON_DIR, archivo), 'utf8'));
+    const geojson = leerGeojsonAnio(archivo);
     for (const feature of geojson.features) {
       const props = feature.properties || {};
       const hectareas = Number(props.hectareas) || 0;
@@ -480,20 +618,43 @@ router.get('/totales-oficiales/rango', (req, res) => {
   let anioHastaFuente = 'oficial';
   let nacionalAnioHasta;
   const porProvinciaAnioHasta = new Map();
+  let unidadAnioHasta = null;
   if (oficialPorAnio.has(anioHasta)) {
     nacionalAnioHasta = oficialPorAnio.get(anioHasta).hectareas;
     for (const fila of oficiales.por_provincia) {
       if (Number(fila.anio) === anioHasta) porProvinciaAnioHasta.set(fila.provincia, fila.hectareas);
     }
   } else {
-    // Un anio puntual nunca se puede aislar de una unidad multi-anio (seria
-    // inventar un promedio) -> "Solo año" sigue usando el dataset propio como
-    // antes, el sidebar lo muestra como "Sin datos" oficiales para ese anio.
-    anioHastaFuente = 'propio';
-    const propio = sumarPropioPorAnios([anioHasta]);
-    nacionalAnioHasta = propio.nacional;
-    for (const [provincia, hectareas] of propio.porProvincia) {
-      porProvinciaAnioHasta.set(provincia, hectareas);
+    // Un anio puntual no se puede aislar de una unidad multi-anio sin
+    // inventar un promedio -> en vez de eso, si el anio pedido cae DENTRO de
+    // una de esas unidades (ej. 2012 dentro de "2011-2013"), se muestra el
+    // total REAL de esa unidad completa (mismo criterio de "ampliar" que ya
+    // usa el Acumulado de arriba, no un promedio inventado), junto con el
+    // rango que en verdad representa -> el sidebar avisa esto en la parte de
+    // abajo del recuadro (pedido de Valentina, mismo patron que
+    // leyendaRangoAmpliado del Acumulado). "tocaInicio" (no "inicio" a secas)
+    // decide la unidad dueña del anio de borde compartido entre dos unidades
+    // vecinas (2011), mismo criterio que unidadesTocadas mas arriba.
+    unidadAnioHasta = unidades.find((u) => anioHasta >= u.tocaInicio && anioHasta <= u.fin) || null;
+    if (unidadAnioHasta) {
+      anioHastaFuente = 'oficial_ampliado';
+      nacionalAnioHasta = 0;
+      for (const [provincia, hectareas] of unidadAnioHasta.porProvincia) {
+        nacionalAnioHasta += hectareas;
+        porProvinciaAnioHasta.set(provincia, hectareas);
+      }
+    } else {
+      // Ningun dato oficial para ese anio, ni anual ni de unidad (tipicamente
+      // 2001-2006) -> ahi si no hay nada que ampliar ni mostrar, "Solo año"
+      // sigue cayendo al dataset propio solo para no dejar el numero vacio en
+      // otros calculos internos; el sidebar lo muestra como "Sin datos"
+      // oficiales para ese anio (ver anio_hasta_fuente==='propio').
+      anioHastaFuente = 'propio';
+      const propio = sumarPropioPorAnios([anioHasta]);
+      nacionalAnioHasta = propio.nacional;
+      for (const [provincia, hectareas] of propio.porProvincia) {
+        porProvinciaAnioHasta.set(provincia, hectareas);
+      }
     }
   }
 
@@ -509,6 +670,9 @@ router.get('/totales-oficiales/rango', (req, res) => {
     anios_con_estimacion: aniosConEstimacion,
     provincias_estimadas_parcial: [...provinciasEstimadasParcial].sort(),
     anio_hasta_fuente: anioHastaFuente,
+    anio_hasta_unidad: unidadAnioHasta
+      ? { etiqueta: `${unidadAnioHasta.inicio}-${unidadAnioHasta.fin}`, inicio: unidadAnioHasta.inicio, fin: unidadAnioHasta.fin }
+      : null,
     anios_sin_dato_oficial: aniosSinDatoOficial,
     oficial_rango_ampliado: rangoAmpliado && aniosSinDatoOficial.length === 0,
     oficial_desde_efectivo: efectivoDesde,
@@ -535,3 +699,9 @@ router.get('/totales-oficiales/rango', (req, res) => {
 });
 
 module.exports = router;
+// Para precalentar el cache del universo de departamentos una sola vez al
+// arrancar el server (ver index.js) -> evita que el primer pedido real de
+// un usuario despues de reiniciar sea el que paga el costo de leer y
+// parsear los 24 anios completos de forma sincronica (ver 2.1 de la
+// revision general).
+module.exports.precalentarUniversoDepartamentos = obtenerUniversoDepartamentos;

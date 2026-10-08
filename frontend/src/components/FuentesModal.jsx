@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import useEscapeToClose from '../hooks/useEscapeToClose';
 
 // Referencias en formato APA (fuentes_APA.docx). Los links van con target
 // _blank para no perder el estado de la app al abrir la fuente.
@@ -75,14 +75,7 @@ const REFERENCIAS = [
 // las transformaciones aplicadas al dato original, tambien exigido por la
 // licencia al transformar el material.
 export default function FuentesModal({ abierto, onCerrar }) {
-  useEffect(() => {
-    if (!abierto) return;
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') onCerrar();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [abierto, onCerrar]);
+  useEscapeToClose(abierto, onCerrar);
 
   if (!abierto) return null;
 

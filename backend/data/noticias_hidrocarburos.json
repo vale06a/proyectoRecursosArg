@@ -1,0 +1,48 @@
+{
+  "generado": "2026-10-08T00:00:00.000Z",
+  "nota": "El fetch automatico de metadata (build:noticias-hidrocarburos) no tiene salida a internet desde esta maquina -> estos 6 registros se completaron a mano (una de las 6, elpais.com, bloqueo el fetch directo y quedo solo con el hostname como titulo). Si se agregan mas noticias al CSV y hay salida a internet disponible, correr de nuevo el script para traer el resto con metadata real.",
+  "noticias": [
+    {
+      "url": "https://elpais.com/america-futura/2026-06-04/montanas-de-residuos-del-fracking-se-acumulan-y-contaminan-el-ambiente-en-argentina.html",
+      "titulo": "elpais.com",
+      "descripcion": null,
+      "imagen": null,
+      "sitio": "elpais.com"
+    },
+    {
+      "url": "https://dialogue.earth/es/energia/fracking-sismos-impunidad-receta-zona-sacrificio-vaca-muerta/",
+      "titulo": "Fracking, sismos e impunidad: la receta de una zona de sacrificio en Vaca Muerta",
+      "descripcion": "El geógrafo Javier Grosso sostiene que las empresas que hacen fracking en Vaca Muerta deben responder por los sismos que provocan. Propone semáforos sísmicos y zonas de exclusión del fracking como medidas de control.",
+      "imagen": null,
+      "sitio": "Dialogue Earth"
+    },
+    {
+      "url": "https://aida-americas.org/es/blog/defendiendo-comunidades-del-avance-del-fracking-en-argentina",
+      "titulo": "Defendiendo a comunidades del avance del fracking en Argentina",
+      "descripcion": "Artículo de AIDA sobre cómo organizaciones y comunidades, entre ellas pueblos mapuches, buscan frenar los daños del fracking en Argentina, con el caso de FARN, que impugnó permisos para cuatro pozos en Mendoza.",
+      "imagen": null,
+      "sitio": "AIDA Américas"
+    },
+    {
+      "url": "https://eleconomista.com.ar/energia/el-fracking-volvio-acelerar-vaca-muerta-firmo-enero-historico-anticipa-2026-record-n92388",
+      "titulo": "El fracking volvió a acelerar: Vaca Muerta firmó un enero histórico y anticipa un 2026 récord",
+      "descripcion": "En enero, la formación neuquina completó más de 2.400 etapas de fractura, su segundo mejor mes en la historia del desarrollo no convencional argentino. El arranque del año sugiere que 2026 podría batir récords.",
+      "imagen": null,
+      "sitio": "El Economista"
+    },
+    {
+      "url": "https://www.encyclopedie-energie.org/es/por-que-el-fracking-en-argentina/",
+      "titulo": "¿Por qué el fracking en Argentina?",
+      "descripcion": "Análisis del auge del fracking en Argentina, que parte de la pérdida de autoabastecimiento de hidrocarburos tras la liberalización de los años 90. El artículo examina el potencial de los yacimientos no convencionales como Vaca Muerta, junto con sus impactos ambientales y el convenio YPF-Chevron.",
+      "imagen": null,
+      "sitio": "Encyclopédie de l'énergie"
+    },
+    {
+      "url": "https://www.scidev.net/america-latina/fracking-abre-grietas-en-argentina/",
+      "titulo": "Fracking abre grietas en Argentina",
+      "descripcion": "Reportaje sobre la inquietud en la Patagonia argentina por los sismos que vecinos y académicos atribuyen a la fractura hidráulica en Neuquén. También aborda el consumo de agua, los residuos y el debate regional sobre esta técnica de extracción.",
+      "imagen": null,
+      "sitio": "SciDev.Net"
+    }
+  ]
+}
