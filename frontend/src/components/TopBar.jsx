@@ -90,7 +90,7 @@ export default function TopBar({
           <div>
             <p className="text-sm font-bold tracking-wide leading-none">RECURSOS ARG.</p>
             <p className="text-[11px] text-terra-muted mt-1">
-              {esDeforestacion ? 'Mapa interactivo 2001-2024' : 'Hidrocarburos (en construcción)'}
+              {esDeforestacion ? 'Mapa interactivo 2001-2024' : 'Producción, reservas y sismicidad'}
             </p>
           </div>
         </div>
