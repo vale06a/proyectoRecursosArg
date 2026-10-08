@@ -145,6 +145,20 @@ function obtenerResumenAnio(archivo) {
 // antes de la optimizacion de cache -> ver comentario de cacheGeojsonPorAnio
 // mas arriba), en vez de salir ya instantaneo desde el arranque.
 let universoDepartamentosCache = null;
+// Geometria de CADA departamento que aparece en el dataset, SIN el filtro de
+// FUENTES_NO_UNIVERSALES (a diferencia de universoDepartamentosCache, que a
+// proposito excluye a los departamentos que solo tienen fila via
+// umsef-otbn-2024 -> ver comentario de FUENTES_NO_UNIVERSALES, esa exclusion
+// es para decidir si completarConCeros puede asumir "0 ha" en los anios
+// donde no hay fila, NO para decidir si hay geometria para dibujar un dato
+// que SI es real. Bug encontrado 8/10/2026: /deforestacion/rango usaba
+// universoDepartamentosCache para la geometria, asi que esos 9 departamentos
+// (Formosa, Pilagás, Pirané, Pilcomayo; 25 de Mayo, Libertad, Presidencia de
+// la Plaza, Tapenagá en Chaco; mas Humahuaca en Jujuy) se quedaban con
+// hectareas correctas pero geometry:null en cualquier rango que incluyera
+// 2024 -> se pintaban del color de fondo (sin forma), en vez del color de
+// gravedad que les tocaba. Este Map separado SI tiene su geometria.
+let geometriaPorDepartamentoCache = null;
 // Fuentes que NO deben contar como "este departamento ya fue procesado"
 // para el resto de los anios -> por ahora, la tabla oficial de perdida de
 // tierras forestales por categoria OTBN que paso Valentina, cargada SOLO
@@ -161,6 +175,7 @@ const FUENTES_NO_UNIVERSALES = new Set(['umsef-otbn-2024']);
 function obtenerUniversoDepartamentos() {
   if (universoDepartamentosCache) return universoDepartamentosCache;
   const universo = new Map();
+  const geometriaPorDepartamento = new Map();
   for (const { archivo } of archivosDisponibles()) {
     const geojson = leerGeojsonAnioSinCache(archivo);
     const resumen = [];
@@ -171,8 +186,11 @@ function obtenerUniversoDepartamentos() {
         departamento: props.departamento,
         hectareas: Number(props.hectareas) || 0,
       });
-      if (FUENTES_NO_UNIVERSALES.has(props.fuente)) continue;
       const clave = `${props.provincia}|${props.departamento}`;
+      if (!geometriaPorDepartamento.has(clave)) {
+        geometriaPorDepartamento.set(clave, feature.geometry);
+      }
+      if (FUENTES_NO_UNIVERSALES.has(props.fuente)) continue;
       if (!universo.has(clave)) {
         universo.set(clave, {
           departamento: props.departamento,
@@ -195,11 +213,22 @@ function obtenerUniversoDepartamentos() {
       if (!universo.has(clave)) {
         universo.set(clave, { departamento: dep.departamento, provincia: dep.provincia, geometry: dep.geometry });
       }
+      if (!geometriaPorDepartamento.has(clave)) {
+        geometriaPorDepartamento.set(clave, dep.geometry);
+      }
     }
   }
 
   universoDepartamentosCache = universo;
+  geometriaPorDepartamentoCache = geometriaPorDepartamento;
   return universo;
+}
+
+// Geometria SIN el filtro de FUENTES_NO_UNIVERSALES -> ver comentario de
+// geometriaPorDepartamentoCache mas arriba.
+function obtenerGeometriaPorDepartamento() {
+  if (!geometriaPorDepartamentoCache) obtenerUniversoDepartamentos();
+  return geometriaPorDepartamentoCache;
 }
 
 // Dada una lista de features ya resueltas para un anio/rango puntual, agrega
@@ -273,10 +302,16 @@ router.get('/deforestacion/rango', (req, res) => {
 
   // Usa el resumen liviano (obtenerResumenAnio), no el .geojson completo: la
   // geometria de cada departamento no cambia anio a anio, asi que alcanza
-  // con sacarla una vez del universo (obtenerUniversoDepartamentos) en vez
-  // de cargarla 24 veces (ver comentario de resumenPorAnioCache, mas
-  // arriba, por que esto hizo falta ademas del cache LRU -> 8/10/2026).
-  const universo = obtenerUniversoDepartamentos();
+  // con sacarla una vez (obtenerGeometriaPorDepartamento) en vez de
+  // cargarla 24 veces (ver comentario de resumenPorAnioCache, mas arriba,
+  // por que esto hizo falta ademas del cache LRU -> 8/10/2026). OJO: a
+  // proposito NO usa obtenerUniversoDepartamentos() para esto (ese Map
+  // excluye los departamentos que solo tienen fila via umsef-otbn-2024,
+  // a proposito, para que completarConCeros no los asuma "0 ha" en anios
+  // antes de 2024 -> ver FUENTES_NO_UNIVERSALES) -> usarlo tambien aca les
+  // sacaba la geometria cuando SI tienen un dato real que mostrar, y se
+  // pintaban sin forma (bug encontrado 8/10/2026, ver geometriaPorDepartamentoCache).
+  const geometriaPorDepartamento = obtenerGeometriaPorDepartamento();
   for (const { archivo } of enRango) {
     for (const item of obtenerResumenAnio(archivo)) {
       const clave = `${item.provincia}|${item.departamento}`;
@@ -292,7 +327,7 @@ router.get('/deforestacion/rango', (req, res) => {
   const features = completarConCeros(
     [...acumulado.entries()].map(([clave, f]) => ({
       type: 'Feature',
-      geometry: universo.get(clave)?.geometry || null,
+      geometry: geometriaPorDepartamento.get(clave) || null,
       properties: {
         departamento: f.departamento,
         provincia: f.provincia,
