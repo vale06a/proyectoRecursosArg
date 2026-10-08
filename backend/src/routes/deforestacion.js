@@ -86,6 +86,30 @@ function leerGeojsonAnioSinCache(archivo) {
   return JSON.parse(fs.readFileSync(path.join(GEOJSON_DIR, archivo), 'utf8'));
 }
 
+// Cache PERMANENTE y liviano: por cada archivo/anio, un resumen de sus
+// features SIN geometria (solo provincia/departamento/hectareas). A
+// diferencia de cacheGeojsonPorAnio, esto es chico (la geometria de los
+// departamentos es la parte pesada de cada .geojson, no las propiedades:
+// unos pocos MB en total para los 24 anios juntos) asi que se puede dejar
+// cacheado para siempre sin repetir el problema de memoria de Render
+// (8/10/2026). Se llena una sola vez, de arriba, en la misma pasada que YA
+// hace obtenerUniversoDepartamentos (que de todas formas tiene que leer
+// los 24 archivos completos una vez al arrancar) -> asi /deforestacion/rango,
+// /totales/rango y sumarPropioPorAnios dejan de releer y re-parsear los
+// .geojson completos (15-20MB cada uno, con su geometria) en CADA pedido:
+// ahora solo recorren este resumen ya en memoria. Ademas de resolver la
+// memoria (un pedido concurrente de estas 3 rutas al mismo tiempo, como
+// hace el frontend en cada carga, ya no multiplica la cantidad de archivos
+// pesados parseados a la vez -> esto fue lo que seguia haciendo crashear a
+// Render incluso despues de sacar el cache LRU de estas rutas, porque las
+// 3 pegaban al mismo rango completo en paralelo), tambien los vuelve
+// practicamente instantaneos (antes ~7-8s el rango completo).
+const resumenPorAnioCache = new Map();
+function obtenerResumenAnio(archivo) {
+  if (!resumenPorAnioCache.has(archivo)) obtenerUniversoDepartamentos();
+  return resumenPorAnioCache.get(archivo) || [];
+}
+
 // Universo de TODOS los departamentos que aparecen con datos en CUALQUIER
 // anio del dataset propio (2001-2024), clave = "provincia|departamento" ->
 // geometria + nombres. Resuelve lo que reporto Valentina: algunos
@@ -139,8 +163,14 @@ function obtenerUniversoDepartamentos() {
   const universo = new Map();
   for (const { archivo } of archivosDisponibles()) {
     const geojson = leerGeojsonAnioSinCache(archivo);
+    const resumen = [];
     for (const feature of geojson.features) {
       const props = feature.properties || {};
+      resumen.push({
+        provincia: props.provincia,
+        departamento: props.departamento,
+        hectareas: Number(props.hectareas) || 0,
+      });
       if (FUENTES_NO_UNIVERSALES.has(props.fuente)) continue;
       const clave = `${props.provincia}|${props.departamento}`;
       if (!universo.has(clave)) {
@@ -151,6 +181,7 @@ function obtenerUniversoDepartamentos() {
         });
       }
     }
+    resumenPorAnioCache.set(archivo, resumen);
   }
   // Suma, encima del universo real, los departamentos que Valentina confirmo
   // a mano como mapeados-pero-siempre-en-0 (nunca tuvieron una fila en NINGUN
@@ -240,41 +271,28 @@ router.get('/deforestacion/rango', (req, res) => {
   // nombre en provincias distintas
   const acumulado = new Map();
 
-  // OJO memoria (Render free, 512MB): este endpoint puede llegar a leer los
-  // 24 anios en una sola request (rango completo 2001-2024). Usa la lectura
-  // SIN cache (leerGeojsonAnioSinCache) a proposito -> si usara el cache LRU
-  // de leerGeojsonAnio, los ultimos N anios leidos quedarian retenidos en
-  // memoria despues de que la request termine, sumando con el proximo
-  // request grande en vez de liberarse. Y fuerza un GC cada pocos anios
-  // (si el proceso arranco con --expose-gc) para no dejar que el V8 difiera
-  // la recoleccion de los anios ya procesados hasta llegar cerca del limite
-  // del heap -> eso es lo que causaba picos de RSS por encima de 500MB en
-  // las pruebas, aun con el cache acotado (8/10/2026).
-  let contadorGcRango = 0;
+  // Usa el resumen liviano (obtenerResumenAnio), no el .geojson completo: la
+  // geometria de cada departamento no cambia anio a anio, asi que alcanza
+  // con sacarla una vez del universo (obtenerUniversoDepartamentos) en vez
+  // de cargarla 24 veces (ver comentario de resumenPorAnioCache, mas
+  // arriba, por que esto hizo falta ademas del cache LRU -> 8/10/2026).
+  const universo = obtenerUniversoDepartamentos();
   for (const { archivo } of enRango) {
-    const geojson = leerGeojsonAnioSinCache(archivo);
-    for (const feature of geojson.features) {
-      const props = feature.properties || {};
-      const clave = `${props.provincia}|${props.departamento}`;
-      const hectareas = Number(props.hectareas) || 0;
-
+    for (const item of obtenerResumenAnio(archivo)) {
+      const clave = `${item.provincia}|${item.departamento}`;
       const existente = acumulado.get(clave);
       if (existente) {
-        existente.hectareas += hectareas;
+        existente.hectareas += item.hectareas;
       } else {
-        // la geometria del departamento es la misma anio a anio, alcanza con guardar una
-        acumulado.set(clave, { hectareas, geometry: feature.geometry, departamento: props.departamento, provincia: props.provincia });
+        acumulado.set(clave, { hectareas: item.hectareas, departamento: item.departamento, provincia: item.provincia });
       }
     }
-    contadorGcRango += 1;
-    if (contadorGcRango % 3 === 0 && typeof global.gc === 'function') global.gc();
   }
-  if (typeof global.gc === 'function') global.gc();
 
   const features = completarConCeros(
-    [...acumulado.values()].map((f) => ({
+    [...acumulado.entries()].map(([clave, f]) => ({
       type: 'Feature',
-      geometry: f.geometry,
+      geometry: universo.get(clave)?.geometry || null,
       properties: {
         departamento: f.departamento,
         provincia: f.provincia,
@@ -372,18 +390,14 @@ router.get('/totales/rango', (req, res) => {
   let nacionalAnioHasta = 0;
   const porProvincia = new Map(); // provincia canonica -> { acumulado, anioHasta }
 
-  // Igual que en /deforestacion/rango: sin cache a proposito, este endpoint
-  // solo saca hectareas/provincia (nunca geometria) pero puede recorrer los
-  // 24 anios en una sola request (8/10/2026).
-  let contadorGcTotales = 0;
+  // Usa el resumen liviano (obtenerResumenAnio): esta ruta nunca necesito
+  // geometria, asi que se beneficia igual que /deforestacion/rango.
   for (const { archivo, anio } of enRango) {
-    const geojson = leerGeojsonAnioSinCache(archivo);
     const esAnioHasta = anio === anioHasta;
 
-    for (const feature of geojson.features) {
-      const props = feature.properties || {};
-      const hectareas = Number(props.hectareas) || 0;
-      const provincia = provinciaCanonica(props.provincia);
+    for (const item of obtenerResumenAnio(archivo)) {
+      const hectareas = item.hectareas;
+      const provincia = provinciaCanonica(item.provincia);
 
       nacionalAcumulado += hectareas;
       if (esAnioHasta) nacionalAnioHasta += hectareas;
@@ -393,10 +407,7 @@ router.get('/totales/rango', (req, res) => {
       if (esAnioHasta) actual.anioHasta += hectareas;
       porProvincia.set(provincia, actual);
     }
-    contadorGcTotales += 1;
-    if (contadorGcTotales % 3 === 0 && typeof global.gc === 'function') global.gc();
   }
-  if (typeof global.gc === 'function') global.gc();
 
   res.json({
     desde: anioDesde,
@@ -427,15 +438,11 @@ function sumarPropioPorAnios(anios) {
   for (const anio of anios) {
     const archivo = disponibles.get(anio);
     if (!archivo) continue; // no hay dataset propio para ese anio tampoco
-    const geojson = leerGeojsonAnioSinCache(archivo);
-    for (const feature of geojson.features) {
-      const props = feature.properties || {};
-      const hectareas = Number(props.hectareas) || 0;
-      const provincia = provinciaCanonica(props.provincia);
-      nacional += hectareas;
-      porProvincia.set(provincia, (porProvincia.get(provincia) || 0) + hectareas);
+    for (const item of obtenerResumenAnio(archivo)) {
+      const provincia = provinciaCanonica(item.provincia);
+      nacional += item.hectareas;
+      porProvincia.set(provincia, (porProvincia.get(provincia) || 0) + item.hectareas);
     }
-    if (typeof global.gc === 'function') global.gc();
   }
   return { nacional, porProvincia };
 }
