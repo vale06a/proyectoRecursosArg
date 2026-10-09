@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { getHidrocarburosRango } from '../api/client';
 import GraficoSerie from './GraficoSerie';
 import useEscapeToClose from '../hooks/useEscapeToClose';
+import agregarTotalNacional from '../utils/agregarTotalNacional';
 
 // Colores de las 3 series: elegidos y validados con el validador de paletas
 // de la skill de dataviz (6 chequeos: banda de luminosidad, piso de croma,
@@ -15,9 +16,13 @@ const COLOR_PETROLEO = '#3987e5';
 const COLOR_SISMOS = '#ef4444';
 
 // Modal "Ver Gráfico" de Hidrocarburos: produccion (petroleo y gas) año a
-// año, para cualquier cuenca activa (pedido de Valentina 16/10, ampliado
-// 9/10/2026 a pedido de ella misma para que deje de limitarse a las 3
-// cuencas con fractura: Austral, Golfo San Jorge y Neuquina). El panel de
+// año, para cualquier cuenca activa o para "Todas" combinadas (pedido de
+// Valentina 16/10, ampliado 9/10/2026 para que deje de limitarse a las 3
+// cuencas con fractura -> Austral, Golfo San Jorge y Neuquina -, y de nuevo
+// 9/10/2026 para sumar la opcion "Todas", que pide el detalle de cada
+// cuenca activa por separado y las combina con agregarTotalNacional, mismo
+// criterio que ya usan App.jsx/HidrocarburosSidebar.jsx para la ficha de
+// "Total nacional"). El panel de
 // sismos candidatos a inducido sigue existiendo, pero SOLO para cuencas con
 // fractura (datos.tieneFractura) -> Cuyana y Noroeste no tienen fractura, asi
 // que el backend devuelve sismos: null para ellas (ver hidrocarburos.js) y
@@ -51,7 +56,7 @@ export default function GraficoModalHidrocarburos({ abierto, onCerrar, cuencasDi
   // en vez de depender de cual quede primera en la lista.
   useEffect(() => {
     if (!abierto || !cuencasDisponibles?.length) return;
-    const valida = cuencasDisponibles.some((c) => c.clave === cuencaInicial);
+    const valida = cuencaInicial === 'TODAS' || cuencasDisponibles.some((c) => c.clave === cuencaInicial);
     const porDefecto = cuencasDisponibles.some((c) => c.clave === 'NEUQUINA') ? 'NEUQUINA' : cuencasDisponibles[0].clave;
     setCuenca(valida ? cuencaInicial : porDefecto);
   }, [abierto, cuencaInicial, cuencasDisponibles]);
@@ -71,7 +76,21 @@ export default function GraficoModalHidrocarburos({ abierto, onCerrar, cuencasDi
     const controller = new AbortController();
     setCargando(true);
     setError(null);
-    getHidrocarburosRango(cuenca, primerAnio, ultimoAnio, controller.signal)
+    // 'TODAS': mismo criterio que App.jsx/HidrocarburosSidebar.jsx cuando el
+    // TopBar esta en "Todas" -> se pide el detalle de cada cuenca ACTIVA por
+    // separado y se combinan con agregarTotalNacional en un solo objeto con
+    // la misma forma que devuelve /hidrocarburos/rango para una cuenca
+    // puntual, asi el resto de este componente (series, panel de Sismos, etc.)
+    // no necesita saber la diferencia.
+    const pedido =
+      cuenca === 'TODAS'
+        ? Promise.all(
+            (cuencasDisponibles || []).map((c) =>
+              getHidrocarburosRango(c.clave, primerAnio, ultimoAnio, controller.signal),
+            ),
+          ).then(agregarTotalNacional)
+        : getHidrocarburosRango(cuenca, primerAnio, ultimoAnio, controller.signal);
+    pedido
       .then(setDatos)
       .catch((err) => {
         if (err.name === 'AbortError') return;
@@ -81,7 +100,7 @@ export default function GraficoModalHidrocarburos({ abierto, onCerrar, cuencasDi
         if (!controller.signal.aborted) setCargando(false);
       });
     return () => controller.abort();
-  }, [abierto, cuenca, primerAnio, ultimoAnio]);
+  }, [abierto, cuenca, primerAnio, ultimoAnio, cuencasDisponibles]);
 
   const { serieAnios, seriePetroleo, serieGas, serieSismos } = useMemo(() => {
     if (!datos || !primerAnio || !ultimoAnio) {
@@ -123,7 +142,10 @@ export default function GraficoModalHidrocarburos({ abierto, onCerrar, cuencasDi
 
   if (!abierto) return null;
 
-  const nombreCuenca = cuencasDisponibles?.find((c) => c.clave === cuenca)?.cuenca || '';
+  const nombreCuenca =
+    cuenca === 'TODAS'
+      ? `Total nacional (${cuencasDisponibles?.length || 0} cuencas)`
+      : cuencasDisponibles?.find((c) => c.clave === cuenca)?.cuenca || '';
 
   return (
     <div className="fixed inset-0 z-[2000] flex items-center justify-center bg-black/60 px-4" onClick={onCerrar}>
@@ -159,6 +181,7 @@ export default function GraficoModalHidrocarburos({ abierto, onCerrar, cuencasDi
             disabled={!cuencasDisponibles?.length}
             className="bg-transparent text-[13px] font-semibold outline-none mt-0.5"
           >
+            <option value="TODAS">Todas</option>
             {cuencasDisponibles?.map((c) => (
               <option key={c.clave} value={c.clave}>
                 {c.cuenca}
