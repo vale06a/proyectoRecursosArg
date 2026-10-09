@@ -1,5 +1,5 @@
 import IconoInfo from './IconoInfo';
-import useFichaCuenca, { VELOCIDAD_OPCIONES } from '../hooks/useFichaCuenca';
+import useFichaCuenca from '../hooks/useFichaCuenca';
 import Noticias from './Noticias';
 import agregarTotalNacional from '../utils/agregarTotalNacional';
 
@@ -55,9 +55,9 @@ const RESERVA_OPCIONES = [
   { clave: 'conRecursos', etiqueta: 'verificada + probable + posible' },
   { clave: 'comprobadasX2MasProbables', etiqueta: '(verificada x2) + probable' },
 ];
-// VELOCIDAD_OPCIONES se movio a hooks/useFichaCuenca.js (el hook necesita
-// el factor numerico de cada opcion para calcular la proyeccion) -> se
-// reimporta aca arriba para armar las opciones del desplegable.
+// Las opciones del desplegable de velocidad (incluida la calculada "desde
+// 2015", ver useFichaCuenca.js) llegan ya armadas en opcionesVelocidad, que
+// devuelve el hook mas abajo -> no se arman ni se importan sueltas aca.
 
 function formatearNumero(n, decimales = 0) {
   if (n == null || Number.isNaN(n)) return '—';
@@ -155,6 +155,7 @@ function FichaCuenca({ datos, recurso }) {
     setReservaBase,
     velocidadBase,
     setVelocidadBase,
+    opcionesVelocidad,
     esPetroleo,
     etiquetaRecurso,
     unidadProducido,
@@ -413,7 +414,7 @@ function FichaCuenca({ datos, recurso }) {
             onChange={(e) => setVelocidadBase(e.target.value)}
             className="bg-transparent text-terra-text font-medium outline-none border-b border-dashed border-terra-border cursor-pointer"
           >
-            {VELOCIDAD_OPCIONES.map((o) => (
+            {opcionesVelocidad.map((o) => (
               <option key={o.clave} value={o.clave}>
                 {o.etiqueta}
               </option>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { compararAgua, compararProducidoPetroleo, compararProducidoGas } from '../utils/compararVolumen';
 
 // Escenarios de velocidad para la proyeccion "perdura hasta": factor sobre
@@ -6,8 +6,12 @@ import { compararAgua, compararProducidoPetroleo, compararProducidoGas } from '.
 // son hipotesis de suba/baja pedidas por Valentina, no una proyeccion
 // estadistica de hacia donde va la produccion. Vive aca (y no en
 // HidrocarburosSidebar.jsx) porque el hook necesita el factor numerico de
-// cada opcion para calcular; el componente reimporta esta misma lista para
-// armar las opciones del desplegable, sin duplicarla.
+// cada opcion para calcular. Esta es la parte FIJA de la lista (porcentajes
+// inventados como hipotesis); el hook le agrega un sexto escenario
+// CALCULADO (no inventado) a partir de los datos reales -> ver
+// opcionDesde2015/opcionesVelocidad mas abajo. El componente usa el
+// resultado ya combinado que devuelve el hook (opcionesVelocidad), nunca
+// esta lista sola, para que el desplegable siempre incluya los 6.
 export const VELOCIDAD_OPCIONES = [
   { clave: 'actualMenos20', etiqueta: 'actual - 20%', factor: 0.8 },
   { clave: 'actualMenos15', etiqueta: 'actual - 15%', factor: 0.85 },
@@ -129,6 +133,40 @@ export default function useFichaCuenca(datos, recurso) {
   const velocidadValor = esPetroleo ? velocidadActual?.petroleoPromedioDiaM3 : velocidadActual?.gasPromedioDiaMilesM3;
   const velocidadVarPct = esPetroleo ? velocidadActual?.varPetroleoPct : velocidadActual?.varGasPct;
 
+  // Sexto escenario de velocidad (pedido de Valentina): el mismo tipo de
+  // factor que los 5 de arriba (un porcentaje aplicado sobre la velocidad
+  // actual), pero CALCULADO en vez de inventado -> el % real que crecio o
+  // cayo la produccion de este recurso entre 2015 (mismo año desde el que
+  // se cuentan los sismos candidatos a inducido, ver sismosPorAnioValidos
+  // mas abajo) y el ultimo año con dato de este rango, aplicado una vez mas
+  // desde ese ultimo año ("si sigue creciendo/cayendo al mismo ritmo que
+  // desde 2015"). Solo se ofrece si el rango elegido tiene un dato de 2015
+  // para este recurso (si no, no hay con que calcularlo) y ese valor no es
+  // cero (division por cero) -> en esos casos la opcion directamente no
+  // aparece en el desplegable, en vez de mostrar un numero sin sentido.
+  const valorProducido2015 = producidoPorAnio?.find((p) => p.anio === '2015')?.[campoProducido];
+  const factorDesde2015 =
+    valorProducido2015 && velocidadValor != null ? velocidadValor / valorProducido2015 : null;
+  const pctDesde2015 = factorDesde2015 != null ? Math.round((factorDesde2015 - 1) * 1000) / 10 : null;
+  const opcionDesde2015 =
+    pctDesde2015 != null
+      ? {
+          clave: 'desde2015',
+          etiqueta: `${pctDesde2015 > 0 ? '+' : ''}${pctDesde2015.toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%(2015)`,
+          factor: factorDesde2015,
+        }
+      : null;
+  const opcionesVelocidad = opcionDesde2015 ? [...VELOCIDAD_OPCIONES, opcionDesde2015] : VELOCIDAD_OPCIONES;
+
+  // Si la cuenca/rango elegido cambia y la opcion "desde2015" que estaba
+  // elegida deja de estar disponible (ej. el nuevo rango ya no incluye
+  // 2015), vuelve a "actual" en vez de quedar con un desplegable sin
+  // ninguna opcion resaltada mostrando igual el factor 1 por el `?? 1` de
+  // mas abajo.
+  useEffect(() => {
+    if (!opcionesVelocidad.some((o) => o.clave === velocidadBase)) setVelocidadBase('actual');
+  }, [velocidadBase, opcionesVelocidad]);
+
   const reservaComprobada = reservas ? (esPetroleo ? reservas.comprobadasPetMm3 : reservas.comprobadasGasMMm3) : null;
   const unidadReserva = esPetroleo ? 'miles m³' : 'MMm³';
   const reservaProbable = reservas ? (esPetroleo ? reservas.probablesPetMm3 : reservas.probablesGasMMm3) : null;
@@ -138,7 +176,7 @@ export default function useFichaCuenca(datos, recurso) {
   // disponible), no un promedio historico -> "actual + 16%"/"actual - 15%"
   // son hipotesis de suba/baja pedidas por Valentina, no una proyeccion
   // estadistica de hacia donde va la produccion.
-  const factorVelocidad = VELOCIDAD_OPCIONES.find((o) => o.clave === velocidadBase)?.factor ?? 1;
+  const factorVelocidad = opcionesVelocidad.find((o) => o.clave === velocidadBase)?.factor ?? 1;
   const velocidadParaProyeccion = velocidadValor != null ? velocidadValor * factorVelocidad : null;
   const perduraCalculado = calcularPerdura(reservas, velocidadParaProyeccion, rango.hasta, esPetroleo);
   const perduraMostrado = perduraCalculado ? perduraCalculado[reservaBase] : null;
@@ -175,6 +213,7 @@ export default function useFichaCuenca(datos, recurso) {
     setReservaBase,
     velocidadBase,
     setVelocidadBase,
+    opcionesVelocidad,
     // Ya calculado.
     esPetroleo,
     etiquetaRecurso,
