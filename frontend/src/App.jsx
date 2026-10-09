@@ -378,7 +378,6 @@ export default function App() {
   // mapa (pedido de Valentina, con color gris y tooltip al pasar el cursor)
   // pero no tiene sentido poder "filtrar" por algo sin datos.
   const cuencasHidroSelector = useMemo(() => cuencasHidro.filter((c) => c.activa), [cuencasHidro]);
-  const cuencasConFractura = useMemo(() => cuencasHidro.filter((c) => c.tieneFractura), [cuencasHidro]);
 
   const { totalAcumulado, hectareasAnio } = useMemo(() => {
     if (!totalesRango) return { totalAcumulado: null, hectareasAnio: null };
@@ -764,7 +763,7 @@ export default function App() {
           <GraficoModalHidrocarburos
             abierto={mostrarGraficoHidro}
             onCerrar={() => setMostrarGraficoHidro(false)}
-            cuencasConFractura={cuencasConFractura}
+            cuencasDisponibles={cuencasHidroSelector}
             cuencaInicial={cuencaSeleccionada}
             aniosHidro={aniosHidro}
           />

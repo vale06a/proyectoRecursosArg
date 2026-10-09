@@ -1946,7 +1946,7 @@
         "fuente": "aproximada",
         "confianza": "baja"
       },
-      "activa": true,
+      "activa": false,
       "tieneFractura": false,
       "produccionPorAnio": [
         {

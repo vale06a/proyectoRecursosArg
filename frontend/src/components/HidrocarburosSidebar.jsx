@@ -267,7 +267,6 @@ function agregarTotalNacional(cuencasData) {
 
 function FichaCuenca({ datos, recurso }) {
   const {
-    clave,
     cuenca,
     provincias,
     fuenteProvincias,
@@ -308,24 +307,6 @@ function FichaCuenca({ datos, recurso }) {
     <div>
       <div className="flex items-center gap-2 flex-wrap">
         <p className="text-xl font-bold text-terra-accent">{cuenca}</p>
-        {/* Marcador "De exploracion" (pedido de Valentina): solo para Noreste
-            por ahora -> en los datos reales (hidrocarburos.json) esta cuenca
-            tiene produccion en 0 desde 2012 hasta 2024, reservas comprobadas/
-            probables/posibles en 0 los 15 anios, y recien aparece un volumen
-            minimo (22,84 m3/dia petroleo, 3,2 miles m3/dia gas) a partir de
-            2025 -> "en exploracion" describe mejor ese patron que "inactiva"
-            (que sugeriria produccion previa que se detuvo, cuando en este
-            caso nunca llego a arrancar en serio). Evita que los ceros/numeros
-            chicos de esta ficha se lean como un error de datos. */}
-        {clave === 'NORESTE' && (
-          <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium text-amber-400">
-            De exploración
-            <IconoInfo
-              align="left"
-              texto="Cuenca en etapa de exploración: sin producción comercial significativa ni reservas comprobadas, probables o posibles registradas. Recién aparece un volumen mínimo de producción a partir de 2025. Los valores bajos o en cero que se ven en esta ficha no son un error de datos: reflejan ese estado."
-            />
-          </span>
-        )}
       </div>
       <p className="text-[14px] text-terra-muted mt-0.5">
         {provincias?.length ? provincias.join(', ') : 'Sin provincia registrada'}
