@@ -156,12 +156,6 @@ export default function LeyesModalHidrocarburos({ abierto, onCerrar }) {
           </button>
         </div>
 
-        <p className="text-[13px] text-terra-muted mt-4 leading-snug">
-          Argentina no tiene una ley nacional específica sobre fracking: lo regulan la ley de hidrocarburos (con la
-          Ley 27.007 de 2014 que habilita el no convencional), las provincias dueñas del recurso (Ley 26.197) y los
-          presupuestos mínimos ambientales de la Nación.
-        </p>
-
         <h3 className="text-sm font-semibold mt-5">Leyes nacionales</h3>
         <p className="text-[12px] text-terra-muted mt-1 leading-snug">
           La Nación fija los presupuestos mínimos ambientales y la ley marco de hidrocarburos; las provincias, dueñas
@@ -210,21 +204,6 @@ export default function LeyesModalHidrocarburos({ abierto, onCerrar }) {
             </div>
           ))}
         </div>
-        <p className="text-[12px] text-terra-muted mt-2 leading-snug">
-          Chequeado calificó como verdadera la afirmación del entonces gobernador Sapag de que Neuquén tiene una
-          legislación ambiental petrolera más exigente que otras provincias australes; esa comparación es de 2013 y
-          no mide el cumplimiento efectivo.
-        </p>
-        <div className="rounded-lg border border-amber-500/40 bg-terra-card px-3.5 py-3 mt-3">
-          <p className="text-[13px] font-medium text-terra-text">Restricciones locales</p>
-          <p className="text-[12px] text-terra-muted mt-1.5 leading-snug">
-            La ordenanza 783/16 de Vista Alegre, que prohibía el fracking, fue anulada por el Tribunal Superior de
-            Justicia provincial. Las ordenanzas de Junín de los Andes, Aluminé y Zapala (2015) tienen carácter
-            simbólico y preventivo (
-            <Enlace href="https://www.redalyc.org/journal/522/52272567005/52272567005.pdf">Redalyc</Enlace>).
-          </p>
-        </div>
-
         <h3 className="text-sm font-semibold mt-5">Otras provincias: prohibiciones y vacíos</h3>
         <p className="text-[12px] text-terra-muted mt-1 leading-snug">
           Entre Ríos es, por ahora, la única provincia con una prohibición de fractura hidráulica confirmada por ley.
