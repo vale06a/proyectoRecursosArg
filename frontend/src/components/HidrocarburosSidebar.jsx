@@ -206,7 +206,7 @@ function FichaCuenca({ datos, recurso }) {
                     align="left"
                     texto={
                       esPetroleo
-                        ? 'Estimado con un camión cisterna estándar de referencia (30.000 litros = 30 m³). La capacidad real varía según el equipo, desde 1.500 hasta 25.000+ litros en camiones de reparto, más en semirremolques de larga distancia — es una comparación de escala, no una cifra logística exacta.'
+                        ? 'Estimado con un camión cisterna estándar de referencia (30.000 litros = 30 m³). La capacidad real varía según el equipo, desde 1.500 hasta 25.000+ litros en camiones de reparto, más en semirremolques de larga distancia: es una comparación de escala, no una cifra logística exacta.'
                         : 'Estimado con el consumo residencial promedio de gas natural en Argentina (~2,3 m³/día, ~828 m³/año en zona AMBA). Es una comparación de escala, no una asignación real: buena parte de la producción de gas se destina a generación eléctrica, industria y exportación, no solo a hogares. El consumo residencial real también varía mucho según la región (mucho más alto en zonas frías) y la estación del año (más en invierno, por calefacción).'
                     }
                   />

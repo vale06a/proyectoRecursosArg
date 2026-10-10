@@ -143,7 +143,7 @@ export default function FuentesModalHidrocarburos({ abierto, onCerrar }) {
             categorías de reservas de la Secretaría de Energía usa exactamente esa escala en todos sus cuadros. Para
             la producción diaria de gas, se sumó la producción nacional de esta app en 2025 bajo el supuesto de
             "miles de m³/día" y dio ≈141,36 millones de m³/día, contra los ≈141,35 millones de m³/día que resultan
-            del anuario 2025 de IAPG (51.591.018 miles de m³ en el año) — una coincidencia casi exacta; la lectura
+            del anuario 2025 de IAPG (51.591.018 miles de m³ en el año): una coincidencia casi exacta. La lectura
             alternativa (millones de m³/día) da una cifra mayor a toda la producción mundial de gas, así que queda
             descartada. La misma verificación con petróleo (≈126.292 m³/día calculado contra ≈128.721 m³/día de
             IAPG) también cierra.

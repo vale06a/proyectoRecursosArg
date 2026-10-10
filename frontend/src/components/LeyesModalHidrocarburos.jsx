@@ -99,8 +99,6 @@ const PROVINCIAS = [
     provincia: 'Entre Ríos',
     situacion:
       'Ley 10.477 (sancionada el 26/4/2017) prohíbe la prospección, exploración y explotación de hidrocarburos por métodos no convencionales, incluida la fractura hidráulica. Además, 37 municipios se declararon libres de fracking entre 2013 y 2017.',
-    estado: 'Vigente según Redalyc.',
-    url: 'https://www.redalyc.org/journal/522/52272567005/52272567005.pdf',
     destacada: true,
   },
 ];
@@ -220,9 +218,11 @@ export default function LeyesModalHidrocarburos({ abierto, onCerrar }) {
             >
               <p className="text-[14px] font-semibold text-terra-accent">{p.provincia}</p>
               <p className="text-[12px] text-terra-muted mt-1.5 leading-snug">{p.situacion}</p>
-              <p className="text-[12px] text-terra-muted/80 mt-1 leading-snug italic">
-                {p.url ? <Enlace href={p.url}>{p.estado}</Enlace> : p.estado}
-              </p>
+              {p.estado && (
+                <p className="text-[12px] text-terra-muted/80 mt-1 leading-snug italic">
+                  {p.url ? <Enlace href={p.url}>{p.estado}</Enlace> : p.estado}
+                </p>
+              )}
             </div>
           ))}
         </div>

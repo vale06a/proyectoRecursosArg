@@ -168,8 +168,7 @@ export default function GraficoModalHidrocarburos({ abierto, onCerrar, cuencasDi
         <p className="text-[13px] text-terra-muted mt-2 leading-snug">
           Producción de petróleo y gas{datos && !datos.tieneFractura ? '' : ', y cantidad de sismos candidatos a inducido'}, año a
           año en esta cuenca ({primerAnio && ultimoAnio ? `${primerAnio}-${ultimoAnio}` : ''}). Paneles separados a
-          propósito, cada uno con su propia escala: mezclarlos en un solo eje inventaría una correlación que los
-          datos no necesariamente muestran. Pasá el mouse sobre cada línea para ver el valor del año.
+          propósito, cada uno con su propia escala. Pasá el mouse sobre cada línea para ver el valor del año.
           {datos && !datos.tieneFractura && ' Esta cuenca no tiene fractura hidráulica, así que no se trackea sismicidad asociada en ella.'}
         </p>
 
